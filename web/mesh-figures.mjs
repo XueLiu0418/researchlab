@@ -1,6 +1,6 @@
-import {svgFrame,svgText as tx,svgLine as ln,palette,h,n,t,csv} from './labkit.mjs?v=8810d9f55925a3'
-import {xy,manuscript,tick,short} from './atlas-chart.mjs?v=8810d9f55925a3'
-import {coord,dist,angle,planes,unit} from './mesh-data.mjs?v=8810d9f55925a3'
+import {svgFrame,svgText as tx,svgLine as ln,palette,h,n,t,csv} from './labkit.mjs?v=70f782790b3a66'
+import {xy,manuscript,tick,short} from './atlas-chart.mjs?v=70f782790b3a66'
+import {coord,dist,angle,planes,unit} from './mesh-data.mjs?v=70f782790b3a66'
 export function profilePlot(g,s,axis,controlKnown=false){
  const p=g.profiles[axis],k='IJK'[axis]
  const xname=k+' · '+t('切片序号','Slice number')

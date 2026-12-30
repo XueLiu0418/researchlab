@@ -4,6 +4,7 @@
  const scorer=global.ResearchScore
  const esc=s=>String(s??'').replace(/[&"'<>]/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x]))
  const english={
+ '估算肾小球滤过率':'eGFR','静息心率':'Resting heart rate','急诊手术':'Emergency surgery','贫血史':'History of anaemia','术后并发症':'Postoperative complication','非计划再入院':'Unplanned readmission',
  '年龄':'Age','性别':'Sex','胸痛类型':'Chest pain','静息血压':'Resting BP','血清胆固醇':'Cholesterol','空腹血糖超标':'Fasting glucose >120 mg/dL','静息心电图':'Resting ECG','最高心率':'Peak heart rate','运动诱发心绞痛':'Exercise angina','ST段压低':'ST depression','ST段斜率':'ST slope','心脏病':'Heart disease','男':'Male','女':'Female','是':'Yes','否':'No','典型心绞痛':'Typical angina','非典型心绞痛':'Atypical angina','无症状':'Asymptomatic','非心绞痛性疼痛':'Non-anginal pain','正常':'Normal','疑似或明确左室肥厚':'Probable or definite LVH','ST-T异常':'ST–T abnormality','ST-T 改变':'ST–T changes','ST-T改变':'ST–T changes','上斜型':'Upsloping','水平型':'Flat','下斜型':'Downsloping','岁':'yr','次/分':'bpm','沿用 UCI 原始数值':'UCI units','阳性':'Positive','阴性':'Negative','结局':'Outcome','指标':'Measure','组别':'Group','参考组':'Reference','对照组':'Control','观察组':'Study group'
  }
  const trans=(s,en)=>en&&Object.hasOwn(english,s)?english[s]:s

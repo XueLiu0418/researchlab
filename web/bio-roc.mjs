@@ -1,7 +1,7 @@
 // Empirical ROC with tied scores, and cumulative/dynamic ROC under marginal IPCW.
 // A row is one independent subject. All curves use the same complete cases.
-import {t} from './labkit.mjs?v=8810d9f55925a3'
-import {index,distinct,need,number,range,uniq,total,list} from './bio-parse.mjs?v=8810d9f55925a3'
+import {t} from './labkit.mjs?v=70f782790b3a66'
+import {index,distinct,need,number,range,uniq,total,list} from './bio-parse.mjs?v=70f782790b3a66'
 export function quantile(a,p){
  const u=(a.length-1)*p,l=Math.floor(u)
  return a[l]+(a[Math.ceil(u)]-a[l])*(u-l)

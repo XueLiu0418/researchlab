@@ -1,6 +1,6 @@
-import {t,h,n,sha,parseCSV,items,save,csv} from './labkit.mjs?v=8810d9f55925a3'
+import {t,h,n,sha,parseCSV,items,save,csv} from './labkit.mjs?v=70f782790b3a66'
 import {Papa} from './vendor/research.mjs'
-import {sendTo} from './handoffs.mjs?v=8810d9f55925a3'
+import {sendTo} from './handoffs.mjs?v=70f782790b3a66'
 
 export function cohorts(){return {
  peri:{file:'perioperative-simulation.csv',label:t('围术期队列 · 模拟','Surgical cohort · simulation'),count:'840',hint:t('低血压与术后肾损伤。中介、选择变量、术后信息已单独标记。','Hypotension and kidney injury. Mediators, selection variables and post-operative information are flagged.'),w:'hypotension',y:'aki',x:['age','sex','bmi','hypertension','diabetes','preop_ef','procedure','urgent'],cats:['procedure'],extra:{postop_lactate:'mediator',icu_selected:'collider',stay_days:'post',followup_days:'post',event:'post'}},

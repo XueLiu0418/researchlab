@@ -1,0 +1,47 @@
+.rc-catalog,.rc-demo{font-family:var(--rl-sans,Inter,"Segoe UI","Microsoft YaHei UI","PingFang SC",Arial,sans-serif);font-variant-numeric:tabular-nums;color:#202e55;--rc:#314184;--rc-line:#dce2f4}
+.rc-catalog{max-width:1376px;margin-inline:auto;padding-bottom:64px}
+.rc-catalog .rc-crumb{display:flex;gap:10px;font-size:13px;margin-bottom:13px;color:#505e80}
+.rc-catalog a,.rc-demo a{color:var(--rc);text-decoration:none}
+.rc-catalog a:hover,.rc-demo a:hover{text-decoration:underline;text-underline-offset:.2em}
+.rc-catalog .rc-intro,.rc-demo .rc-summary{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.rc-catalog .rc-intro h1,.rc-demo .rc-summary h1{margin:0;font-size:clamp(23px,2.2vw,30px);letter-spacing:-.016em;line-height:1.3;font-weight:680}
+.rc-catalog .rc-intro p{color:#505e80;margin:8px 0 0;font-size:15px}
+.rc-intro .rc-main{background:#29396d;color:#fff;border-radius:5px;font-weight:600;font-size:14px;padding:11px 19px}
+.rc-catalog .rc-guide{color:#505e80;font-size:13px;line-height:1.65;border-block:1px solid var(--rc-line);padding:13px 0;margin:22px 0}
+.rc-catalog .rc-shelf{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(288px,100%),1fr));gap:24px 21px}
+.rc-catalog .rc-shelf article{display:flex;flex-direction:column;min-width:0;background:white;border:1px solid var(--rc-line);border-top:2px solid #404f74;border-radius:3px;transition:border-color .15s}
+.rc-catalog .rc-shelf article:hover{border-color:#657396}
+.rc-catalog .rc-topline{display:flex;align-items:center;gap:10px;justify-content:space-between;padding:13px 17px 4px}
+.rc-catalog .rc-topline b{font-size:15px;font-weight:650;letter-spacing:.07em;color:#404f74}
+.rc-catalog .rc-topline small{font-size:12px;color:#505e80}
+.rc-catalog .rc-preview{background:#fff;overflow:hidden;display:flex;align-items:center;justify-content:center;padding:12px 13px 16px;aspect-ratio:1.86;cursor:pointer;text-decoration:none}
+.rc-catalog .rc-preview svg{display:block;max-width:100%;max-height:100%;width:100%;height:100%}
+.rc-catalog .rc-description{border-top:1px solid #e4e8ee;flex:1;display:flex;flex-direction:column;align-items:flex-start;margin:0 17px;padding:14px 0}
+.rc-catalog .rc-description h2{font-size:18px;color:#202e55;font-weight:660;letter-spacing:0;margin:0}
+.rc-catalog .rc-description p{font-size:14px;color:#404f74;line-height:1.6;margin:8px 0 13px}
+.rc-catalog .rc-cite{font-size:12.3px;color:#505e80;margin-top:auto}
+.rc-catalog .rc-choose{display:flex;justify-content:space-between;gap:8px;padding:12px 17px;border-top:1px solid #dfe6ee;background:#f7f8fe;font-size:13.5px;font-weight:610}
+.rc-catalog .rc-method{margin-top:26px;padding:18px 0;border-block:1px solid var(--rc-line)}
+.rc-catalog .rc-method summary{font-weight:640;cursor:pointer}
+.rc-catalog .rc-method p{max-width:920px;font-size:14px}
+.rc-demo{background:#f7f8fe;margin:0;line-height:1.56}
+.rc-demo .sc-head .sc-only{gap:15px;min-height:64px;align-items:center;flex-wrap:wrap;padding:10px 0}
+.rc-demo header .rc-home,.rc-demo header nav,.rc-demo .rc-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.rc-demo header .rc-home{font-size:20px;font-weight:620;letter-spacing:-.03em;color:#202e55;text-decoration:none}
+.rc-demo header nav{gap:21px;font-size:14px;font-weight:500}
+.rc-demo .rc-summary{padding:25px 0 11px;gap:15px}
+.rc-demo .rc-summary #rc-sub{font-size:12.5px;font-weight:570;color:#505e80;letter-spacing:.035em;margin-bottom:6px}
+.rc-demo #rc-status{margin:0 0 12px;color:#505e80;font-size:13.5px}
+.rc-demo .rc-actions button,.rc-demo #appLanguage{border:1px solid #c9d2ef;background:#fff;padding:8px 14px;color:#314184;line-height:1.45;font-weight:570;cursor:pointer;font-family:inherit;border-radius:4px;font-size:13px}
+.rc-demo .rc-actions button:last-child{background:#314184;color:#fff;border-color:#314184}
+.rc-demo .rc-actions button:hover{border-color:#314184}
+.rc-demo .rc-actions button:disabled{opacity:.5}
+.rc-demo #calculator>.sc-summary{border-top:1px solid #dbe2eb}
+.rc-demo #calculator .cv-meta{padding-top:2px}
+.rc-demo #calculator .cv-meta dl{margin:7px 0 4px;gap:12px 22px}
+.rc-demo .sc-only{max-width:1256px}
+.rc-demo .sc-stats div{padding:0 16px}
+.rc-demo .sc-stats div:first-child{padding-left:0}
+.rc-demo .sc-stats div:last-child{padding-right:0}
+@media(max-width:680px){.rc-demo .sc-head .sc-only{gap:8px}.rc-demo header .rc-home{font-size:17px;gap:6px}.rc-demo header img{width:27px;height:25px}.rc-demo header nav{font-size:12px;gap:10px}.rc-demo header nav a:first-child{display:none}.rc-demo .rc-actions{gap:7px}.rc-demo .rc-actions button{font-size:12.5px}.rc-demo .sc-stats{gap:8px;flex-wrap:wrap}.rc-demo .sc-stats div{padding:0 8px}}
+@media print{.rc-demo .sc-head,.rc-demo .rc-actions,.rc-demo #rc-status{display:none}}

@@ -43,6 +43,7 @@ function syncPage(){
  if(options.layout)url.searchParams.set('layout',options.layout)
  ;['run','bench','model','site'].forEach(k=>url.searchParams.delete(k))
  url.searchParams.delete('new')
+ if(tab==='portfolio')url.searchParams.set('example','outcomes');else url.searchParams.delete('example')
  if(trainingTab(tab)||tab==='manual')url.searchParams.set('new',tab)
  else if(kind==='demo')url.searchParams.set('model',ref)
  else if(['run','bench'].includes(kind))url.searchParams.set(kind,ref)
@@ -58,12 +59,12 @@ function renderChrome(){
    $('#st-saved').textContent=t('训练记录','Saved models')
    $('#language').textContent=t('EN','中文')
  }
- const tabs=[['demo',t('公开模型','Public models')],['fit',t('表格建模','Train from CSV')],['stack',t('堆叠模型','Stacking')],['deep',t('深度学习','Deep learning')],['moe',t('混合专家 MoE','Mixture of experts')],['manual',t('输入回归系数','Enter coefficients')]]
+ const tabs=[['demo',t('公开模型','Public models')],['portfolio',t('多结局示例','Multiple outcomes')],['fit',t('表格建模','Train from CSV')],['stack',t('堆叠模型','Stacking')],['deep',t('深度学习','Deep learning')],['moe',t('混合专家 MoE','Mixture of experts')],['manual',t('输入回归系数','Enter coefficients')]]
  if(inApp)tabs.push(['saved',t('已训练模型','Saved fits')])
  tabs.push(['import',t('导入模型','Import model')])
  store.innerHTML=`<div class="st-head"><div><h1>${t('临床网页计算器','Clinical calculator studio')}</h1>
  <p>${t('从已训练模型、去标识化表格或回归系数开始，核对预测后导出独立网页。','Start with a fitted model, de-identified table or coefficients. Verify the result before publishing.')}</p></div>
- <div class="st-actions"><button type="button" id="st-bind-models" ${spec?'':'disabled'}>${t('绑定结局模型','Add outcome models')}</button><button type="button" id="st-style" ${spec?'':'disabled'}>${sliders}${t('图表设置','Figure settings')}</button>
+ <div class="st-actions"><a target="_blank" rel="noopener" class="st-template-link" href="/researchlab/#calculators">${t('模板库','Template library')} ↗</a><button type="button" id="st-bind-models" ${spec?'':'disabled'}>${t('绑定结局模型','Add outcome models')}</button><button type="button" id="st-style" ${spec?'':'disabled'}>${sliders}${t('图表设置','Figure settings')}</button>
  <button type="button" class="st-main" id="st-export" ${spec?'':'disabled'}>${send}${t('导出与部署','Export and deploy')}</button></div></div>
  <section class="st-panel"><div class="st-tabs">${tabs.map(([k,v])=>`<button type="button" data-tab="${k}" aria-pressed="${k===tab}">${v}</button>`).join('')}
  ${inApp?`<a href="/researchlab/#benchmark" class="st-tablink">${t('17 种算法比较','Compare 17 algorithms')} ↗</a>`:''}</div>
@@ -80,7 +81,8 @@ function renderChrome(){
    const next=b.dataset.tab
    if(trainingTab(next)&&table?.config?.mode!==next)training=null
    tab=next;renderSource();syncPage()
-   if(next==='demo')await load('demo',kind==='demo'&&ref?ref:'heart_logistic')
+   if(next==='portfolio')await portfolio()
+   else if(next==='demo')await load('demo',kind==='demo'&&ref?ref:'heart_logistic')
    else if(next==='saved'&&spec&&['bench','run','site'].includes(kind)){calc.hidden=false;$('#st-bind-models').disabled=false;$('#st-style').disabled=false;$('#st-export').disabled=false}
    else if(trainingTab(next)&&training&&kind==='browser'){calc.hidden=false;$('#st-bind-models').disabled=false;$('#st-style').disabled=false;$('#st-export').disabled=false}
    else hideDraft()
@@ -90,7 +92,9 @@ function renderChrome(){
 function renderSource(){
  all('[data-tab]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.tab===tab)))
  const root=$('#st-source')
- if(tab==='demo'){
+ if(tab==='portfolio'){
+   root.innerHTML=`<section class="st-info"><b>${t('模拟示范 · 3 个独立模型','Simulation · 3 independent fits')}</b><small>${t('四个虚拟中心共 4,800 人，按中心留出 1,200 人。预测示例为术后 30 天、90 天并发症及 30 天再入院。替换为自己的数据时，请按结局与时间窗分别训练模型。','Four simulated sites and 4,800 participants. A site of 1,200 is held out. Example endpoints include complications at days 30 and 90 and readmission by day 30. Use separately trained models for your own endpoints and time windows.')}</small></section>`
+ }else if(tab==='demo'){
    const [ds,algo]=kind==='demo'&&ref?ref.split('_'):['heart','logistic']
    const methodOptions=[true,false].map(simple=>`<optgroup label="${simple?t('列线图 · 7 种','Nomograms · 7'):t('敏感性图 · 11 种','Sensitivity · 11')}">${methods.filter(row=>row.nomogram===simple).map(row=>opt(row.id,en?row.en:row.name,algo)).join('')}</optgroup>`).join('')
    root.innerHTML=`<div class="st-select">${select('st-dataset',t('公开数据集','Public dataset'),opts(Object.entries(dataSets).map(([k,v])=>[k,v[Number(en)]]),ds))}
@@ -133,7 +137,15 @@ function use(type,key,model,opt={}){
  if(spec.source!=='browser')training=null
  methodNote();syncPage();status()
 }
-async function load(type,key){
+async function portfolio(){
+   hideDraft();busy=true
+   try{
+     const data=await json(new URL('simulation.json',location.href))
+     const {spec:model,options:setting}=ResearchLayouts.studyExample(data,en)
+     use('portfolio','',model,setting)
+   }finally{busy=false}
+ }
+ async function load(type,key){
  const ticket=++revision
  busy=true;$('#st-bind-models').disabled=true;$('#st-style').disabled=true;$('#st-export').disabled=true
  calc.hidden=true
@@ -145,6 +157,10 @@ async function load(type,key){
    }
    if(type!=='demo'&&(!inApp||!['bench','run','site'].includes(type)||!/^[0-9a-f]{24}$/.test(key)))throw Error(t('请在本机打开该模型。','Open this model in the desktop application.'))
    const data=await json(type==='demo'?libraryPath(key):'/api/scorecard/model/'+type+'/'+key)
+   if(type==='demo'){
+     const stats=await json(new URL('validation.json',location.href)).catch(()=>({}))
+     if(stats[data.revision])Object.assign(data.stats,stats[data.revision])
+   }
    if(ticket===revision)use(type,key,data)
  }catch(err){
    if(ticket===revision){spec=null;mounted=null;calc.replaceChildren();status(err.message)}
@@ -412,7 +428,7 @@ function trainingFields(){
       const entry=training.results.find(r=>r.key===k)
       if(!entry)return
       training.selected=k
-      use('browser','',entry.spec,{...options,title:''});report()
+      use('browser','',entry.spec,{...options,title:'',panels:[],endpoint:'',population:'',horizon:'',timing:'',citation:'',description:''});report()
    })
  }
  report()
@@ -427,7 +443,7 @@ function trainingFields(){
    try{
      const msg={table,params:read()}
      const r=typeof Worker==='undefined'?T.train(table,msg.params):await new Promise((resolve,reject)=>{
-       const worker=new Worker('train.js?v=8810d9f55925a3')
+       const worker=new Worker('train.js?v=70f782790b3a66')
        const timer=setTimeout(()=>{worker.terminate();reject(Error(t('计算超时。','Training timed out.')))},msg.params.tune.enabled?600000:180000)
        function end(){clearTimeout(timer);worker.terminate()}
        worker.onmessage=ev=>{if(ev.data.tuneProgress){const [i,n,f,k]=ev.data.tuneProgress;status(t('调参组 ','Trial ')+i+' / '+n+t('　验证折 ',' · Fold ')+f+' / '+k,true);return}end();ev.data.error?reject(Error(ev.data.error)):resolve(ev.data)}
@@ -530,6 +546,7 @@ function deliver(){
  <small>${e(en?spec.methodEN:spec.method)} · ${spec.features.length} ${t('个变量','predictors')} · ${e(ResearchLayouts.names(en,!!S.ruler(spec))[ResearchLayouts.ids.indexOf(ResearchLayouts.cleanKey(options.layout))])} · ${e(spec.revision||t('本页生成','Built in this page'))}</small></div>
  <div class="st-step"><div><h3>${t('独立网页','Standalone calculator')}</h3><small>${t('双击 HTML 即可离线运行，中英文切换和图形导出均保留。','Open the HTML file offline. It includes both languages and figure exports.')}</small></div><button id="st-html" class="st-main">${t('下载 HTML','Download HTML')}</button></div>
  <div class="st-step"><div><h3>${t('静态站点包','Static site package')}</h3><small>${t('ZIP 包含首页、错误页和响应头配置。支持 Cloudflare Pages 直接上传。','ZIP includes the homepage, 404 page and response headers for Cloudflare Pages Direct Upload.')}</small></div><button id="st-zip">${t('下载 Pages ZIP','Download Pages ZIP')}</button></div>
+ <div class="st-step"><div><h3>GitHub Pages</h3><small>${t('解压后将目录内容放入独立仓库根目录，发布 main 分支的根路径。包含 .nojekyll，模型只在浏览器运行。','Extract to a dedicated repository root and publish the main branch from its root. Includes .nojekyll. The calculator runs locally in the browser.')}</small></div><button id="st-gh">${t('下载 GitHub ZIP','Download GitHub ZIP')}</button></div>
  <div class="st-step"><div><h3>${t('模型配置','Model configuration')}</h3><small>${t('保留拟合参数、字段范围、标签和配色，供本页再次导入。','Keep fitted parameters, ranges, labels and colours for reimport.')}</small></div><button id="st-config">${t('保存 JSON','Save JSON')}</button></div>
  <div class="st-mute st-spaced">${t('发布包不含病例表、当前试算输入、逐例结果或 Python 模型文件。网页源码可以查看字段原名、类别、范围、填补值和拟合参数。请先核查授权与披露风险。','Files omit case rows, current inputs, row-level results and Python objects. The source reveals field names, levels, ranges, imputation values and fitted parameters. Check permission and disclosure risk.')}</div>
  ${local?`<div class="st-headline"><h3>${t('本机发布','Publish on this computer')}</h3>
@@ -559,12 +576,12 @@ function deliver(){
       C.download(new Blob([JSON.stringify(opts,null,2)],{type:'application/json'}),'researchlab-model.json')
    }else{
       const html=await E.makeHTML(opts,await E.source())
-      const file=format==='html'?new Blob([html],{type:'text/html;charset=utf-8'}):E.site(html)
-      C.download(file,format==='html'?'research-calculator.html':'research-calculator-pages.zip')
+      const file=format==='html'?new Blob([html],{type:'text/html;charset=utf-8'}):format==='github'?E.github(html):E.site(html)
+      C.download(file,format==='html'?'research-calculator.html':format==='github'?'research-calculator-github.zip':'research-calculator-pages.zip')
    }
    message(t('已生成文件。发布前请用相同输入核对结果。','File generated. Recheck predictions with identical inputs before publishing.'))
  }
- for(const [id,fmt] of [['st-html','html'],['st-zip','zip'],['st-config','json']]){
+ for(const [id,fmt] of [['st-html','html'],['st-zip','zip'],['st-gh','github'],['st-config','json']]){
    const b=$('#'+id);b.onclick=()=>act(b,()=>save(fmt))
  }
  if(!inApp)return
@@ -636,11 +653,13 @@ try{
    }
  }
  kind=initialKind;ref=initial
+ if(params.get('example')==='outcomes')tab='portfolio'
  if(params.get('new')==='manual'){tab='manual';params.delete('new')}
  if(trainingTab(params.get('new'))){tab=params.get('new');params.delete('new')}
  renderChrome()
  $('#language').onclick=switchLanguage
- if(tab==='manual'||trainingTab(tab)){
+ if(tab==='portfolio')await portfolio()
+ else if(tab==='manual'||trainingTab(tab)){
    const token=location.hash.match(/^#cohort-([0-9a-f]{32})$/)?.[1]
    if(token&&trainingTab(tab)){
       const ch=new BroadcastChannel('rl-clinic-'+token)

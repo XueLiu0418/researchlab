@@ -1,8 +1,8 @@
-import {previewHTML} from './reading-visual.mjs?v=8810d9f55925a3'
+import {previewHTML} from './reading-visual.mjs?v=70f782790b3a66'
 // Compare an author's revision against the text captured with the figure.
 // This reports lexical drift, not statistical validity or correctness.
-import {h} from './labkit.mjs?v=8810d9f55925a3'
-import {locale} from './figure-reading.mjs?v=8810d9f55925a3'
+import {h} from './labkit.mjs?v=70f782790b3a66'
+import {locale} from './figure-reading.mjs?v=70f782790b3a66'
 export const fields=['title','caption','read','conclusion','limit']
 export const freezeOriginal=q=>Object.fromEntries(fields.map(k=>[k,String(q[k]??'')]))
 const numbers=/[+\-−]?(?:\d{1,3}(?:,\d{3})+(?:\.\d+)?|(?:\d*\.)?\d+)(?:[eE][+\-−]?\d+)?(?:[ \u00a0]?[%％‰])?/gu

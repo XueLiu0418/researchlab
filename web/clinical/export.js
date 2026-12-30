@@ -44,6 +44,11 @@
    }
    x.model=cleanModel(spec.model)
    x.stats=picked(spec.stats||{},['train','test','auc','ap','brier'])
+   const groups=spec.stats?.groups,cm=spec.stats?.cm
+   if(Array.isArray(groups)&&groups.length>=2&&groups.length<=20&&groups.every(a=>Array.isArray(a)&&a.length===3&&Number.isFinite(a[0])&&a[0]>=0&&a[0]<=1&&Number.isInteger(a[1])&&Number.isInteger(a[2])&&a[1]>=0&&a[1]<=a[2]&&a[2]>=5)&&groups.reduce((s,q)=>s+q[2],0)===x.stats.test){
+     x.stats.groups=groups.map(q=>q.slice())
+     if(Array.isArray(cm)&&cm.length===4&&cm.every(i=>Number.isInteger(i)&&i>=0)&&cm.reduce((s,i)=>s+i,0)===x.stats.test)x.stats.cm=cm.slice()
+   }
    if(global.ResearchLayouts){
      const L=global.ResearchLayouts
      Object.assign(options,L.metadata(opt),{layout:L.cleanKey(opt.layout),denominator:opt.denominator===1000?1000:100,probe:Number.isInteger(opt.probe)&&x.features[opt.probe]?opt.probe:0})
@@ -55,7 +60,7 @@
    return {spec:x,options}
  }
  async function makeHTML(data,files){
-   const code=['scoring.js','figure.js','views.js','calculator.js'].map(k=>files[k]||'').join('\n;\n').replace(/\r\n?/g,'\n')
+   const code=['scoring.js','figure.js','attribution.js','views.js','calculator.js'].map(k=>files[k]||'').join('\n;\n').replace(/\r\n?/g,'\n')
    const style=files['calculator.css'].replace(/\r\n?/g,'\n')
    if(!global.crypto?.subtle)throw Error('请通过 HTTPS 或 localhost 导出。 Use HTTPS or localhost.')
    const digest=await crypto.subtle.digest('SHA-256',utf8(code))
@@ -74,7 +79,7 @@
 <script>${code}</script></body></html>`
  }
  async function source(){
-   const names=['scoring.js','figure.js','views.js','calculator.js','calculator.css']
+   const names=['scoring.js','figure.js','attribution.js','views.js','calculator.js','calculator.css']
    const pairs=await Promise.all(names.map(async k=>{
      const path=k.endsWith('.js')?Array.from(document.querySelectorAll('script[src]')).find(a=>new URL(a.src).pathname.endsWith('/'+k))?.src:Array.from(document.querySelectorAll('link[href]')).find(a=>new URL(a.href).pathname.endsWith('/'+k))?.href
      const r=await fetch(path||k,{cache:'no-cache',mode:'same-origin'})
@@ -89,6 +94,6 @@
  function site(html){
    return zip({'index.html':html,'_headers':headers,'404.html':'<!doctype html><meta charset="utf-8"><title>404</title><h1>404</h1><a href="./">打开计算器 · Open calculator</a>'})
  }
- global.ResearchExport={site,zip,packageData,makeHTML,source,headers}
+ global.ResearchExport={site,github:html=>zip({'index.html':html,'.nojekyll':'','404.html':'<!doctype html><meta charset="utf-8"><title>404</title><h1>404</h1><a href="./">Calculator</a>'}),zip,packageData,makeHTML,source,headers}
 })(typeof window==='undefined'?globalThis:window)
 

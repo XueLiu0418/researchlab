@@ -1,4 +1,4 @@
-import {t,parseCSV,sha} from './labkit.mjs?v=8810d9f55925a3'
+import {t,parseCSV,sha} from './labkit.mjs?v=70f782790b3a66'
 import {jStat,unzipSync,strFromU8} from './vendor/research.mjs'
 const ok=(v,z,e)=>{if(!v)throw Error(t(z,e))}
 const labels=Array.from({length:22},(_,i)=>String(i+1)).concat(['X','Y','MT'])

@@ -1,2 +1,2 @@
-import {mount as lab} from './pathomics.js?v=8810d9f55925a3'
+import {mount as lab} from './pathomics.js?v=70f782790b3a66'
 export const mount=(el,ctx)=>lab(el,ctx,'ihc')

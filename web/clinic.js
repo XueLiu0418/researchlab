@@ -1,6 +1,6 @@
-import {t,h,n,field,area,select,items,save,styleSheet,listenWhileMounted,useButtons} from './labkit.mjs?v=8810d9f55925a3'
-import {receive} from './handoffs.mjs?v=8810d9f55925a3'
-import {activeCohort,setCohort,example,cohorts,readFile,roleKey,dictionaryPanel,dictChange,downloadDict,raiseTransfer} from './clinical-core.mjs?v=8810d9f55925a3'
+import {t,h,n,field,area,select,items,save,styleSheet,listenWhileMounted,useButtons} from './labkit.mjs?v=70f782790b3a66'
+import {receive} from './handoffs.mjs?v=70f782790b3a66'
+import {activeCohort,setCohort,example,cohorts,readFile,roleKey,dictionaryPanel,dictChange,downloadDict,raiseTransfer} from './clinical-core.mjs?v=70f782790b3a66'
 
 const paths=()=>[
   {k:'prediction',tag:'01   /   PREDICTION',title:t('预测风险','Predict risk'),lead:t('哪些人更可能发生结局？','Who is likely to experience the outcome?'),desc:t('明确预测时点 → 训练与调参 → 校准、区分度及临床净获益。','Set a prediction time, train and tune, then assess calibration, discrimination and net benefit.'),tools:[
@@ -10,6 +10,7 @@ const paths=()=>[
    ['moe',t('MoE 混合专家','Mixture of experts'),t('门控特征、专家分工与独立留出表现','Gating variables, expert use and holdout performance')],
    ['deep',t('表格深度学习','Deep learning'),t('网络结构、早停与学习曲线','Network, early stopping and learning curves')],
    ['tuning',t('自动调参','Hyperparameter tuning'),t('训练折内搜索与独立留出','Search within development folds')],
+   ['calculators',t('临床网页计算器模板','Clinical calculator templates'),t('8 种交互模板、SHAP 解释及独立网页部署','8 interactive templates, SHAP and static deployment')],
    ['nomogram',t('列线图与网页计算器','Nomogram and web calculator'),t('从系数、已训练模型或手动输入开始','Use coefficients, trained models or manual input')],
    ['biofig/roc',t('时间依赖 ROC','Time-dependent ROC'),t('右删失结局、多时点评估与置信区间','Right censoring, multiple horizons and uncertainty')],
    ['registry',t('模型登记与复核','Model registry'),t('查阅模型与可用条件','Inspect models and their intended use')]]},
@@ -99,5 +100,5 @@ export async function mount(main,ctx){
    if(/\.xlsx$/i.test(seed.file.name))return sendXlsx(seed.file)
    await set(readFile(seed.file));if(c&&seed.question&&!notice){c.question=seed.question;render()}
  }
- function sendXlsx(file){import('./handoffs.mjs?v=8810d9f55925a3').then(m=>m.sendTo('benchmark',{file}))}
+ function sendXlsx(file){import('./handoffs.mjs?v=70f782790b3a66').then(m=>m.sendTo('benchmark',{file}))}
 }

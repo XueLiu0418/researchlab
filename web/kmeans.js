@@ -1,2 +1,2 @@
-import {longitudinal} from './longitudinal.js?v=8810d9f55925a3'
+import {longitudinal} from './longitudinal.js?v=70f782790b3a66'
 export async function mount(main,ctx){return longitudinal(main,ctx,'kmeans')}

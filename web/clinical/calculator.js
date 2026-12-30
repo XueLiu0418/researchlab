@@ -64,8 +64,8 @@ function start(root,spec,options={},saved){
  const target=trans(spec.target,en),positive=trans(spec.positive,en)
  const type=rule?t('列线图','Nomogram'):t('单变量敏感性','Sensitivity')
  const note=rule?t('调整试算值时，图中标记与总分同步更新。点击图面可放大。','Edit the inputs to move the markers and recalculate the score.'):t('逐项改变输入并固定其余变量。图中范围无法换算成可相加的传统列线图分值。','Each variable is varied separately. These conditional ranges do not form an additive points scale.')
- const caption=validData?validData[en?4:3]:t('请核查变量定义、单位、时间顺序和适用人群。','Verify definitions, units, measurement timing and population.')
- const modelName=opt.title||t('二分类研究计算器','Binary research calculator')
+ const caption=spec.source==='simulation'?t('模拟教学数据。模型由虚拟样本训练，不能用于真实患者。','Synthetic training and test records. Never apply these models to patients.'):validData?validData[en?4:3]:t('请核查变量定义、单位、时间顺序和适用人群。','Verify definitions, units, measurement timing and population.')
+ const modelName=opt.title||(validData?trans(spec.target,en)+' · '+validData[0]:null)||t('二分类研究计算器','Binary research calculator')
  const base=rule?'nomogram':'sensitivity'
  let currentSVG='',last=null,isComplete=false
  const icon=`<svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>`
@@ -96,8 +96,8 @@ function start(root,spec,options={},saved){
  <aside class="sc-inputs"><div class="sc-score" aria-live="polite"><span>${t('正类概率','Positive probability')}</span><div class="sc-value"><b data-prob>—</b><span data-total></span></div>
  <div class="sc-track"><i data-fill></i><b style="left:${100*spec.threshold}%"></b></div><div class="sc-caption" data-cut></div>
  <div class="sc-warn" role="status" hidden></div></div>
- <div class="sc-sub"><h2>${t('单例试算','Inputs')}</h2><div><button data-reset type="button">${t('参考值','Reference')}</button><button data-clear type="button">${t('清空','Clear')}</button></div></div>
- <div class="sc-controls">${form}</div><p class="sc-foot">${t('参考值来自各变量的中位数、众数或手动设定值，组合仅作演示。','Reference values are medians, modes or specified defaults. The combination is illustrative.')}</p></aside>
+ <div class="sc-sub"><h2>${t('单例试算','Inputs')}</h2><div><button data-reset type="button">${t('参考值','Reference')}</button>${global.ResearchSHAP?`<button data-scenario type="button">${t('示例 B','Example B')}</button>`:''}<button data-clear type="button">${t('清空','Clear')}</button></div></div>
+ <div class="sc-controls">${form}</div><p class="sc-foot">${t('参考值采用模型的默认组合。示例 B 由开发范围生成，两者均非真实病例。','Reference uses model defaults. Example B is generated from input ranges. Neither is a real patient.')}</p></aside>
  </div>
  <details class="sc-details"><summary>${t('模型说明与计算核对','Model details and calculation check')}</summary><div class="sc-detailtext">
  <div data-check></div>
@@ -110,6 +110,7 @@ function start(root,spec,options={},saved){
  </div></details><p class="sc-disclaimer">${t('仅供科研与教学，不用于诊断、治疗或个人健康决策。输入在本页计算。','Research and teaching only. No diagnosis, treatment or individual health decisions. Inputs are evaluated in this page.')}</p>
  <dialog class="sc-dialog"><div class="sc-tools"><h2>${type}</h2><button type="button" data-close>${t('关闭','Close')} ×</button></div><div data-zoom></div></dialog>`
  const layouts=global.ResearchLayouts?.attach(root,spec,opt,values,refresh)
+ const effects=global.ResearchSHAP?.attach(root,spec,opt,values,refresh)
  const stem=()=>opt.layout&&opt.layout!=='classic'?opt.layout:base
  function show(){
   const outside=[]
@@ -154,6 +155,12 @@ function start(root,spec,options={},saved){
   $('[data-check]').textContent=rule&&isComplete?t('积分换算概率与直接预测的绝对差 ','Absolute probability difference after points conversion ')+Math.abs(result.viaPoints-prob).toExponential(2):''
   spec.features.forEach((f,i)=>{ $('#sc-each-'+i).textContent=highlight?result.points[i].toFixed(1)+t(' 分',' pt'):'' })
   const custom=layouts?.render(input,result,isComplete,outside)
+  effects?.update(input,isComplete&&(!layouts||layouts.disclose))
+  if(layouts&&!layouts.disclose){
+    $('[data-prob]').textContent='—';$('[data-total]').textContent='';$('[data-fill]').style.width='0';$('[data-cut]').textContent=t('请先分步核对输入','Review your entries first')
+    $('[data-check]').textContent='';if(mix)mix.hidden=true
+    all('.sc-field [id^="sc-each-"]').forEach(x=>x.textContent='')
+  }
   if(custom){
     currentSVG=custom.svg
     $('.sc-chart').innerHTML=custom.svg||'<p class="sc-prompt">'+e(custom.prompt)+'</p>'
@@ -166,6 +173,7 @@ function start(root,spec,options={},saved){
     globalThis.LabPredictGuide?.calculator($('.sc-chart'),{lang:en?'en':'zh',spec,result,ready:isComplete,rule,atRef,outside,positive,model:modelName})
   }
   all('[data-svg],[data-png],[data-print],[data-large]').forEach(el=>{el.disabled=!currentSVG})
+  if(opt.layout==='shap')$('[data-print]').disabled=!isComplete
   $('.sc-error').textContent=''
  }
  let handle
@@ -178,6 +186,7 @@ function start(root,spec,options={},saved){
  all('[data-field]').forEach((el,i)=>{
    const f=spec.features[i]
    const change=()=>{
+     effects?.cancel();layouts?.edited()
      values[i]=el.value===''?'':f.type==='category'?f.levels[+el.value]:Number(el.value)
      clearTimeout(handle);handle=setTimeout(refresh,rule?25:95)
    }
@@ -185,7 +194,7 @@ function start(root,spec,options={},saved){
  })
  all('.sc-options input').forEach(el=>el.oninput=refresh)
  function reset(clear){
-    if(clear)layouts?.clear()
+    if(clear){layouts?.clear();effects?.clear()}else layouts?.edited()
     spec.features.forEach((f,i)=>{
        values[i]=clear?'':f.fill
        $('#sc-var-'+i).value=clear?'':f.type==='number'?f.fill:String(f.levels.indexOf(f.fill))
@@ -193,17 +202,21 @@ function start(root,spec,options={},saved){
  }
  $('[data-reset]').onclick=()=>reset(false)
  $('[data-clear]').onclick=()=>reset(true)
+ if($('[data-scenario]'))$('[data-scenario]').onclick=()=>{layouts?.edited();global.ResearchSHAP.scenario(spec).forEach((x,i)=>{
+   const f=spec.features[i]
+   values[i]=x;$('#sc-var-'+i).value=f.type==='number'?x:String(f.levels.indexOf(x))
+ });refresh()}
  $('[data-svg]').onclick=()=>{refresh();if(currentSVG)download(new Blob([currentSVG],{type:'image/svg+xml;charset=utf-8'}),stem()+'.svg')}
  $('[data-png]').onclick=async()=>{
    refresh();if(!currentSVG)return
    try{download(await bitmap(currentSVG),stem()+'-600dpi.png')}catch{$('.sc-error').textContent=t('图版较大，请下载矢量 SVG。','Please save the vector SVG for this figure.')}
  }
- $('[data-print]').onclick=()=>{refresh();if(currentSVG)window.print()}
- $('[data-large]').onclick=()=>{refresh();if(currentSVG){$('[data-zoom]').innerHTML=currentSVG;$('.sc-dialog').showModal()}}
+ $('[data-print]').onclick=()=>{refresh();if(currentSVG||opt.layout==='shap'&&effects?.answer)window.print()}
+ $('[data-large]').onclick=()=>{refresh();if(currentSVG){$('.sc-dialog h2').textContent=$('.sc-paper h2').textContent;$('[data-zoom]').innerHTML=currentSVG;$('.sc-dialog').showModal()}}
  $('.sc-chart').onclick=()=>{if(currentSVG)$('[data-large]').click()}
  $('[data-close]').onclick=()=>$('.sc-dialog').close()
  refresh()
- return {get values(){return [...values]},get svg(){return currentSVG},get result(){return last},options:opt,refresh}
+ return {get values(){return [...values]},get svg(){return currentSVG},get result(){return last},get explanation(){return effects?.answer||null},options:opt,refresh}
 }
 global.ResearchCalculator={start,reference,download,bitmap,crc32,profile}
 function boot(){

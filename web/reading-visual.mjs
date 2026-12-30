@@ -1,6 +1,6 @@
 // Only explicit chart-to-note pairings may generate an illustration. References
 // live exactly as long as their mounted reading, with no capture of the page.
-import {asPNG,t,h} from './labkit.mjs?v=8810d9f55925a3'
+import {asPNG,t,h} from './labkit.mjs?v=70f782790b3a66'
 const links=new WeakMap()
 const pngStart='data:image/png;base64,'
 const maxURI=8400000

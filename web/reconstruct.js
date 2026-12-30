@@ -1,6 +1,6 @@
-import {mountMesh} from './mesh-studio.mjs?v=8810d9f55925a3'
+import {mountMesh} from './mesh-studio.mjs?v=70f782790b3a66'
 export const mount=(main,ctx)=>mountMesh(main,ctx,async(main,ctx)=>{
- const old=await import('./reconstruct-classic.mjs?v=8810d9f55925a3')
+ const old=await import('./reconstruct-classic.mjs?v=70f782790b3a66')
  await old.mount(main,ctx)
  const link=document.createElement('button');link.textContent=globalThis.LabLang?.current==='en'?'3D studio':'返回三维工作室';link.onclick=()=>ctx.go('reconstruct')
  main.querySelector('.bar')?.append(link)

@@ -1,4 +1,4 @@
-import {locale,dec as f,pct,finite,describe,extent,direction,interval,readNote,figureGuide} from './figure-reading.mjs?v=8810d9f55925a3'
+import {locale,dec as f,pct,finite,describe,extent,direction,interval,readNote,figureGuide} from './figure-reading.mjs?v=70f782790b3a66'
 const tab=(a,b,c,d=[],title='')=>({read:a,conclusion:b,limit:c,evidence:d,title})
 const group=k=>'G'+(k+1)
 function output(fig,v,d,overview,panels,warning='',title=''){

@@ -1,8 +1,8 @@
-import {t} from './labkit.mjs?v=8810d9f55925a3'
-import {moduleLabels} from './module-labels.mjs?v=8810d9f55925a3'
-import {methodIndex} from './method-index.mjs?v=8810d9f55925a3'
-import {bank} from './validation-core.mjs?v=8810d9f55925a3'
-import {calibrationReading,distributionReading} from './view-readings.mjs?v=8810d9f55925a3'
+import {t} from './labkit.mjs?v=70f782790b3a66'
+import {moduleLabels} from './module-labels.mjs?v=70f782790b3a66'
+import {methodIndex} from './method-index.mjs?v=70f782790b3a66'
+import {bank} from './validation-core.mjs?v=70f782790b3a66'
+import {calibrationReading,distributionReading} from './view-readings.mjs?v=70f782790b3a66'
 const families={"logistic":"Logistic 回归","l1":"L1 Logistic 回归","elastic":"弹性网 Logistic 回归","mle":"无惩罚 Logistic 回归","probit":"Probit 回归","cloglog":"互补双对数回归","lda":"收缩线性判别分析","qda":"正则二次判别分析","gaussian":"高斯朴素贝叶斯","cart":"CART 决策树","forest":"随机森林","extra":"极端随机树","boost":"梯度提升树","ada":"AdaBoost","mlp":"多层感知机","xgb":"XGBoost","lgbm":"LightGBM","cat":"CatBoost"};
 const catalog=[
  ['nomogram','列线图与网页计算器','Nomogram · SVG · PNG · HTML · Cloudflare Pages','公开模型、回归系数、自主拟合与独立网页部署'],

@@ -175,5 +175,7 @@
   "火山图、热图、GO、KEGG、韦恩、ROC、小提琴和弦图": "Volcano, heatmap, GO, KEGG, Venn, ROC, violin and chord",
   "在生信绘图中继续": "Continue in bioinformatics figures",
   "独立队列验证": "Independent cohort validation",
-  "固定模型、配对重抽样、分组校准与决策曲线": "Frozen models, paired bootstrap, calibration and net benefit"
+  "固定模型、配对重抽样、分组校准与决策曲线": "Frozen models, paired bootstrap, calibration and net benefit",
+  "临床网页计算器模板": "Clinical calculator templates",
+  "列线图、自然频数、情景对比、多结局、分步问答与 SHAP 解释": "Nomograms, natural frequencies, scenarios, endpoints, questionnaires and SHAP"
 }

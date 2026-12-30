@@ -1,4 +1,4 @@
-import {english,t,n,h,table} from './labkit.mjs?v=8810d9f55925a3'
+import {english,t,n,h,table} from './labkit.mjs?v=70f782790b3a66'
 const names={
  trends:'全期趋势',segments:'分段斜率',annual:'年度估计与拟合',selection:'选模依据',components:'变化分解',standard_rates:'标化率与粗率',age_effects:'各年龄贡献',age_audit:'标化明细',orders:'六种替换顺序',
  inequality:'年度梯度',resampling:'地区自助法区间',ranked:'地区排序',concentration:'集中曲线数据',validation:'效度比较',permutation:'配对置换',matches:'效标配对',leave_out:'逐地区排除',strata:'末年效标分层',qci:'QCI 全期明细',
