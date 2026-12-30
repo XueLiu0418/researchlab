@@ -1,0 +1,50 @@
+.pc-dialog{width:min(825px,95vw);max-height:91vh;overflow:auto;border:1px solid #d6deee;color:#172847;border-radius:15px;padding:20px;background:#f7f9fd;box-shadow:0 18px 64px #1c2b5733}
+.pc-dialog::backdrop{background:#19233d5e;backdrop-filter:blur(2px)}
+.pc-dialog .pc{padding:0;margin:0}
+.pc .lx-head p{font-size:14px;color:#536584;max-width:700px}
+.pc .pc-grid{display:grid;grid-template-columns:minmax(218px,26%) minmax(0,1fr);gap:20px;align-items:start}
+.pc-dialog .pc .pc-grid{grid-template-columns:1fr}
+.pc .pc-grid aside,.pc-panel{min-width:0;background:white;border-radius:14px;border:1px solid #dae2ee;overflow:hidden}
+.pc .pc-grid aside{padding:15px;position:sticky;top:12px}
+.pc .pc-list{overflow:auto;max-height:67vh;margin-top:16px}
+.pc .pc-list button{font-size:13px;white-space:normal;border:0;display:flex;justify-content:space-between;text-align:left;font-weight:500;color:#21365e;width:100%;height:auto;padding:10px;gap:8px}
+.pc .pc-list button[aria-pressed=true],.pc .pc-tabs button[aria-pressed=true]{background:#eaf0fc;color:#2e4295;font-weight:620}
+.pc .pc-header{padding:18px 22px 0;background:linear-gradient(132deg,#f6f8ff,#fff);border-bottom:1px solid #e4e9f2}
+.pc .pc-header .lx-between{flex-wrap:wrap;gap:9px}
+.pc .pc-header h2{font-size:22px;margin:0}
+.pc [data-progress]{font-size:13px;color:#324b92}
+.pc a{font-size:13px;color:#304695}
+.pc .pc-track{height:4px;border-radius:4px;background:#e3e8f5;margin-top:14px}
+.pc .pc-track i{display:block;background:#4257ad;height:100%;border-radius:4px}
+.pc .pc-tabs{display:flex;gap:8px;margin:13px 0;flex-wrap:wrap}
+.pc .pc-tabs .lx-button{border-color:transparent;background:transparent;color:#546482;min-height:31px;padding:6px 10px;font-size:13px}
+.pc .pc-inner,.pc .pc-bottom{padding:18px 22px}
+.pc .pc-inner{font-size:14px}
+.pc .pc-caution{border-left:3px solid #7b8fce;background:#f5f7fd;padding:10px 14px;margin-bottom:15px;border-radius:0 8px 8px 0;color:#3a5073;line-height:1.65;font-size:13px}
+.pc .pc-items>section{border-bottom:1px solid #e4eaf3;display:grid;grid-template-columns:32px minmax(0,1fr);padding:18px 0;gap:7px;color:#14294c}
+.pc .pc-items>section:last-child{border-bottom:none;padding-bottom:5px}
+.pc .pc-items .pc-no{padding-top:2px;color:#6075ac;font-size:13px;font-weight:640}
+.pc .pc-items label{font-size:14px;display:block;line-height:1.65}
+.pc .pc-assign{margin-top:9px;display:flex;gap:8px;align-items:start}
+.pc .pc-assign select,.pc .pc-assign textarea{border:1px solid #dce3ed;border-radius:7px;background:#fff;height:36px;min-height:36px;font:inherit;font-size:13px;color:#37507c;line-height:18px;padding:8px}
+.pc .pc-assign textarea{flex:1;min-width:0;field-sizing:content;height:auto;resize:vertical}
+.pc .pc-assign select{width:max-content;max-width:50%;flex:none}
+.pc [data-state=done] select{background:#eef3ff;color:#2c4896;border-color:#a1b5e5}
+.pc [data-state=query] select{background:#ffefe7;color:#86401a;border-color:#d9ad94}
+.pc .pc-items small{color:#93411c;font-size:12px}
+.pc .pc-bottom{border-top:1px solid #e4eaf3;display:flex;align-items:center;flex-wrap:wrap;gap:14px}
+.pc .pc-bottom small{flex:1 1 225px}
+.pc .pc-links{display:flex;flex-wrap:wrap;gap:8px 18px}
+.pc .pc-links a:hover{text-decoration:underline}
+.pc .pc-sources{display:grid;gap:12px;padding:11px 0 20px}
+.pc .pc-learning>div{display:grid;grid-template-columns:32px minmax(0,1fr);gap:12px;padding:16px 0;border-bottom:1px solid #e4eaf3}
+.pc .pc-learning span{color:#5067a9;font-size:15px;font-weight:700}
+.pc .pc-learning b{font-size:16px}
+.pc .pc-learning p{color:#3c5272;margin:5px 0 10px}
+.pc .pc-journal article{padding:14px 0;border-bottom:1px solid #e2e9f1}
+.pc .pc-journal article>div{display:flex;align-items:center;gap:15px;flex-wrap:wrap}
+.pc .pc-journal p{margin:6px 0 0}
+.pc .pc-journal span{display:inline-block;padding:3px 7px;background:#eef2f8;font-size:12px;color:#526485;margin-right:8px}
+@media(max-width:800px){.pc .pc-grid{grid-template-columns:1fr}.pc .pc-grid aside{position:static}.pc .pc-list{max-height:175px}.pc .pc-header,.pc .pc-inner,.pc .pc-bottom{padding:13px}.pc-dialog{padding:9px}.pc .pc-items>section,.pc .pc-learning>div{grid-template-columns:23px minmax(0,1fr)}}
+@media(max-width:490px){.pc .pc-assign{flex-direction:column}.pc .pc-assign textarea,.pc .pc-assign select{width:100%;max-width:100%}}
+

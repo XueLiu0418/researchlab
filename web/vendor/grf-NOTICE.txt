@@ -1,0 +1,7 @@
+ResearchLab standalone grf WebAssembly engine. Modified 2026-12-28 · GNU GPL version 3.
+Based on the grf 2.6.1 C++ library (GRF developers, Stanford University and contributors).
+https://github.com/grf-labs/grf   https://cran.r-project.org/package=grf
+Original CRAN source, Eigen headers (RcppEigen 0.5.0.1-1) and complete changes are in grf-source.zip.
+The single-threaded port replaces asynchronous batch scheduling by synchronous execution, omits the progress poll and turns C++ exceptions into worker termination. Honest tree learning, split and prediction rules are unchanged. No embedded R executable or native thread required. External nuisance predictions are supplied by the caller. Web Worker only, no individual treatment recommendations.
+Build by extracting the zip, setting ZIG to the executable of ziglang 0.14.1 and running python build.py. The output is build/grf.wasm. After linking, the build script drops DWARF debug sections with build directory names.
+Zig 0.14.1, libc++ and WASI runtime: https://github.com/ziglang/zig/tree/0.14.1/lib

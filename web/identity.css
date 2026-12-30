@@ -1,0 +1,61 @@
+:root{--rl-canvas:#fff;--rl-ink:#19243d;--rl-mid:#505e79;--rl-blue:#3c4fc4;--rl-deep:#293875;--rl-tint:#f2f4ff;--rl-line:#dce2f1;--rl-focus:#6074de;--rl-rad:10px}
+body{accent-color:var(--rl-blue)}
+html:root{--ink:var(--rl-ink);--teal:var(--rl-blue);--bg:#fff;--pale:var(--rl-tint);--weak:var(--rl-mid);--line:var(--rl-line)}
+html body .brand::before{display:none}html body .brand img{display:block;width:32px;height:32px}
+html body .brand span{font:600 19px/1.22 var(--rl-sans,"Segoe UI","PingFang SC","Microsoft YaHei UI","Microsoft YaHei",Arial,sans-serif);letter-spacing:-.025em}
+html body .card.stats{--accent:#6751ab}html body .card.clinical{--accent:#324790}
+html body .plate:not([style*="background-image"]){filter:hue-rotate(17deg)}
+html body .toolitem b,html body .card h2{color:var(--rl-ink)}
+html body .toolitem small{color:var(--rl-mid)}
+html body :is(.sc,.st){--sc-navy:var(--rl-ink);--sc-muted:var(--rl-mid);--sc-blue:var(--rl-blue);--sc-teal:var(--rl-deep);--sc-edge:var(--rl-line);--sc-bg:#f7f8fe}
+html body[data-page=clinical]{background:#fff}html body #shell{border-bottom-color:var(--rl-line)}
+html body :is(.st-home,.st-local #language){color:var(--rl-deep)}
+html body .navwrap nav a.on::after{height:2px}
+html body dialog{color:var(--rl-ink)}html body .palette-box .theme-row.chosen{border-color:var(--rl-blue)}
+html body .lx button:not(.lx-primary):not([aria-pressed=true]):not([aria-current]):not(.lx-danger):focus-visible{outline-offset:3px}
+@media(max-width:900px){html body .brand span{font-size:16px}}
+@media(max-width:480px){html body .brand img{width:26px;height:26px}html[lang=zh-CN] body .brand span{display:none}}
+html body .lx{--lux:var(--rl-deep);--lt:var(--rl-blue);--lb:var(--rl-line);--lmuted:var(--rl-mid);--lbg:#f7f8fe;color:var(--rl-ink)}
+html body .lx :is(h1,h2,h3),html body .pagehead h1,html body .hero h2{color:var(--rl-ink)}
+html body .lx .lx-kicker,html body .lx summary,html body .lx .lx-label,html body .lx a:not(.lx-button):not(.ll-lead):not(.pa-route){color:var(--rl-blue)}
+html body .lx .lx-info,html body .lx .lx-chip{color:var(--rl-deep);background:var(--rl-tint);border-color:var(--rl-line)}
+html body .lx button.lx-primary,html body .lx a.lx-primary,html body .lx button[aria-current=step],html body .pa-steps button.here,html body button.main,html body a.btn.main{background:var(--rl-blue);border-color:var(--rl-blue);color:#fff}
+html body :is(button.main,.lx .lx-primary,.btn.main):hover{background:#2e3da1;border-color:#2e3da1;color:#fff}
+html body .lx .lx-stat{border-top-color:#a6b3dc}
+html body .lx .lx-stat b{color:var(--rl-ink)}
+html body .lx :is(input,textarea,select):focus-visible,html body a:focus-visible,html body button:focus-visible{outline:2px solid var(--rl-focus);outline-offset:2px}
+html body .lx input[type=checkbox],html body input[type=range]{accent-color:var(--rl-blue)}
+html body .ll-lead{background:linear-gradient(111deg,#1e2949 4%,#293968 60%,#344887)}
+html body .ll-lead small{color:#c1ceff}html body .ll-lead span{color:#e0e6ff}html body .ll-paper{color:#e1e7ff}
+html body .ll-modules svg{color:#485dbc}html body .ll-modules a:nth-child(3n+2) svg{color:#495c93}
+html body .ll-modules a{color:#233052;border-color:#e0e5f1}
+html body .ll-modules a:hover{color:#233597;background:#f6f7ff;border-color:#acbbea}
+html body .lx .pa-example :is(h2,h3,small),html body .lx .pa-example .lx-kicker{color:#f2f4ff}
+html body .lx .pa-hero :is(h2,h3,small){color:#f2f4ff}
+html body .lx .pa-example button.lx-primary{background:#435bba}
+html body .lx .rv-readout button{color:#f2f4ff}
+html body .ps-design{--deep:#3c4fc4;--navy:#19243d;--shade:#f5f7fe}
+html body :is(.fullversion,.lab-callout){background:#f4f6ff;color:#35437c;border-color:#dce3f7}
+html body .lab-callout strong{color:var(--rl-ink)}
+@media(max-width:550px){html body .navwrap nav{overflow-x:auto;scrollbar-width:thin;max-width:100%}}
+html body .toolcell .plate.method-plot{display:grid;align-items:center;background:none;filter:none;mix-blend-mode:normal;flex-shrink:0}
+html body .plate.method-plot svg{display:block;width:100%;height:100%}
+html body .toolcell:focus-within .plate.method-plot{transform:scale(1.05)}
+@media(prefers-reduced-motion:reduce){html body .plate.method-plot{transition:none;transform:none!important}}
+/* Portable interface typefaces */
+@font-face{font-family:ResearchInter;src:url("./vendor/InterLatin.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
+@font-face{font-family:ResearchSC;src:url("./vendor/ResearchSansSC.woff2?v=ec74853b0a8b68") format("woff2");font-weight:100 900;font-style:normal;font-display:swap;unicode-range:U+3000-9FFF,U+FF00-FFEF}
+:root{--rl-sans:ResearchInter,ResearchSC,"Segoe UI","PingFang SC","Microsoft YaHei UI","Microsoft YaHei","Noto Sans CJK SC",Arial,sans-serif}
+html:root,html body,html body :is(button,select,input,option,textarea,dialog,output,.brand b,.brand span,.lx,.sc,.st){font-family:var(--rl-sans);font-optical-sizing:auto}
+html body :is(input,output,th,td,.lx-stat,.lg-compare,.lg-lags,.ce-estimate,.pa-estimate,.metric,.stat){font-variant-numeric:lining-nums tabular-nums}
+html body .brand b{font-weight:720;letter-spacing:-.025em;font-size:21px}
+html body .brand span{font-weight:630;letter-spacing:-.04em}
+html body .lx h1{font-weight:660;letter-spacing:-.024em}
+html body .lx :is(h2,h3){font-weight:645;letter-spacing:-.012em}
+html body .lx .lx-stat{border-top:1px solid #c7d0e7;padding:13px 0 3px;gap:7px}
+html body .lx .lx-stat small{font-size:13px;font-weight:500;line-height:1.44;letter-spacing:.005em;color:#52627e}
+html body .lx .lx-stat b{font:625 clamp(22px,2.22vw,29px)/1.19 var(--rl-sans);letter-spacing:-.032em;font-variant-numeric:lining-nums tabular-nums;overflow-wrap:anywhere;color:#19274a}
+html body .lx :is(.ce-estimate>strong,.lg-compare strong,.lg-lags strong,.pa-estimate){font-family:var(--rl-sans);font-weight:625;letter-spacing:-.028em;font-variant-numeric:lining-nums tabular-nums}
+html body .lx th{font-weight:590}
+html body .lx .lx-stepbar b{font-family:var(--rl-sans);font-weight:630;font-variant-numeric:lining-nums tabular-nums}
+@media(max-width:640px){html body .lx .lx-stat{padding-top:10px;gap:5px}html body .lx .lx-stat small{font-size:12px}html body .lx .lx-stat b{font-size:21px}}

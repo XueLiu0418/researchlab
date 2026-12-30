@@ -1,0 +1,33 @@
+.pu-lab{--pu-blue:#3d50a9;--pu-line:#dce4ee;color:#203553}
+.pu-lab [hidden]{display:none!important}
+.pu-lab h1{font-size:28px;line-height:1.35}.pu-lab h3{font-size:16px;margin:0}
+.pu-lab .pu-head,.pu-lab .pu-row,.pu-lab .pu-tabs{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.pu-lab .pu-head{justify-content:space-between;margin:0 0 12px}.pu-lab .pu-tabs{gap:4px}
+.pu-lab .pu-box{background:#fff;border:1px solid var(--pu-line);border-radius:12px;padding:17px;min-width:0}
+.pu-lab small,.pu-lab p,.pu-lab #pu-status{font-size:13px;line-height:1.68;color:#536680;display:block}
+.pu-lab p,.pu-lab #pu-status{margin:12px 0}.pu-lab .pu-note{border-left:3px solid #384da9;background:#eff2fe;color:#29396d;padding:9px 14px}
+.pu-lab .pu-alert{border-left:3px solid #d99344;background:#fff6ea;padding:7px 12px;color:#905016}
+.pu-lab .pu-file{display:flex;align-items:center;flex-wrap:wrap;gap:10px;max-width:100%;overflow-wrap:anywhere}
+.pu-lab .pu-fields{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 16px;align-items:end;margin:14px 0 10px}
+.pu-lab .pu-fields label,.pu-lab #pu-select label{font-size:13px;color:#405778}
+.pu-lab .pu-fields input{margin-top:5px;height:36px;padding:6px 10px;font-size:14px}
+.pu-lab button,.pu-lab .btn{font-size:13px;padding:7px 11px}.pu-lab button.main{height:36px;background:var(--pu-blue);color:white}
+.pu-lab .pu-tabs button{font-size:12px;padding:6px 10px;min-height:30px}
+.pu-lab .pu-tabs [aria-pressed=true]{background:#ecf0ff;border-color:#b6c2ee;color:#354aaf;font-weight:600}
+.pu-lab .pu-metrics{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));margin:18px 0;gap:10px}
+.pu-lab .pu-metrics>div{border-left:2px solid #b7c6ea;padding-left:12px;display:flex;flex-direction:column;justify-content:space-between}
+.pu-lab .pu-metrics strong{display:block;font-size:21px;line-height:1.5;color:#233861;overflow-wrap:anywhere;font-weight:600}
+.pu-lab .pu-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+.pu-lab .pu-grid .pu-head{min-height:34px;margin:0}.pu-lab .pu-graph{width:100%;min-width:0}
+.pu-lab .pu-grid small{margin:10px 0 0}.pu-lab #pu-select{display:flex;align-items:center;gap:12px;font-size:12px;margin-top:10px}
+.pu-lab #pu-select label{display:flex;align-items:center;flex:1;gap:12px}
+.pu-lab #pu-select input{flex:1;width:80px;accent-color:var(--pu-blue);padding:0}
+.pu-lab .pu-compare{margin:16px 0}.pu-lab .pu-scroll{overflow:auto;max-width:100%}
+.pu-lab table{width:100%;font-size:13px;font-variant-numeric:tabular-nums}
+.pu-lab table th,.pu-lab table td{text-align:right;padding:9px 14px;white-space:nowrap}
+.pu-lab table th:first-child,.pu-lab table td:first-child{text-align:left}
+.pu-lab summary{cursor:pointer;font-size:14px;color:var(--pu-blue)}.pu-lab details .pu-scroll{margin:12px 0}
+.pu-lab .pu-row a{font-size:13px;color:var(--pu-blue)}.pu-lab .pu-export{margin:18px 2px}
+@media(max-width:1000px){.pu-lab .pu-metrics{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:850px){.pu-lab .pu-grid{grid-template-columns:1fr}.pu-lab .pu-fields{grid-template-columns:1fr 1fr}}
+@media(max-width:540px){.pu-lab h1{font-size:23px}.pu-lab .pu-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.pu-lab .pu-metrics strong{font-size:18px}.pu-lab .pu-box{padding:12px}.pu-lab .pu-row{gap:6px}.pu-lab button{font-size:12px}}

@@ -1,0 +1,26 @@
+.va-page{color:#233853;--va-rule:#dce4ee}
+.va-page [hidden]{display:none!important}
+.va-page h1{font-size:28px;line-height:1.35}.va-page h3{font-size:16px;margin:0}
+.va-page .va-bar,.va-page .va-line{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.va-page .va-bar{justify-content:space-between}.va-page .va-row{display:flex;flex-wrap:wrap}
+.va-page small,.va-page p,.va-page #va-status{display:block;font-size:13px;line-height:1.7;color:#536680}
+.va-page p,.va-page .va-save{margin:14px 0}.va-page .va-note{background:#eff2fe;border-left:3px solid #4256ba;color:#314184;padding:9px 14px}
+.va-page .va-alert{padding:7px 12px;background:#fff6e8;border-left:3px solid #d28b34;color:#875019}
+.va-page .va-card{min-width:0;padding:17px;background:#fff;border:1px solid var(--va-rule);border-radius:12px}
+.va-page .va-line a{font-size:13px;color:#3d50a9}.va-page button,.va-page .btn{font-size:13px;padding:7px 11px}
+.va-page button.main{background:#3d50aa;color:white}
+.va-page .va-fields,.va-page .va-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 16px;margin:15px 0 10px;align-items:end}
+.va-page .va-fields label{font-size:13px;color:#425675;min-width:0}
+.va-page input,.va-page select{font-size:14px;padding:6px 10px;height:36px;margin-top:5px}
+.va-page input[type=file]{padding:5px 0;font-size:13px}
+.va-page #va-inputs,.va-page #va-import .va-fields{grid-template-columns:repeat(2,minmax(0,1fr))}
+.va-page input:disabled{opacity:.6;background:#f4f6fa}
+.va-page details{margin-top:12px}.va-page summary{font-size:14px;color:#394ea6;cursor:pointer}
+.va-page .va-run{margin-top:14px;padding-top:14px;border-top:1px solid var(--va-rule)}
+.va-page .va-stats{margin:18px 0}.va-page .va-stats>div{padding-left:12px;border-left:2px solid #b7c7ec}
+.va-page .va-stats strong{font-size:21px;line-height:1.5;font-weight:550;color:#253969;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.va-page .va-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px;margin:14px 0}
+.va-page .va-grid .va-bar{min-height:33px}.va-page .va-grid select{font-size:12px;max-width:55%;width:auto;height:33px;margin:0}
+.va-page .va-grid .js-plotly-plot{width:100%;min-width:0}
+@media(max-width:850px){.va-page .va-grid{grid-template-columns:1fr}.va-page .va-fields,.va-page .va-stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:500px){.va-page h1{font-size:23px}.va-page .va-card{padding:12px}.va-page .va-stats strong{font-size:18px}.va-page #va-inputs,.va-page #va-import .va-fields{grid-template-columns:1fr}.va-page .va-grid select{max-width:100%}}

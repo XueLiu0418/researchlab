@@ -1,0 +1,336 @@
+"""Subject-level repeated-measurement and clustering models for ResearchLab.
+
+The Gaussian mixture log likelihood uses one term per subject. For a random
+intercept, integration is analytic, V_i=sigma^2 I + tau^2 11'. A constrained
+GLS profile M-step estimates a shared variance ratio. The Bernoulli model
+uses a product of conditionally independent logistic probabilities.
+"""
+import math
+import numpy as np
+from scipy.special import expit, logsumexp
+from scipy.optimize import minimize_scalar
+
+def ensure(test, message):
+    if not test:
+        raise ValueError(message)
+
+def integer(o,key,lo,hi):
+    v=float(o[key])
+    ensure(v.is_integer() and lo<=v<=hi,'Invalid '+key)
+    return int(v)
+
+def clean(obj):
+    if isinstance(obj,np.ndarray):return clean(obj.tolist())
+    if isinstance(obj,(np.bool_,bool)):return bool(obj)
+    if isinstance(obj,np.integer):return int(obj)
+    if isinstance(obj,(np.floating,float)):return float(obj) if math.isfinite(obj) else None
+    if isinstance(obj,dict):return {str(k):clean(v) for k,v in obj.items()}
+    if isinstance(obj,(list,tuple)):return [clean(v) for v in obj]
+    return obj
+
+def classify(post,prior=None):
+    n,k=post.shape
+    labels=post.argmax(1)
+    weights=post.mean(0) if prior is None else prior
+    uncertainty=-float(np.sum(post*np.log(np.maximum(post,1e-300))))
+    entropy=1.-uncertainty/(n*np.log(k)) if k>1 else None
+    agree=post.max(1)
+    groups=[]
+    for i in range(k):
+        sel=labels==i
+        ap=post[sel,i].mean() if sel.any() else None
+        prob=weights[i]
+        occ=(ap/(1-ap))/(prob/(1-prob)) if ap is not None and 0<ap<1 and 0<prob<1 else None
+        groups.append(dict(size=sel.sum(),proportion=sel.mean(),prior=prob,appa=ap,occ=occ,
+                uncertain=np.sum(agree[sel]<.7)))
+    return dict(groups=groups,entropy=entropy,entropy_sum=uncertainty,
+                min_n=min(g['size'] for g in groups),uncertain=(agree<.7).sum(),labels=labels,posterior=post)
+
+def solve(A,b):
+    try:return np.linalg.solve(A,b)
+    except np.linalg.LinAlgError:return np.linalg.lstsq(A,b,rcond=1e-10)[0]
+
+class Mixture:
+    def __init__(self,ev,degree,kind,hetero):
+        self.id=ev[:,0].astype(int)
+        self.time=ev[:,1]
+        self.y=ev[:,2].copy()
+        self.n=int(self.id.max())+1
+        self.m=len(self.y)
+        self.ni=np.bincount(self.id).astype(float)
+        self.degree=degree
+        self.model=kind
+        self.binary=kind=='logit'
+        self.random=kind=='mixed'
+        self.hetero=kind=='gaussian' and hetero
+        self.lo=self.time.min()
+        self.width=self.time.max()-self.lo
+        self.z=(self.time-self.lo)/self.width
+        self.X=np.vander(self.z,N=degree+1,increasing=True)
+        self.grid=np.unique(self.time)
+        if len(self.grid)>28:self.grid=np.linspace(self.lo,self.lo+self.width,41)
+        self.G=np.vander((self.grid-self.lo)/self.width,N=degree+1,increasing=True)
+        x=self.X; y=self.y
+        self.yy=self.group(y**2); self.sy=self.group(y)
+        self.xy=np.stack([self.group(f*y) for f in x.T],axis=1)
+        self.sx=np.stack([self.group(f) for f in x.T],axis=1)
+        self.xx=np.stack([[self.group(a*b) for a in x.T] for b in x.T],axis=2).transpose(1,0,2)
+        self.r2=np.sum(y*y)
+        self.floor=max(float(np.var(y))*1e-6,1.e-10)
+        ensure(np.linalg.matrix_rank(x)==degree+1,'The polynomial degree exceeds observed time support.')
+        if self.binary:ensure(np.isin(y,[0,1]).all(),'The logit model requires 0/1 outcomes.')
+    def group(self,a):
+        return np.bincount(self.id,weights=a,minlength=self.n)
+    def seed_features(self):
+        avg=self.sy/self.ni
+        centered=(self.sx[:,1]/self.ni)
+        v=self.xx[:,1,1]-self.ni*centered**2
+        slope=(self.xy[:,1]-self.sy*centered)/(v+.045)
+        mse=self.yy/self.ni-avg**2
+        return np.column_stack([avg,.35*slope,.5*np.sqrt(np.maximum(mse,0))])
+    def profiles(self,p):
+        k=p.shape[1]
+        a=p.T@self.xx.reshape(self.n,-1);a=a.reshape(k,self.degree+1,self.degree+1)
+        b=p.T@self.xy; yy=self.yy@p; nn=self.ni@p
+        def fit(ratio):
+            if ratio:
+                factor=ratio/(1+ratio*self.ni)
+                wt=factor[:,None]*p
+                aa=a-np.einsum('ig,ij,ik->gjk',wt,self.sx,self.sx)
+                bb=b-wt.T@(self.sx*self.sy[:,None])
+                vv=yy-wt.T@(self.sy**2)
+            else:
+                aa=a;bb=b;vv=yy
+            beta=np.stack([solve(aa[j],bb[j]) for j in range(k)])
+            error=vv-np.sum(beta*bb,axis=1)
+            if self.hetero:sigma=np.maximum(error/np.maximum(nn,1.e-10),self.floor)
+            else:sigma=np.full(k,max(self.floor,error.sum()/self.m))
+            obj=nn@np.log(sigma)+np.sum(error/sigma)+np.sum(np.log1p(ratio*self.ni))
+            return obj,beta,sigma
+        ratio=0.
+        if self.random:
+            opt=minimize_scalar(lambda u:fit(np.expm1(u))[0],bounds=(0.,math.log(1e4+1)),method='bounded',options={'xatol':1.e-5,'maxiter':38})
+            if opt.fun<fit(0)[0]-1.e-7:ratio=np.expm1(opt.x)
+        _,beta,sigma=fit(ratio)
+        return beta,sigma,sigma[0]*ratio
+    def logistic(self,p,prev):
+        k=p.shape[1]
+        beta=prev.copy() if prev is not None else np.zeros((k,self.degree+1))
+        for g in range(k):
+            v=p[self.id,g]; bb=beta[g].copy()
+            def likelihood(z):
+                eta=self.X@z
+                return np.dot(v,self.y*eta-np.logaddexp(0,eta))
+            ll=likelihood(bb)
+            for j in range(36):
+                a=expit(self.X@bb)
+                diff=self.X.T@(v*(self.y-a)); info=(self.X.T*(v*a*(1-a)))@self.X
+                step=solve(info+1.e-10*np.eye(len(bb)),diff)
+                if np.max(np.abs(step))<1.e-7:break
+                fac=1.
+                while fac>=1./4096:
+                    test=bb+fac*step
+                    if np.max(np.abs(test))<400 and likelihood(test)>=ll-1.e-9:break
+                    fac/=2
+                if fac<1./4096:break
+                bb=test;ll=likelihood(bb)
+            beta[g]=bb
+        return beta,np.ones(k),0.
+    def conditional(self,b,sigma,tau):
+        mat=self.X@b.T
+        if self.binary:
+            ll=self.y[:,None]*mat-np.logaddexp(0,mat)
+            return np.stack([self.group(v) for v in ll.T],axis=1)
+        r=self.y[:,None]-mat
+        ss=np.stack([self.group(v*v) for v in r.T],axis=1)
+        n=self.ni[:,None]
+        if self.random:
+            s=np.stack([self.group(v) for v in r.T],axis=1)
+            ss-=tau/(sigma+n*tau)*s**2
+        return -.5*(n*np.log(2*np.pi*sigma)+np.log1p(n*tau/sigma)+ss/sigma)
+    def start(self,k,random,rep):
+        if k==1:return np.ones((self.n,1))
+        from sklearn.cluster import KMeans
+        if rep%4==3:return random.dirichlet(np.ones(k)*.45,self.n)
+        z=self.seed_features()
+        if rep%4==1:z[:,1]*=2.
+        elif rep%4==2:z=z+random.normal(0,.13,z.shape)*np.std(z,axis=0)
+        lab=KMeans(n_clusters=k,init='k-means++',n_init=2,random_state=int(random.integers(1,2**31-1)),algorithm='lloyd').fit_predict(z)
+        return np.eye(k)[lab]*.97+.03/k
+    def one(self,k,rng,rep,limit):
+        post=self.start(k,rng,rep)
+        past=None;beta=None;converged=False
+        history=[]
+        for it in range(1,limit+1):
+            prior=post.mean(axis=0)
+            if prior.min()<1e-6:raise ValueError('Collapsed component')
+            if self.binary:beta,sigma,tau=self.logistic(post,beta)
+            else:beta,sigma,tau=self.profiles(post)
+            logs=self.conditional(beta,sigma,tau)+np.log(prior)
+            mix=logsumexp(logs,axis=1)
+            ll=float(mix.sum())
+            ensure(np.isfinite(ll),'Nonfinite likelihood')
+            post=np.exp(logs-mix[:,None]);history.append(ll)
+            if past is not None:
+                if ll<past-max(1e-5,1e-9*abs(past)):raise ValueError('Likelihood decreased')
+                if abs(ll-past)<1.e-8*(1+abs(past)):
+                    converged=True;break
+            past=ll
+        pred=self.G@beta.T
+        if self.binary:pred=expit(pred)
+        order=np.argsort(pred[0])
+        beta=beta[order];pred=pred[:,order];sigma=sigma[order]
+        detail=classify(post[:,order],prior[order])
+        df=k*(self.degree+1)+(k-1)+(0 if self.binary else (k if self.hetero else 1))+int(self.random)
+        bic=-2*ll+np.log(self.n)*df
+        codes=[]
+        if not converged:codes.append('unconverged')
+        if not self.binary and sigma.min()<=1.05*self.floor:codes.append('variance_floor')
+        if self.random and tau<1.e-7:codes.append('boundary')
+        if self.binary and (np.max(np.abs(self.X@beta.T))>16 or np.max(np.abs(beta))>300):codes.append('separation')
+        if detail['min_n']<max(.05*self.n,5):codes.append('small')
+        if any(a['appa'] is not None and a['appa']<.7 for a in detail['groups']):codes.append('uncertain')
+        return {**detail,'key':f'{k}_{self.degree}','k':k,'degree':self.degree,'df':df,'loglik':ll,'bic':bic,
+                'aic':-2*ll+2*df,'icl':bic+2*detail['entropy_sum'],'iterations':it,'converged':converged,
+                'beta':beta,'sigma2':None if self.binary else sigma,'tau2':tau if self.random else None,
+                'grid':self.grid,'prediction':pred.T,'codes':codes,'history':history}
+    def fit(self,k,starts,maxiter,seed):
+        runs=[];best=None
+        for rep in range(1 if k==1 else starts):
+            ss=seed+100*k+1300*self.degree+rep
+            try:
+                model=self.one(k,np.random.default_rng(ss),rep,maxiter)
+                runs.append(dict(seed=ss,ll=model['loglik'],iterations=model['iterations'],converged=model['converged']))
+                if best is None or (model['converged'],model['loglik'])>(best['converged'],best['loglik']):
+                    best=model
+            except (ValueError,np.linalg.LinAlgError,FloatingPointError) as e:
+                runs.append(dict(seed=ss,ll=None,error=str(e),converged=False))
+        if best is None:
+            return dict(key=f'{k}_{self.degree}',degree=self.degree,k=k,converged=False,codes=['failed'],starts=runs,replicated=0)
+        best['starts']=runs
+        best['replicated']=sum(r['converged'] and abs(r['ll']-best['loglik'])<.01 for r in runs)
+        if k>1 and best['replicated']<2:best['codes'].append('local')
+        return best
+
+def group_trajectory(job):
+    ev=np.asarray(job['records'],float)
+    ensure(ev.ndim==2 and ev.shape[1]==3 and 30<=len(ev)<=90000 and np.isfinite(ev).all(),'Expected finite subject-time-value triples')
+    ensure(np.max(np.abs(ev))<=1e8 and np.var(ev[:,2])>1e-9 and np.ptp(ev[:,1])>1.e-8,'Check scale, variability and observed periods.')
+    ids,counts=np.unique(ev[:,0],return_counts=True)
+    ensure(15<=len(ids)<=10000 and (ids==np.arange(len(ids))).all() and counts.min()>=2,'Need 15–10,000 subjects and at least two observations each.')
+    ensure(len(np.unique(ev[:,:2],axis=0))==len(ev),'Duplicate subject-time pair')
+    kind=job['family']
+    ensure(kind in ('gaussian','mixed','logit'),'Choose a supported distribution')
+    deg=integer(job,'degree',1,3)
+    ensure(len(np.unique(ev[:,1]))>=deg+1,'Too few distinct times for this polynomial degree')
+    hi=integer(job,'maxK',1,min(6,len(ids)//5))
+    starts=integer(job,'starts',1,15);limit=integer(job,'iter',40,1000);seed=integer(job,'seed',1,2147400000)
+    degrees=list(range(1,deg+1)) if job.get('orders') else [deg]
+    ensure(len(ev)*hi*(hi+1)*starts*len(degrees)*limit/2<=3000000000,'Reduce sample size, restarts, order grid or class range.')
+    out=[]
+    for degree in degrees:
+        engine=Mixture(ev,degree,kind,job.get('hetero',False))
+        for k in range(1,hi+1):out.append(engine.fit(k,starts,limit,seed))
+    eligible=[m for m in out if m.get('converged') and not set(m['codes'])&{'variance_floor','separation'}]
+    ensure(any('loglik' in m for m in out),'All fits failed. Inspect data and simplify.')
+    best=min(eligible,key=lambda m:m['bic']) if eligible else None
+    return clean(dict(kind='mixture',n=len(ids),records=len(ev),models=out,preferred=best['key'] if best else None,
+        source=kind,t_min=ev[:,1].min(),t_max=ev[:,1].max(),eligible=len(eligible)))
+
+def cluster(job):
+    import sklearn
+    from sklearn.cluster import KMeans
+    from sklearn.decomposition import PCA
+    from sklearn.metrics import silhouette_score,calinski_harabasz_score,davies_bouldin_score,adjusted_rand_score
+    from scipy.optimize import linear_sum_assignment
+    raw=np.asarray(job['matrix'],float)
+    ensure(raw.ndim==2 and 10<=len(raw)<=20000 and 2<=raw.shape[1]<=200 and raw.size<=1200000 and np.isfinite(raw).all(),'Provide a finite complete table of 10–20,000 subjects.')
+    ensure(np.max(np.abs(raw))<1e10,'Check measurement units and magnitude')
+    n,p=raw.shape
+    method=job['scale']
+    def transform(x):
+        if method=='shape':
+            sd=x.std(1,keepdims=True)
+            ensure(sd.min()>1e-10,'A constant trajectory has no shape after row standardization. Select level or wave scaling.')
+            return (x-x.mean(1,keepdims=True))/sd
+        if method=='wave':
+            sd=x.std(0,keepdims=True)
+            return (x-x.mean(0,keepdims=True))/np.where(sd<1e-10,1,sd)
+        if method=='base':return x-x[:,0,None]
+        ensure(method=='raw','Unknown transformation')
+        return x.copy()
+    x=transform(raw)
+    kmax=integer(job,'maxK',2,min(10,n//3))
+    seed=integer(job,'seed',1,2147400000)
+    ninit=integer(job,'starts',1,30)
+    reps=integer(job,'resamples',0,100)
+    ensure(len(np.unique(np.round(x,10),axis=0))>=kmax,'Fewer distinct trajectories than requested clusters.')
+    ensure(raw.size*kmax*(kmax+1)*(ninit+reps*3)/2<3000000000,'Reduce features, cluster range, restarts or resamples.')
+    out=[]
+    pca=PCA(n_components=2,svd_solver='full')
+    projection=pca.fit_transform(x)
+    def fit(data,k,ss,init):
+        return KMeans(n_clusters=k,init='k-means++',n_init=init,max_iter=400,tol=1e-5,random_state=ss,algorithm='lloyd').fit(data)
+    for k in range(1,kmax+1):
+        a=fit(x,k,seed+17*k,ninit)
+        old=a.labels_
+        ensure(len(np.unique(old))==k,'Degenerate cluster. Reduce K.')
+        avg=np.stack([raw[old==u].mean(0) for u in range(k)])
+        seq=np.argsort(avg[:,0]);rev=np.argsort(seq); labels=rev[old]
+        radii=a.transform(x)[:,seq]
+        distance=radii[np.arange(n),labels]
+        margin=np.sort(radii,axis=1)[:,1]-distance if k>=2 else np.zeros(n)
+        metrics={}
+        aris=[];jacs=[];sizes=[]
+        if k>1:
+            rng=np.random.default_rng(seed+71*k)
+            jj=np.arange(n) if n<=1600 else np.unique(np.r_[rng.choice(n,1600,replace=False),[np.flatnonzero(labels==j)[0] for j in range(k)]])
+            metrics=dict(silhouette=float(silhouette_score(x[jj],labels[jj])),silhouette_n=len(jj),
+               ch=calinski_harabasz_score(x,labels),db=davies_bouldin_score(x,labels))
+            for b in range(reps):
+                draw=rng.integers(0,n,n)
+                seen=np.zeros(n,bool);seen[draw]=True;outidx=np.where(~seen)[0]
+                if len(outidx)<=k or len(np.unique(labels[outidx]))<2 or len(np.unique(x[draw],axis=0))<k:continue
+                sample=x[draw];test=x[outidx]
+                if method=='wave':
+                    ss=raw[draw].std(0);ss[ss<1.e-10]=1
+                    m=raw[draw].mean(0)
+                    sample=(raw[draw]-m)/ss;test=(raw[outidx]-m)/ss
+                mod=fit(sample,k,seed+184*k+b,min(ninit,4))
+                pred=mod.predict(test)
+                ref=labels[outidx]
+                aris.append(adjusted_rand_score(ref,pred));sizes.append(len(ref))
+                counts=np.bincount(ref*k+pred,minlength=k*k).reshape(k,k)
+                den=counts.sum(axis=0)[None,:]+counts.sum(axis=1)[:,None]-counts
+                jac=counts/np.maximum(den,1)
+                ids,matched=linear_sum_assignment(-jac)
+                jacs.append([jac[u,v] if counts[u].sum()>0 else np.nan for u,v in zip(ids,matched)])
+            if aris:
+                metrics.update(ari=np.mean(aris),ari_low=np.quantile(aris,.025),ari_high=np.quantile(aris,.975),ari_values=aris,oob=sizes)
+        groups=[]
+        for j in range(k):
+            q=raw[labels==j];jacv=[v[j] for v in jacs if np.isfinite(v[j])]
+            groups.append(dict(size=len(q),proportion=len(q)/n,jaccard=np.mean(jacv) if jacv else None,
+                          q1=np.quantile(q,.25,axis=0),q3=np.quantile(q,.75,axis=0),sd=q.std(0)))
+        out.append(dict(key=str(k),k=k,degree=None,iterations=a.n_iter_,converged=a.n_iter_<400,sse=a.inertia_,
+                     labels=labels,groups=groups,distance=distance,margin=margin,centers=a.cluster_centers_[seq],
+                     prediction=avg[seq],min_n=min(g['size'] for g in groups),replicates=len(aris),
+                     codes=['small'] if min(g['size'] for g in groups)<max(5,n*.05) else [],**metrics))
+    best=max(out[1:],key=lambda z:z['silhouette'])
+    return clean(dict(kind='kmeans',engine='scikit-learn '+sklearn.__version__,n=n,features=p,
+                     models=out,preferred=best['key'],projection=projection,variance=pca.explained_variance_ratio_))
+
+def run(job):
+    if job.get('kind')=='kmeans':return cluster(job)
+    ensure(job.get('kind')=='mixture','Unknown model')
+    return group_trajectory(job)
+
+if __name__=='__main__':
+    from pathlib import Path
+    import json
+    p=Path(__file__).parent
+    v=run(json.loads((p/'job.json').read_text(encoding='utf8')))
+    (p/'analysis.json').write_text(json.dumps(v,ensure_ascii=False,allow_nan=False),encoding='utf8')
+    print('Criterion leader',v['preferred'])
+
+

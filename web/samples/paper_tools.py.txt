@@ -1,0 +1,315 @@
+"""ResearchLab transparent, allow-listed numerical methods. No code or web access."""
+from __future__ import annotations
+import csv,io,math,json,statistics,hashlib,platform
+from itertools import groupby
+import numpy as np
+import scipy
+from scipy import stats
+
+SCHEMAS={
+ 'eapc':['year','rate'],'ols':['x','y'],'meta':['effect','se'],
+ 'accuracy':['tp','fp','fn','tn'],'overlap':['tp','fp','fn'],
+ 'calibration':['outcome','probability'],'paired':['before','after'],
+ 'welch':['group','value'],'survival':['time','event'],
+ 'describe':['value'],'risk':['events_t','total_t','events_c','total_c'],
+ 'agreement':['method_a','method_b'],'adjust':[]
+}
+def require(ok,msg):
+ if not ok:raise ValueError(msg)
+def finite(x):return np.isfinite(x).all()
+def scalar(x):
+ if isinstance(x,(bool,np.bool_)):return bool(x)
+ if isinstance(x,(np.integer,int)):return int(x)
+ if isinstance(x,(float,np.floating)):return float(x) if math.isfinite(x) else None
+ if isinstance(x,str) or x is None:return x
+ if isinstance(x,dict):return {k:scalar(v) for k,v in x.items()}
+ if isinstance(x,(list,tuple,np.ndarray)):return [scalar(a) for a in x]
+ return str(x)
+def rows_for(text,keys):
+ require(isinstance(text,str) and 0<len(text)<=8_000_000,'请提供 CSV 或 TSV，最多 8 MB。 / Supply CSV or TSV up to 8 MB.')
+ text=text.lstrip('\ufeff').strip()
+ rd=csv.reader(io.StringIO(text),delimiter='\t' if '\t' in text.split('\n',1)[0] else ',')
+ header=[k.strip() for k in next(rd,[])]
+ require(1<=len(header)<=120 and all(header) and len(set(header))==len(header),'请检查列名。 / Use unique, nonempty headers.')
+ require(set(keys)<=set(header),'缺少输入列 / Missing columns: '+', '.join(k for k in keys if k not in header))
+ idx=[header.index(k) for k in keys]
+ rows=[]
+ for line,r in enumerate(rd,2):
+    if not r or all(not x.strip() for x in r):continue
+    require(len(r)==len(header),'列数不一致 / Field count, row '+str(line))
+    try:v=[float(r[i]) for i in idx]
+    except (ValueError,TypeError):raise ValueError('数值缺失或格式错误 / Missing or invalid value, row '+str(line))
+    require(all(math.isfinite(x) and abs(x)<1e60 for x in v),'非法数值 / Invalid input, row '+str(line))
+    rows.append(v)
+    require(len(rows)<=50000,'最多 50,000 行。 / Up to 50,000 rows.')
+ require(rows,'没有可用记录。 / Empty data.')
+ return np.array(rows,dtype=float)
+def wilson(k,n):
+ if not n:return (None,None,None)
+ p=k/n; z=1.959963984540054; d=1+z*z/n; a=(p+z*z/2/n)/d; b=z*math.sqrt(p*(1-p)/n+z*z/4/n/n)/d
+ return (p,max(0,a-b),min(1,a+b))
+def series(x,y,title,**kw):
+ n=len(x)
+ take=np.unique(np.linspace(0,n-1,min(n,650),dtype=int)) if n else []
+ return dict(name=title,data=[dict(x=x[i],y=y[i]) for i in take],**kw)
+def xy(title,xlab,ylab,*items,**kw):return dict(type='xy',title=title,xlabel=xlab,ylabel=ylab,series=items,**kw)
+def forest(title,xlab,rows,**kw):
+ return dict(type='interval',title=title,xlabel=xlab,rows=[dict(key=str(v[0]),v=v[1],lo=v[2],hi=v[3]) for v in rows],**kw)
+def ci(mean,se,df):
+ delta=stats.t.ppf(.975,df)*se
+ return (mean,mean-delta,mean+delta)
+def linear(a,annual):
+ x,y=a.T
+ require(len(a)>=4 and np.ptp(x)>0,'至少四行且横轴需有变异。 / Supply four or more rows with varying x.')
+ if annual:require(len(set(x))==len(x) and (x==x.round()).all() and (y>0).all(),'年份需唯一，率必须为正。 / Provide unique integer years and positive rates.')
+ order=x.argsort()
+ x=x[order];y=y[order];z=np.log(y) if annual else y
+ fit=stats.linregress(x,z)
+ require(np.isfinite(fit.slope) and np.isfinite(fit.stderr),'回归失败。 / Non-finite regression.')
+ val,lo,hi=ci(fit.slope,fit.stderr,len(x)-2)
+ if annual:
+    require(hi<600,'趋势超出可报告范围。 / Unstable extrapolation.')
+    val,lo,hi=[100*math.expm1(v) for v in (val,lo,hi)]
+ calc=fit.intercept+fit.slope*x
+ fitted=np.exp(calc) if annual else calc
+ resid=z-calc
+ design=np.column_stack((np.ones(len(x)),x-x.mean()))
+ se=np.sqrt(float(resid@resid)/(len(x)-2)*np.sum(design*(design@np.linalg.inv(design.T@design)),axis=1))
+ half=stats.t.ppf(.975,len(x)-2)*se
+ bands=np.exp(np.array([calc-half,calc+half])) if annual else np.array([calc-half,calc+half])
+ require(finite(bands),'区间无法稳定估计。 / Unstable confidence band.')
+ # A quadratic lack-of-fit check is exploratory. Annual data may be serially correlated.
+ diagnostics={'quadratic_p':None,'quadratic_F':None,'durbin_watson':None,'ordered_series':bool(annual),'consecutive':bool(annual and np.all(np.diff(x)==1))}
+ rss=float(resid@resid)
+ if rss>np.finfo(float).eps*max(float(z@z),1.e-200):
+    if diagnostics['consecutive']:diagnostics['durbin_watson']=float(np.diff(resid)@np.diff(resid)/rss)
+    if len(a)>=5 and len(np.unique(x))>=3:
+       norm=(x-x.mean())/np.ptp(x)
+       design2=np.column_stack((np.ones(len(x)),norm,norm**2))
+       beta,_,rank,_=np.linalg.lstsq(design2,z,rcond=None)
+       if rank==3:
+          err=z-design2@beta;rss2=float(err@err)
+          if rss2>np.finfo(float).eps*rss:
+             f=max(0.,(rss-rss2)*(len(x)-3)/rss2)
+             diagnostics.update(quadratic_F=f,quadratic_p=float(stats.f.sf(f,1,len(x)-3)))
+          else:diagnostics.update(quadratic_p=0.,exact_quadratic=True)
+ label='EAPC (%)' if annual else 'Slope'
+ xl='Year' if annual else 'x';yl='Rate' if annual else 'y'
+ line=series(x,fitted,'Fit',line=True,points=False,band=True)
+ for u,i in zip(line['data'],np.unique(np.linspace(0,len(x)-1,min(650,len(x)),dtype=int))):u.update(lo=bands[0,i],hi=bands[1,i])
+ return dict(estimate=val,lower=lo,upper=hi,measure=label,diagnostics=diagnostics,metrics={'Slope':fit.slope,'Intercept':fit.intercept,'R²':fit.rvalue**2,'P (slope)':fit.pvalue,'Quadratic P':diagnostics['quadratic_p'],'DW':diagnostics['durbin_watson']},
+    columns=[xl,yl,'Fit','Mean L95','Mean U95','Residual (model scale)'],rows=list(zip(x,y,fitted,*bands,resid)),
+    panels=[xy('Observed and fitted',xl,yl,series(x,y,'Observed'),line,year=annual),xy('Residuals',xl,'Residual',series(x,resid,'Residuals'),series([x[0],x[-1]],[0,0],'Zero',line=True,points=False,dash='6 5'),year=annual)],
+    note='Student-t 95% CI. Verify linearity, residual variance and independence. '+('Ordinary log-linear trend, not an APC model. Intervals do not propagate draw uncertainty or autocorrelation.' if annual else 'A bivariate association does not establish causality.'))
+def agreement(a,config):
+ require(isinstance(config,dict),'Invalid agreement plan.')
+ k=config.get('multiplier',1.96)
+ require(k in (1.96,2.0),'请选择 1.96 或 2。 / Select 1.96 or 2.')
+ x,y=a.T;n=len(a)
+ require(n>=3,'至少需要三对独立测量。 / At least three independent pairs are required.')
+ d=x-y;m=(x+y)*.5;mean=float(d.mean());sd=float(d.std(ddof=1))
+ require(sd>0 and np.ptp(m)>0,'差值或均值无变异。 / Both differences and averages must vary.')
+ v,l,u=ci(mean,sd/math.sqrt(n),n-1)
+ low=mean-k*sd;high=mean+k*sd
+ spans=(float(m.min()),float(m.max()))
+ edge=[float(a.min()-.06*np.ptp(a)),float(a.max()+.06*np.ptp(a))]
+ step=stats.t.ppf(.975,n-1)*sd*math.sqrt(1/n+k*k/(2*(n-1)))
+ pearson=float(np.corrcoef(x,y)[0,1]) if np.ptp(x)>0 and np.ptp(y)>0 else None
+ metrics={'SD (A − B)':sd,'Lower LoA':low,'Upper LoA':high,'SD multiplier':k,'Pearson r':pearson,
+   'Outside LoA':int(((d<low)|(d>high)).sum()),'Lower LoA L95':low-step,'Lower LoA U95':low+step,
+   'Upper LoA L95':high-step,'Upper LoA U95':high+step}
+ diag={'multiplier':k,'n_pairs':n,'limits_1.96':[mean-1.96*sd,mean+1.96*sd],'limits_2':[mean-2*sd,mean+2*sd],
+   'approx_se_limit':float(step/stats.t.ppf(.975,n-1)),'orientation':'method_a − method_b'}
+ labs=config.get('show_pefr') is True
+ xl,yl,unit=('Wright','Mini Wright',' (L/min)') if labs else ('Method A','Method B','')
+ return dict(estimate=v,lower=l,upper=u,measure='Mean (A − B)',metrics=metrics,diagnostics=diag,
+   columns=[xl,yl,'Pair mean','A − B','Outside LoA'],rows=list(zip(x,y,m,d,((d<low)|(d>high)).astype(int))),
+   panels=[xy('Paired measurements',xl+unit,yl+unit,series(x,y,'Pairs'),series(edge,edge,'Equality',line=True,points=False,dash='6 5'),xd=edge,yd=edge,
+       caption='The line represents equality, not a fitted association.'),
+     xy('Agreement limits','Pair mean'+unit,'A − B'+unit,series(m,d,'Pairs'),series(spans,[mean]*2,'Bias',line=True,points=False),
+          series(spans,[low]*2,'Lower LoA',line=True,points=False,dash='7 4'),series(spans,[high]*2,'Upper LoA',line=True,points=False,dash='3 4'),
+          caption='Bias ± '+str(k)+' SD. Limits are distinct from the CI of the bias.')],
+   note='One independent pair per subject. t interval for mean bias, limits = bias ± k × sample SD. Approximate t uncertainty for each limit. Inspect trends, outliers and unequal variance. Agreement requires predefined tolerances, not correlation.')
+def meta(a):
+ require(2<=len(a)<=500,'需 2–500 项独立研究。 / Supply 2–500 independent estimates.')
+ x,se=a.T
+ require((se>1e-15).all(),'标准误必须大于零。 / Standard errors must be positive.')
+ w=se**-2;mu=np.average(x,weights=w);q=np.sum(w*(x-mu)**2);df=len(w)-1
+ c=w.sum()-np.sum(w*w)/w.sum()
+ require(c>0,'权重异常。 / Degenerate precision.')
+ tau=max(0,(q-df)/c);i2=max(0,1-df/q) if q else 0
+ wr=1/(se**2+tau);mr=np.average(x,weights=wr)
+ def limits(m,v):
+    d=1.959963984540054/np.sqrt(v.sum())
+    return [m,m-d,m+d]
+ common=limits(mu,w);random=limits(mr,wr)
+ rows=[[i+1,x[i],se[i],x[i]-1.959963984540054*se[i],x[i]+1.959963984540054*se[i],wr[i]/wr.sum()] for i in range(len(a))]
+ shown=[('Study '+str(r[0]),r[1],r[3],r[4]) for r in rows[:9]]+[('Common',*common),('Random (DL)',*random)]
+ return dict(estimate=mr,lower=random[1],upper=random[2],measure='Random (DL)',metrics={'Common':mu,'Common L95':common[1],'Common U95':common[2],'Q':q,'P (Q)':stats.chi2.sf(q,df),'I² (%)':100*i2,'τ²':tau},
+  columns=['Index','Effect','SE','Lower','Upper','Random weight'],rows=rows,
+  panels=[forest('Effects and 95% intervals','Input effect scale',shown,caption='First nine studies and pooled effects' if len(rows)>9 else 'All studies and pooled effects'),xy('Effect and standard error','Effect','Standard error',series(x,se,'Studies'),series([mr,mr],[0,max(se)],'Random',points=False,line=True,dash='6 5'),zero=True)],
+  note='Common inverse variance and DerSimonian–Laird, normal intervals. Use one independent estimate per cohort on the same scale. Supply log ratios for ratio effects. Use the full review for REML and small-sample sensitivity.')
+def discrete(method,a):
+ require(np.all(a>=0) and np.all(a==np.round(a)) and np.max(a)<1e12,'频数必须是非负整数。 / Counts must be non-negative integers.')
+ if method=='risk':
+    require(len(a)==1,'单行四格表。多研究请使用 Meta。 / One comparison per run. Use the review for more studies.')
+    e1,n1,e0,n0=a[0]
+    require(n1>=e1 and n0>=e0 and n1>0 and n0>0,'事件数不得超过总数。 / Events must not exceed positive totals.')
+    require(min(e1,e0,n1-e1,n0-e0)>0,'存在零格。请在 Meta 工具明确选择零格策略。 / Select a zero-cell policy in Meta.')
+    v1=e1/n1;v0=e0/n0
+    lr=math.log(v1/v0);lo=math.log(e1*(n0-e0)/(e0*(n1-e1)))
+    def lratio(v,se):
+       delta=1.959963984540054*math.sqrt(se)
+       return [math.exp(x) for x in [v,v-delta,v+delta]]
+    rr=lratio(lr,1/e1-1/n1+1/e0-1/n0);od=lratio(lo,1/e1+1/e0+1/(n1-e1)+1/(n0-e0))
+    risk=[['Exposed',*wilson(e1,n1)],['Reference',*wilson(e0,n0)]]
+    rows=[*risk,['RR',*rr],['OR',*od]]
+    return dict(estimate=rr[0],lower=rr[1],upper=rr[2],measure='RR',metrics={'OR':od[0],'OR L95':od[1],'OR U95':od[2],'Risk difference':v1-v0,'N':n1+n0},columns=['Metric','Estimate','Lower','Upper'],rows=rows,panels=[forest('Absolute risks','Proportion',risk),forest('Relative measures','Ratio',rows[2:],zero=False)],note='Independent groups. Wilson risk intervals and log-Wald ratio intervals. These are crude associations. Confirm outcome definition and denominators.')
+ if method=='accuracy':
+    require(len(a)==1,'仅接受一个独立队列。 / Supply a single independent cohort.')
+    tp,fp,fn,tn=a[0]
+    require(min(tp+fn,fp+tn)>0,'请同时提供阳性和阴性病例。 / Include reference positives and negatives.')
+    vals=[('Sensitivity',tp,tp+fn),('Specificity',tn,tn+fp),('PPV',tp,tp+fp),('NPV',tn,tn+fn),('Accuracy',tp+tn,a.sum())]
+    vals=[[k,*wilson(i,m)] for k,i,m in vals]
+    return dict(estimate=vals[0][1],lower=vals[0][2],upper=vals[0][3],measure='Sensitivity',metrics={'Specificity':vals[1][1],'Accuracy':vals[-1][1],'N':a.sum(),'Prevalence':(tp+fn)/a.sum()},
+      columns=['Metric','Estimate','Lower','Upper'],rows=vals,panels=[forest('Performance','Proportion',vals),dict(type='matrix',title='Classification',rows=['Test +','Test −'],cols=['Reference +','Reference −'],values=[[tp,fp],[fn,tn]],min=0,max=a.max(),digits=0)],note='Wilson 95% intervals. Assumes one independent observation per subject, a fixed threshold and a reference standard. Predictive values depend on prevalence.')
+ tp,fp,fn=a.T
+ require(len(a)<=20000,'最多 20,000 行。 / Up to 20,000 rows.')
+ union=tp+fp+fn;den=2*tp+fp+fn
+ d=np.divide(2*tp,den,out=np.ones_like(tp),where=den>0)
+ iou=np.divide(tp,union,out=np.ones_like(tp),where=union>0)
+ mo=d.mean();rng=np.random.default_rng(202612)
+ low=high=None
+ if len(a)>=2:
+    low,high=np.quantile([np.mean(d[rng.integers(0,len(a),size=len(a))]) for _ in range(1000)],[.025,.975])
+ return dict(estimate=mo,lower=low,upper=high,measure='Mean Dice',metrics={'Mean IoU':iou.mean(),'Micro Dice':2*tp.sum()/den.sum() if den.sum() else None,'Both empty':(union==0).sum()},
+    columns=['Case','TP','FP','FN','Dice','IoU'],rows=[[j+1,*r,d[j],iou[j]] for j,r in enumerate(a)],
+    panels=[xy('Case overlap','Reference area','Dice',series(tp+fn,d,'Cases'),yd=[0,1]),xy('Overlap measures','IoU','Dice',series(iou,d,'Cases'),xd=[0,1],yd=[0,1])],
+    note='One independent case per row. Both empty is scored 1. Case bootstrap, 1,000 resamples, seed 202612 if at least two cases. Overlap alone omits boundary errors.')
+def validate(a):
+ y,p=a.T
+ require(np.all((p>=0)&(p<=1)) and set(y)=={0,1},'结局必须同时含 0 和 1，预测概率须在 0–1 内。 / Both outcomes and probabilities in [0,1] required.')
+ n1=int(y.sum());n0=len(y)-n1
+ ix=np.argsort(-p);y1=y[ix];p1=p[ix]
+ # Single threshold per tied score. Never jitter or break ties by outcome.
+ at=np.flatnonzero(np.r_[np.diff(p1)!=0,True])
+ tp=np.cumsum(y1)[at];fp=at+1-tp
+ fpr=np.r_[0,fp/n0];tpr=np.r_[0,tp/n1]
+ auc=(stats.rankdata(p)[y==1].sum()-n1*(n1+1)/2)/(n1*n0)
+ ap=np.dot(np.diff(tpr),tp/(tp+fp))
+ bins=np.minimum(np.floor(p*10),9)
+ rows=[]
+ for k in range(10):
+    mask=bins==k
+    if mask.any():
+       rows.append([k+1,mask.sum(),int(y[mask].sum()),p[mask].mean(),*wilson(y[mask].sum(),mask.sum())])
+ dots=[dict(x=v[3],y=v[4],lo=v[5],hi=v[6],r=min(9,3+math.sqrt(v[1])/5)) for v in rows]
+ nb=np.arange(.01,1,.01)
+ score=np.array([np.mean((p>=v)*(y-(1-y)*v/(1-v))) for v in nb])
+ treat=y.mean()-(1-y.mean())*nb/(1-nb)
+ unit=dict(xd=[0,1],yd=[0,1]);diagonal=series([0,1],[0,1],'Reference',line=True,dash='6 5',points=False)
+ panels=[xy('Discrimination','1 − specificity','Sensitivity',series(fpr,tpr,'Predictions',line=True,points=False),diagonal,**unit),
+ xy('Calibration','Mean predicted risk','Observed proportion',dict(name='Wilson 95% CI',data=dots,errors=True),diagonal,**unit),
+ xy('Precision and recall','Recall','Precision',series(np.r_[0,tpr[1:]],np.r_[1,tp/(tp+fp)],'Precision',line=True,points=False),series([0,1],[y.mean()]*2,'Prevalence',line=True,points=False,dash='6 5'),**unit),
+ xy('Decision curves','Threshold probability','Net benefit',series(nb,score,'Model',line=True,points=False),series(nb,treat,'All',line=True,points=False),series([0,1],[0,0],'None',line=True,points=False,dash='6 5'),xd=[0,1],yd=[min(-.05,-.25*y.mean()),max(.1,y.mean()*1.1)])]
+ return dict(estimate=auc,lower=None,upper=None,measure='AUC',metrics={'Events':n1,'Non-events':n0,'Brier':np.mean((p-y)**2),'Average precision':ap,'Observed risk':y.mean(),'Mean prediction':p.mean(),'O/E':y.sum()/p.sum() if p.sum() else None},
+    columns=['Bin','N','Events','Prediction','Observed','L95','U95'],rows=rows,panels=panels,
+    curves={'roc':[[float(x),float(z)] for x,z in zip(fpr,tpr)],'decision':list(zip(nb,score,treat))},
+    note='Requires held-out or externally validated probabilities. Equal-width calibration bins, empty bins omitted. Wilson intervals do not measure model uncertainty. DCA shows 0.01–0.99 with the y range clipped for readability. Confirm decision thresholds and harm trade-offs.')
+def comparison(method,a):
+ if method=='describe':
+    v=a[:,0];require(len(v)>=2,'至少两个独立观测值。 / At least two observations.')
+    sd=v.std(ddof=1);x,lo,hi=ci(v.mean(),sd/math.sqrt(len(v)),len(v)-1)
+    p=np.percentile(v,[0,25,50,75,100])
+    count,bounds=np.histogram(v,bins=min(26,math.ceil(math.sqrt(len(v)))))
+    return dict(estimate=x,lower=lo,upper=hi,measure='Mean',metrics={'SD':sd,'Median':p[2],'IQR':p[3]-p[1],'Minimum':p[0],'Maximum':p[4]},columns=['Statistic','Value'],rows=list(zip(['Minimum','Q1','Median','Q3','Maximum'],p)),
+    panels=[xy('Empirical distribution','Value','Cumulative fraction',series(np.sort(v),np.arange(1,len(v)+1)/len(v),'ECDF',line=True,points=False),yd=[0,1]),xy('Frequency polygon','Bin midpoint','Count',series((bounds[:-1]+bounds[1:])/2,count,'N',line=True),zero=True)],note='Student-t interval for a mean of independent observations. Check outliers and representativeness.')
+ b,c=a.T
+ if method=='paired':
+    one,two=b,c
+    require(len(b)>=3 and np.ptp(c-b)>0,'需至少三对且差值有变异。 / Need at least three pairs with varying differences.')
+    diff=c-b;se=stats.sem(diff);df=len(a)-1
+    compare=xy('Paired measurements','Before','After',series(b,c,'Pairs'),series([a.min(),a.max()],[a.min(),a.max()],'Equality',line=True,points=False,dash='6 5'))
+    name1,name2='Before','After'
+ else:
+    require(set(b)=={0,1},'组别必须为 0 与 1。 / Use groups 0 and 1.')
+    one,two=c[b==0],c[b==1]
+    require(min(len(one),len(two))>=2 and np.ptp(one)+np.ptp(two)>0,'每组需至少两例且存在组内变异。 / Need two per group and within-group variation.')
+    va=one.var(ddof=1)/len(one);vb=two.var(ddof=1)/len(two)
+    se=math.sqrt(va+vb);df=(va+vb)**2/(va**2/(len(one)-1)+vb**2/(len(two)-1))
+    name1,name2='Group 0','Group 1'
+    compare=xy('Empirical distributions','Value','Cumulative fraction',*[series(np.sort(d),np.arange(1,len(d)+1)/len(d),title,line=True) for d,title in [(one,name1),(two,name2)]],yd=[0,1])
+ v,lo,hi=ci(two.mean()-one.mean(),se,df)
+ r=[[name,*ci(i.mean(),stats.sem(i),len(i)-1),len(i),i.std(ddof=1)] for name,i in [(name1,one),(name2,two)]]
+ return dict(estimate=v,lower=lo,upper=hi,measure='Mean difference',metrics={'Reference N':len(one),'Comparison N':len(two),'SE':se,'df':df,'Two-sided P':2*stats.t.sf(abs(v/se),df)},columns=['Group','Mean','L95','U95','N','SD'],rows=r,panels=[compare,forest('Means and 95% CI','Value',r,zero=False)],note='Paired t interval, after minus before. Check within-pair differences.' if method=='paired' else 'Welch t interval, group 1 minus group 0. Assumes independent groups.')
+def survival(a):
+ time,event=a.T
+ require(np.all(time>0) and set(event)<={0,1} and len(a)>1,'随访时间须为正，状态取 0 或 1。 / Positive times and binary event required.')
+ rows=[];surv=1.;risk=len(a);var=0.;med=None;xx=[0];yy=[1]
+ for t,items in groupby(sorted(zip(time,event)),lambda v:v[0]):
+    labels=[e for _,e in items];events=int(sum(labels));cens=len(labels)-events
+    if events:
+       xx+=[t,t];yy+=[surv]
+       surv*=1-events/risk;yy+=[surv]
+       if risk>events:var+=events/(risk*(risk-events))
+       if surv<=.5 and med is None:med=t
+    if 0<surv<1:
+       s=math.sqrt(var)/abs(math.log(surv));d=1.959963984540054*s
+       lower=math.exp(-math.exp(min(700,math.log(-math.log(surv))+d)))
+       upper=math.exp(-math.exp(math.log(-math.log(surv))-d))
+    else:lower=upper=None
+    rows.append([t,risk,events,cens,surv,lower,upper])
+    risk-=events+cens
+ xx.append(rows[-1][0]);yy.append(surv)
+ times=[a[0] for a in rows]
+ return dict(estimate=med,lower=None,upper=None,measure='Median time',metrics={'Events':event.sum(),'Censored':len(a)-event.sum(),'Final survival':surv},columns=['Time','At risk','Events','Censored','Survival','L95','U95'],rows=rows,
+   panels=[xy('Kaplan–Meier estimate','Time','Event-free probability',dict(name='Survival',data=[dict(x=x,y=y) for x,y in zip(xx,yy)],points=False,line=True),yd=[0,1]),xy('Risk set','Time','N at risk',series(times,[a[1] for a in rows],'At risk'),zero=True)],
+   note='Right censoring. Tied events precede censoring. Greenwood log-log intervals are blank at boundaries. A missing median means it was not reached. Check independent censoring and competing events.')
+def run(method,csv_text,config=None):
+ require(isinstance(method,str) and method in SCHEMAS,'不支持的方法。 / Unsupported method.')
+ if method=='adjust':
+    try:from .adjust_engine import fit_plan
+    except ImportError:from adjust_engine import fit_plan
+    return fit_plan(csv_text,config or {})
+ keys=SCHEMAS[method]
+ a=rows_for(csv_text,keys)
+ if method in ('ols','eapc'):r=linear(a,method=='eapc')
+ elif method=='agreement':
+    require(config is None or isinstance(config,dict),'Invalid agreement plan.')
+    cfg=dict(config or {})
+    if hashlib.sha256(csv_text.replace('\r\n','\n').encode()).hexdigest()!='4f2e11a45c22701c7368a3099287735eec1562ad1c4e51d247fefef2729c43db':cfg.pop('show_pefr',None)
+    r=agreement(a,cfg)
+ elif method=='meta':r=meta(a)
+ elif method in ('accuracy','overlap','risk'):r=discrete(method,a)
+ elif method=='calibration':r=validate(a)
+ elif method=='survival':r=survival(a)
+ else:r=comparison(method,a)
+ return scalar(dict(method=method,n=len(a),input_sha256=hashlib.sha256(csv_text.encode()).hexdigest(),runtime={'python':platform.python_version(),'numpy':np.__version__,'scipy':scipy.__version__},**r))
+def examples():
+ return {
+ 'agreement':('method_a,method_b\n10,10\n15,14\n12,10\n',1.0,'method_a,method_b\n10,10\n11,11\n12,12\n'),
+ 'eapc':('year,rate\n2000,10\n2001,11\n2002,12.1\n2003,13.31\n',10.0,'year,rate\n2000,1\n2000,2\n2002,0\n2003,4'),
+ 'ols':('x,y\n1,1\n2,3\n3,4\n4,6\n',1.6,'x,y\n1,1\n1,2\n1,3\n1,4'),
+ 'describe':('value\n3\n2\n4\n6\n5',4,'value\n1'),
+ 'meta':('effect,se\n0.1,0.2\n0.3,0.2\n0.2,0.2',.2,'effect,se\n0.2,-1\n0.3,1'),
+ 'accuracy':('tp,fp,fn,tn\n8,2,2,8',.8,'tp,fp,fn,tn\n-1,2,2,1'),
+ 'risk':('events_t,total_t,events_c,total_c\n8,20,4,20',2,'events_t,total_t,events_c,total_c\n8,7,4,10'),
+ 'overlap':('tp,fp,fn\n8,2,2\n6,1,2',.8,'tp,fp,fn\n-1,0,0'),
+ 'calibration':('outcome,probability\n0,0.1\n0,0.4\n1,0.35\n1,0.8',.75,'outcome,probability\n0,1.5\n1,0.5'),
+ 'paired':('before,after\n1,3\n2,3\n4,7',2,'before,after\n1,2\n2,3\n3,4'),
+ 'welch':('group,value\n0,1\n0,3\n1,2\n1,6',2,'group,value\n1,4\n1,3'),
+ 'survival':('time,event\n1,1\n2,0\n3,1\n4,1',3,'time,event\n1,2\n3,0')
+ }
+def verify(method):
+ require(method in SCHEMAS,'Unsupported method.')
+ if method=='adjust':
+    try:from .adjust_engine import check
+    except ImportError:from adjust_engine import check
+    return check()
+ data,expected,bad=examples()[method];r=run(method,data)
+ rejected=False
+ try:run(method,bad)
+ except ValueError:rejected=True
+ return dict(method=method,passed=bool(abs(r['estimate']-expected)<1e-8 and rejected and len(r['panels'])>=2),expected=expected,actual=r['estimate'],invalid_rejected=rejected,n=r['n'],test_csv=data,code_version='1.0')
+
+

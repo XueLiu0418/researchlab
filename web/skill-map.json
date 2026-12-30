@@ -1,0 +1,252 @@
+[
+  {
+    "key": "scientific-visualization",
+    "repo": "https://github.com/K-Dense-AI/scientific-agent-skills",
+    "title": [
+      "缺失与样本覆盖",
+      "Missingness & coverage"
+    ],
+    "routes": [
+      "fabric",
+      "prep",
+      "open/stats"
+    ],
+    "purpose": [
+      "先画清楚分析分母，追踪被排除的记录。",
+      "Make denominators and exclusions visible before describing differences."
+    ],
+    "review": [
+      "主表与附表的计数单位一致吗？未匹配与原始缺失分开了吗？",
+      "Are counting units compatible? Separate linkage failures from source missingness."
+    ],
+    "output": [
+      "链接覆盖图 · 字段缺失图 · 复算映射",
+      "Coverage plot, missingness plot and reproducible mappings"
+    ]
+  },
+  {
+    "key": "nature-figure",
+    "repo": "https://github.com/lex8777/nature-skill",
+    "title": [
+      "多图拼版与证据顺序",
+      "Multi-panel figures"
+    ],
+    "routes": [
+      "figstudio",
+      "reading",
+      "poster"
+    ],
+    "purpose": [
+      "从一条可核验的结论出发，安排主证据、对照与稳健性图。",
+      "Place the central estimate, comparator and robustness check in reading order."
+    ],
+    "review": [
+      "确认面板字母、坐标、样本量、图注与源数据一一对应。",
+      "Match letters, axes, sample sizes and legends to source files."
+    ],
+    "output": [
+      "可重排组图 · SVG / PDF / TIFF · 工程",
+      "Editable panels, SVG, PDF, TIFF and project"
+    ]
+  },
+  {
+    "key": "academic-plotting",
+    "repo": "https://github.com/KalarisLabs/research-agent-skills",
+    "title": [
+      "模型比较",
+      "Model comparison"
+    ],
+    "routes": [
+      "benchmark",
+      "tuning",
+      "clinic"
+    ],
+    "purpose": [
+      "固定同一验证队列，联合检查区分度、校准和净获益。",
+      "Compare discrimination, calibration and net benefit on the same validation cohort."
+    ],
+    "review": [
+      "确认阈值预设、个体分组和训练折内调参。注明区间估计方法。",
+      "Confirm thresholds, grouping, fold-wise tuning and interval definitions."
+    ],
+    "output": [
+      "ROC · PR · 校准 · DCA · 学习曲线",
+      "ROC, PR, calibration, DCA and learning curves"
+    ]
+  },
+  {
+    "key": "publication-chart-skill",
+    "repo": "https://github.com/Galaxy-Dawn/publication-chart-skill",
+    "title": [
+      "图、表与文字联动",
+      "Plots, tables & narrative"
+    ],
+    "routes": [
+      "adjust",
+      "reading",
+      "paperagent"
+    ],
+    "purpose": [
+      "逐步调整模型，用同一效应表生成图和四段文字。",
+      "Use one effect table for the figure and narrative across adjustment sets."
+    ],
+    "review": [
+      "对照组、比值无效线、完整样本与变量调整顺序是否一致？",
+      "Check reference groups, ratio nulls, common samples and adjustment order."
+    ],
+    "output": [
+      "分层森林图 · 效应表 · 可编辑 Word",
+      "Effect forest plot, model table and editable Word"
+    ]
+  },
+  {
+    "key": "nature-figure-production",
+    "repo": "https://github.com/Alto-R/nature-figure-craft",
+    "title": [
+      "地图与终稿核验",
+      "Maps & final export"
+    ],
+    "routes": [
+      "burden",
+      "gbdpub",
+      "figstudio"
+    ],
+    "purpose": [
+      "统一地区与量纲，固定色标和版宽，再检查最终文件。",
+      "Harmonise regions, units and scales. Check the exported size."
+    ],
+    "review": [
+      "把缺失与零分开。核查地理边界、来源许可、字号和栅格分辨率。",
+      "Separate missing and zero. Verify boundaries, licence, type size and raster resolution."
+    ],
+    "output": [
+      "地区分布 · 时序比较 · 终稿检查",
+      "Regional maps, time comparisons and file checks"
+    ]
+  },
+  {
+    "key": "make-figures",
+    "repo": "https://github.com/Aperivue/medsci-skills",
+    "title": [
+      "系统综述与 Meta 图",
+      "Systematic review figures"
+    ],
+    "routes": [
+      "review",
+      "synthesis",
+      "meta"
+    ],
+    "purpose": [
+      "把筛选流程、逐篇效应与敏感性结果对应到文献记录。",
+      "Connect screening counts, effect estimates and sensitivity checks to study records."
+    ],
+    "review": [
+      "排除理由是否可加总？是否重复使用队列？效应方向与研究权重是否匹配？",
+      "Do exclusions reconcile? Check cohorts, effect directions and weights."
+    ],
+    "output": [
+      "PRISMA · 森林图 · 漏斗图",
+      "PRISMA, forest and funnel plots"
+    ]
+  },
+  {
+    "key": "scibox-diagram",
+    "repo": "https://github.com/jihe520/sci-box",
+    "title": [
+      "数据流程示意",
+      "Data flow diagrams"
+    ],
+    "routes": [
+      "fabric",
+      "paperagent",
+      "standards"
+    ],
+    "purpose": [
+      "按实际执行记录整理数据来源、变换、复核与输出。",
+      "Build a source-to-result diagram from the recorded operations."
+    ],
+    "review": [
+      "区分数据流向、分析顺序与因果箭头。连接应可追溯到记录。",
+      "Distinguish data flow, analytical order and causal assumptions."
+    ],
+    "output": [
+      "可编辑流程源稿 · 来源图谱 · 记录表",
+      "Editable workflow, provenance graph and log"
+    ]
+  },
+  {
+    "key": "paper-figure-archi",
+    "repo": "https://github.com/moonlarry/codex-paper-skills",
+    "title": [
+      "多模态研究架构",
+      "Multimodal study design"
+    ],
+    "routes": [
+      "multimodal",
+      "multiomics",
+      "figstudio"
+    ],
+    "purpose": [
+      "把模态、样本对齐、融合点和留出验证画在一条证据链上。",
+      "Connect modalities, sample alignment, fusion and held-out validation."
+    ],
+    "review": [
+      "确认同一受试者没有跨数据集，区分输入、内部特征与输出。",
+      "Verify participant separation and distinguish inputs, representations and outputs."
+    ],
+    "output": [
+      "架构源稿 · 融合比较 · 组图",
+      "Editable architecture, fusion comparison and composite"
+    ]
+  },
+  {
+    "key": "paperbanana",
+    "repo": "https://github.com/dwzhu-pku/PaperBanana",
+    "title": [
+      "方法图复核",
+      "Methods figure review"
+    ],
+    "routes": [
+      "paperagent",
+      "reading",
+      "standards"
+    ],
+    "purpose": [
+      "按原文定位、数值一致性和结论边界复核图表。",
+      "Review source locations, numerical consistency and interpretation limits."
+    ],
+    "review": [
+      "外部生成模型不可补造实验图或结果。逐个复核机制与文献依据。",
+      "Generated illustrations cannot supply missing measurements. Verify mechanism claims against sources."
+    ],
+    "output": [
+      "方法锚点 · 数值核查 · 修订对照",
+      "Method anchors, numerical checks and revision comparison"
+    ]
+  },
+  {
+    "key": "codex-paper-figure-skill",
+    "repo": "https://github.com/pengqianhan/codex-paper-figure-skill",
+    "title": [
+      "中介路径与假设",
+      "Mediation diagrams"
+    ],
+    "routes": [
+      "mediation",
+      "causal",
+      "trial"
+    ],
+    "purpose": [
+      "区分暴露、中介、结局与混杂，保存可编辑路径源稿。",
+      "Separate exposure, mediator, outcome and confounders in an editable diagram."
+    ],
+    "review": [
+      "时间顺序是否成立？回归路径与反事实效应是否分开标注？",
+      "Check timing and distinguish regression coefficients from counterfactual contrasts."
+    ],
+    "output": [
+      "路径源稿 · 自然效应图 · 敏感性",
+      "Path source, natural effects and sensitivity"
+    ]
+  }
+]

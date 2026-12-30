@@ -1,0 +1,10 @@
+{
+  "name": "BUS-UCLM · ALWI_005.png",
+  "doi": "https://doi.org/10.17632/7fvgj4jsp7.3",
+  "licence": "https://creativecommons.org/licenses/by/4.0/",
+  "credit": "Noelia Vallez, Gloria Bueno, Oscar Deniz, Miguel Angel Rienda, Carlos Pastor (2025). BUS-UCLM: Breast ultrasound lesion segmentation dataset, v3.",
+  "changes": "Re-encoded RGB pixels without metadata. Converted foreground colours to a single binary mask. No crop or spatial transformation.",
+  "source_sha256": "9c94373ee2dc4b615beef392bf04374bf3cdbca40bf3ed09a6ad59cec994e2f8",
+  "label_sha256": "24fadcb44bf7fd94070db4732368f6a7e4900dd15192cd539bce1364bf32944c",
+  "archive_sha256": "7cb15270f1a2c920b4cd89122acc5dd399eae0fe545893a44596676225ac313e"
+}

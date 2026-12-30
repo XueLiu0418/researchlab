@@ -1,0 +1,44 @@
+"""Run in this folder with matplotlib and numpy installed. Produces editable SVG, PDF and 600-ppi PNG."""
+from pathlib import Path
+import json
+import numpy as np
+import matplotlib
+matplotlib.use('Agg')
+import matplotlib.pyplot as plt
+from matplotlib.colors import LinearSegmentedColormap
+root=Path(__file__).resolve().parent
+cfg=json.loads((root/'figure-data.json').read_text(encoding='utf8'))
+panels=cfg['panels'];colors=cfg['colors']
+plt.rcParams.update({'svg.fonttype':'none','pdf.fonttype':42,'font.size':6,'axes.titlesize':7,'axes.labelsize':6.5,'axes.linewidth':.55,'legend.fontsize':5.7,'font.family':'DejaVu Sans','axes.spines.top':False,'axes.spines.right':False,'xtick.major.size':2.5,'ytick.major.size':2.5,'xtick.major.width':.6,'ytick.major.width':.6})
+fig,arr=plt.subplots((len(panels)+1)//2,2,figsize=(183/25.4,((len(panels)+1)//2)*73/25.4),squeeze=False,layout='constrained')
+for i,(ax,p) in enumerate(zip(arr.flat,panels)):
+ ax.set_title(chr(97+i)+'    '+p['title'],loc='left',fontweight='bold',pad=7)
+ ax.set_xlabel(p.get('xlabel',''));ax.set_ylabel(p.get('ylabel',''))
+ if p['type']=='xy':
+    for j,s in enumerate(p['series']):
+       xy=np.array([[r['x'],r['y']] for r in s['data']]);x,y=xy.T
+       co=colors[j%len(colors)]
+       ax.plot(x,y,ls='--' if s.get('dash') else '-' if s.get('line') else '',marker='o' if s.get('points',True) else '',ms=2.8,lw=.95,color=co,label=s.get('name',''))
+       if s.get('band') or s.get('errors'):
+          lo=np.array([r['lo'] for r in s['data']]);hi=np.array([r['hi'] for r in s['data']])
+          if s.get('band'):ax.fill_between(x,lo,hi,color=co,alpha=.14,linewidth=0)
+          else:ax.vlines(x,lo,hi,colors=co,lw=.65)
+    if 'xd' in p:ax.set_xlim(*p['xd'])
+    if 'yd' in p:ax.set_ylim(*p['yd'])
+    if p.get('year'):ax.ticklabel_format(style='plain',axis='x',useOffset=False)
+    ax.legend(frameon=False,loc='best',handlelength=1.7)
+ elif p['type']=='matrix':
+    grid=np.array(p['values'])
+    ax.imshow(grid,cmap=LinearSegmentedColormap.from_list('map',['#ffffff',colors[0]]),vmin=p['min'],vmax=p['max'])
+    ax.set_xticks(range(len(p['cols'])),p['cols']);ax.set_yticks(range(len(p['rows'])),p['rows'])
+    for (r,c),v in np.ndenumerate(grid):ax.text(c,r,f'{v:g}',ha='center',va='center',color='white' if v>grid.max()*.7 else 'black')
+ else:
+    rows=[r for r in p['rows'] if r.get('v') is not None]
+    for j,r in enumerate(rows):
+       if r.get('lo') is not None:ax.hlines(j,r['lo'],r['hi'],color=colors[0],lw=1)
+       ax.plot(r['v'],j,'o',color=colors[0],ms=3.5)
+    if p.get('zero',True):ax.axvline(0,ls='--',color='0.5',lw=.65)
+    ax.set_yticks(range(len(rows)),[r['key'] for r in rows]);ax.invert_yaxis()
+for ax in list(arr.flat)[len(panels):]:ax.set_visible(False)
+for ext in ('svg','pdf','png'):fig.savefig(root/('redrawn.'+ext),dpi=600)
+

@@ -1,0 +1,35 @@
+.cf-shell .cf-gallery{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:2px 0 18px}
+.cf-shell .cf-gallery button{height:auto;min-height:70px;justify-content:flex-start;gap:11px;text-align:left;white-space:normal;line-height:1.4;background:#fff;box-shadow:none;padding:11px 10px;border:1px solid #dce2ef;border-radius:9px;color:#273a67;transition:background .16s,border-color .16s}
+.cf-shell .cf-gallery button:hover{background:#f7f9ff;border-color:#9daed7}
+.cf-shell .cf-gallery button[aria-pressed=true]{background:#eef2ff;border-color:#637dc5;box-shadow:inset 0 0 0 .5px #4b66b3}
+.cf-shell .cf-gallery svg{width:clamp(32px,3.1vw,46px);height:auto;flex:0 0 auto;color:#465da1}
+.cf-shell .cf-gallery span{font-weight:600;font-size:13.3px;line-height:1.38}
+.cf-shell .cf-gallery small,.cf-shell .cf-tools small{display:block;color:#647597;font-size:11.8px;letter-spacing:.015em;font-weight:450;margin-top:2px}
+.cf-shell .cf-tools{display:flex;align-items:center;justify-content:space-between;gap:13px;flex-wrap:wrap;padding:14px 17px;background:#f4f7fe;border:1px solid var(--bf-line);border-radius:10px;overflow-wrap:anywhere}
+.cf-shell .cf-tools strong{font-weight:600;font-size:15px}
+.cf-shell .cf-tools .lx-controls{margin:0;gap:7px}
+.cf-shell .cf-paste,.cf-shell .cf-import{border:none;background:transparent;padding:0}
+.cf-shell :is(.cf-paste,.cf-preview,.cf-import) summary{cursor:pointer;color:#365191;font-size:13px;line-height:1.6;font-weight:560;padding:11px 2px}
+.cf-shell .cf-paste{margin:0 0 7px}
+.cf-shell :is(.cf-paste,.cf-import)>div{padding:14px 16px;background:#fff;border:1px solid var(--bf-line);border-radius:9px}
+.cf-shell .cf-check>span{font-size:12px;font-weight:600}
+.cf-shell .cf-check>div{max-height:195px;overflow:auto;overflow-wrap:anywhere;padding:0 4px 6px}
+.cf-shell .cf-check label{align-items:start;font-size:12px}
+.cf-shell .cf-check input{margin-top:2px;flex:none}
+.cf-shell .bf-form :is(h2,p){margin:0 0 10px}
+.cf-shell .bf-form h2{font-size:17px}
+.cf-shell [data-fields]>*+*{margin-top:12px}
+.cf-shell .cf-colors.lx-controls{align-items:end;gap:11px;margin:0 0 11px}
+.cf-shell .cf-colors label{width:88px}
+.cf-shell .cf-colors input{height:31px;min-width:80px;width:100%;padding:3px 5px;cursor:pointer}
+.cf-shell .cf-colors button{min-height:30px;font-size:12px}
+.cf-shell .cf-import{margin:18px 0 0;padding:4px 0;overflow-wrap:anywhere;color:#56658b;font-size:13px}
+.cf-shell .cf-import summary{font-size:14px;border-top:1px solid var(--bf-line);padding-top:15px}
+.cf-shell .cf-upstream{display:flex;align-items:center;justify-content:center;max-height:750px;overflow:auto;margin:22px auto 10px}
+.cf-shell .cf-upstream svg{display:block;max-height:730px;width:100%;height:auto}
+.cf-shell [data-dirty]{font-size:12px;color:#a54c31}
+.cf-shell.cf-dirty :is(.bf-save,.bf-link-row){opacity:.6}
+.cf-shell .cf-preview td{white-space:nowrap}
+@media(max-width:1130px){.cf-shell .cf-gallery{grid-template-columns:repeat(3,minmax(0,1fr))}.cf-shell .cf-gallery button{min-height:58px;padding:8px 11px}}
+@media(max-width:720px){.cf-shell .cf-gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.cf-shell .cf-gallery button{gap:7px;min-height:56px;padding:6px}.cf-shell .cf-gallery svg{width:27px}.cf-shell .cf-gallery span{font-size:12.5px}.cf-shell .cf-gallery small{font-size:10.4px}.cf-shell .cf-tools{padding:11px}}
+

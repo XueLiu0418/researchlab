@@ -1,0 +1,21 @@
+"""Replay the exported analysis locally. Does not install or execute author code."""
+from pathlib import Path
+import argparse,json,hashlib
+from paper_tools import run,verify
+here=Path(__file__).resolve().parent
+def replay():
+ p=argparse.ArgumentParser(description=__doc__)
+ p.add_argument('csv',type=Path,nargs='?')
+ p.add_argument('--out',type=Path,default=None)
+ args=p.parse_args()
+ plan=json.loads((here/'paper.json').read_text(encoding='utf8'))
+ method=plan['method']
+ test=verify(method)
+ if not test['passed']:raise ValueError('Self-check failed.')
+ if not args.csv:
+    print('Self-check passed.',method,'Expected:',test['expected'],'Obtained:',test['actual']);return
+ r=run(method,args.csv.read_text(encoding='utf-8-sig'),plan.get('config',{}))
+ if args.out:
+    with args.out.open('x',encoding='utf8') as f:json.dump(r,f,ensure_ascii=False,allow_nan=False,indent=2)
+ else:print(json.dumps(r,ensure_ascii=False,allow_nan=False,indent=2))
+if __name__=='__main__':replay()

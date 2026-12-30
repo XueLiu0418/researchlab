@@ -1,0 +1,41 @@
+.bk .bk-sheet{margin:16px 0 20px;border:1px solid var(--line);background:#fff;border-radius:10px;padding:10px}
+.bk .bk-preview{display:block;max-width:100%;width:auto;max-height:485px;height:auto;object-fit:contain;margin:0 auto}
+.bk .bk-sheet figcaption{display:flex;align-items:center;flex-wrap:wrap;gap:7px;line-height:1.5;font-size:12px;color:var(--faded);border-top:1px solid #e6ecf4;margin:9px 2px 0;padding-top:8px}
+.bk .bk-photos,.bk .bk-sample{display:flex;align-items:center;flex-wrap:wrap;gap:8px 20px;margin:12px 0 16px;padding:12px 16px;font-size:13px;color:var(--faded);border:1px solid var(--line);border-radius:11px;background:white}
+.bk .bk-photos input{appearance:auto;accent-color:#354d96;vertical-align:middle;margin:0 4px 0 0;width:14px;min-height:14px;height:14px}
+.bk .bk-photos small{flex-basis:100%;font-size:12px}
+.bk .bk-sample{justify-content:space-between;text-align:left;color:var(--faded);padding:22px}
+.bk .bk-sample strong{color:#243860;font-size:16px}.bk .bk-sample p{margin:6px 0 0;line-height:1.6}.bk .bk-sample>div{flex:1 1 360px}
+.bk-modal{width:min(1020px,95vw);max-height:91vh;border:0;padding:22px;border-radius:16px;color:#172947;background:#f7f9fd;box-shadow:0 22px 80px #1726402b}
+.bk-modal::backdrop{background:rgba(15,26,51,.42);backdrop-filter:blur(2px)}
+.bk{--bk:#354d96;--line:#dce4ef;--faded:#50637c}
+.bk-modal .bk{padding:0;margin:0}
+.bk .bk-message{font-size:13px;color:var(--faded);margin:0 0 12px}
+.bk .bk-tools{display:flex;align-items:flex-end;gap:18px;flex-wrap:wrap;font-size:13px;background:#eef2fb;border:1px solid #e1e8f5;border-radius:12px;padding:13px 18px;color:var(--faded)}
+.bk .bk-tools label:not(.lx-field){margin-bottom:9px}
+.bk .bk-tools .lx-field{flex:1 1 200px;min-width:180px;margin:0}
+.bk input[type=checkbox]{accent-color:var(--bk);vertical-align:middle}
+.bk .bk-work{display:grid;grid-template-columns:minmax(205px,30%) minmax(0,1fr);gap:16px;margin:18px 0}
+.bk .bk-work aside,.bk .bk-work section,.bk .bk-empty{min-width:0;border:1px solid var(--line);background:#fff;padding:18px;border-radius:14px}
+.bk .bk-work aside{padding:16px;align-self:start}
+.bk .bk-work section>small{display:block;color:var(--faded);margin-top:16px}
+.bk .bk-list{max-height:60vh;overflow:auto;margin-top:14px}
+.bk .bk-list button{font-family:inherit;width:100%;min-width:0;text-align:left;display:flex;align-items:baseline;gap:9px;padding:12px 10px;line-height:1.5;background:transparent;border:0;border-radius:9px;color:#1d3051;font-weight:600;font-size:14px;height:auto;white-space:normal}
+.bk .bk-list button span:first-child{font-size:11px;color:#6579ab;font-variant-numeric:tabular-nums}
+.bk .bk-list button span+span{white-space:normal;overflow-wrap:anywhere}
+.bk .bk-list button small{display:block;font-size:12px;font-weight:400;margin-top:5px}
+.bk .bk-list button[aria-pressed=true],.bk .bk-list button:hover{color:var(--bk);background:#edf1fb}
+.bk .bk-flag{font-size:12px;color:var(--bk);padding-bottom:12px;border-bottom:1px solid var(--line);gap:10px}
+.bk .bk-work h2{font-weight:660;font-size:20px;margin:17px 0;overflow-wrap:anywhere}
+.bk .bk-work dl>div{display:grid;grid-template-columns:84px 1fr;gap:8px;margin-bottom:16px;font-size:14px;line-height:1.8}
+.bk .bk-work dt{color:var(--bk);font-weight:600}
+.bk .bk-work dd{margin:0;min-width:0;overflow-wrap:anywhere;white-space:pre-line}
+.bk .bk-work details{margin:16px 0;color:var(--faded);font-size:13px}
+.bk .bk-work summary{cursor:pointer}
+.bk .bk-work details table{font-size:12px;max-width:100%;overflow-wrap:anywhere}
+.bk .bk-empty{background:linear-gradient(118deg,#f4f6fd,#fff);padding:clamp(22px,5vw,68px)}
+.bk .bk-empty p{max-width:650px;line-height:1.8;color:var(--faded);margin:14px 0}
+.bk .bk-empty a{margin-right:15px;color:var(--bk)}
+.bk .bk-editor{margin:12px 0}
+.bk .bk-check{background:#f2f5fb;color:#2d4468;border-left:3px solid #7591c2;font-size:13px;padding:12px 16px;margin:12px 0;overflow-wrap:anywhere}.bk .bk-check.attention{border-color:#a9542f;background:#fff8f3;color:#743e28}.bk .bk-check ul{margin:5px 0;padding-left:18px}.bk .bk-check small{display:block;margin-top:5px}.bk .bk-check .bk-prior{background:transparent;padding:0;margin:8px 0 0;border:none}
+@media(max-width:780px){.bk-modal{padding:13px}.bk .bk-work{grid-template-columns:1fr}.bk .bk-list{display:flex;gap:6px}.bk .bk-list button{flex:0 0 220px;max-width:90%}.bk .bk-work dl>div{display:block}.bk .bk-work .bk-flag{align-items:start}.bk .bk-tools{gap:8px}}

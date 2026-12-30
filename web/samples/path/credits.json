@@ -1,0 +1,82 @@
+{
+  "NuInsSeg": {
+    "source": "https://www.kaggle.com/datasets/ipateam/nuinsseg",
+    "version": 5,
+    "reference": "Mahbod A et al. Scientific Data (2024). https://doi.org/10.1038/s41597-024-03117-2",
+    "license": "CC BY 4.0 https://creativecommons.org/licenses/by/4.0/",
+    "notes": "Human bladder 01, 03, 06. Unmodified source patches, label masks (labels), label masks modify (inst, used for scoring) and vague-area masks. Display regions and analysis overlays are derived by the app."
+  },
+  "IHC": {
+    "source": "https://scikit-image.org/docs/stable/api/skimage.data.html#skimage.data.immunohistochemistry",
+    "reference": "Center for Microscopy And Molecular Imaging (CMMI), distributed with scikit-image.",
+    "license": "No known copyright restrictions per scikit-image.",
+    "notes": "Unmodified immunohistochemistry image. No ground truth is provided."
+  },
+  "files": {
+    "ihc.png": {
+      "sha256": "f8dd1aa387ddd1f49d8ad13b50921b237df8e9b262606d258770687b0ef93cef",
+      "mode": "RGB",
+      "raw": "scikit-image/data/ihc.png"
+    },
+    "bladder_he01.png": {
+      "sha256": "bc59dd2d355ae947381154cf74880ba8f5bdd7e4e8f3813d5bb0601829b2d4c4",
+      "mode": "RGB",
+      "raw": "https://api.kaggle.com/v1/datasets/download/ipateam/nuinsseg/human%20bladder%2Ftissue%20images%2Fhuman_bladder_01.png"
+    },
+    "bladder_he03.png": {
+      "sha256": "7542c1c6dc3ec73de58714c6ea269b4be609ad73ae65f2c1a969f1fbfaf83a70",
+      "mode": "RGB",
+      "raw": "https://api.kaggle.com/v1/datasets/download/ipateam/nuinsseg/human%20bladder%2Ftissue%20images%2Fhuman_bladder_03.png"
+    },
+    "bladder_he06.png": {
+      "sha256": "5edb1041b6725bd1fb357a178c6581d40bbcf0787c9e35edb70f7d87d851bc39",
+      "mode": "RGB",
+      "raw": "https://api.kaggle.com/v1/datasets/download/ipateam/nuinsseg/human%20bladder%2Ftissue%20images%2Fhuman_bladder_06.png"
+    },
+    "bladder_inst01.tif": {
+      "sha256": "b877a21753a94c5256ef5bebde43d8b4f45b9c5789793ea800a0880268493ff7",
+      "mode": "I;16",
+      "raw": "https://api.kaggle.com/v1/datasets/download/ipateam/nuinsseg/human%20bladder%2Flabel%20masks%20modify%2Fhuman_bladder_01.tif"
+    },
+    "bladder_inst03.tif": {
+      "sha256": "431f043fc40ae565bfa59ac2b26b190c4abcc8d0318d262655a8981dc41ce78b",
+      "mode": "I;16",
+      "raw": "https://api.kaggle.com/v1/datasets/download/ipateam/nuinsseg/human%20bladder%2Flabel%20masks%20modify%2Fhuman_bladder_03.tif"
+    },
+    "bladder_inst06.tif": {
+      "sha256": "66e21b369cb53c74c7d0654a990e3159e9e65f83f13e70ec4549ff797f4fd70b",
+      "mode": "I;16",
+      "raw": "https://api.kaggle.com/v1/datasets/download/ipateam/nuinsseg/human%20bladder%2Flabel%20masks%20modify%2Fhuman_bladder_06.tif"
+    },
+    "bladder_labels01.tif": {
+      "sha256": "9ae5584ca3c5ac8edd3620f412dcf9f39c172196c01508ce55b1e69a23f54c66",
+      "mode": "I;16",
+      "raw": "https://api.kaggle.com/v1/datasets/download/ipateam/nuinsseg/human%20bladder%2Flabel%20masks%2Fhuman_bladder_01.tif"
+    },
+    "bladder_labels03.tif": {
+      "sha256": "96a76288623d7ff3b06c603608beaa2ea46318699b2d77bcfcc4f10e99e29adc",
+      "mode": "I;16",
+      "raw": "https://api.kaggle.com/v1/datasets/download/ipateam/nuinsseg/human%20bladder%2Flabel%20masks%2Fhuman_bladder_03.tif"
+    },
+    "bladder_labels06.tif": {
+      "sha256": "35b9e17cf1fffc564f17ae87c1f52a4e49c05ccf89142597d7f3e8f7f7f4c5ad",
+      "mode": "I;16",
+      "raw": "https://api.kaggle.com/v1/datasets/download/ipateam/nuinsseg/human%20bladder%2Flabel%20masks%2Fhuman_bladder_06.tif"
+    },
+    "bladder_vague01.png": {
+      "sha256": "889563d4a24d72ab7012d4aa25f4e79eb67234a89cbf9a1240fb18fac76220f7",
+      "mode": "L",
+      "raw": "https://api.kaggle.com/v1/datasets/download/ipateam/nuinsseg/human%20bladder%2Fvague%20areas%2Fmask%20binary%2Fhuman_bladder_01.png"
+    },
+    "bladder_vague03.png": {
+      "sha256": "b2002dbb0d187a83b8d28c52936848244e8f58eeb69ba922339b4fbd2ce62068",
+      "mode": "L",
+      "raw": "https://api.kaggle.com/v1/datasets/download/ipateam/nuinsseg/human%20bladder%2Fvague%20areas%2Fmask%20binary%2Fhuman_bladder_03.png"
+    },
+    "bladder_vague06.png": {
+      "sha256": "8b35f588b2693fcff626706c357aedb8ba72421444506cc2d24b0a21a2c934d1",
+      "mode": "L",
+      "raw": "https://api.kaggle.com/v1/datasets/download/ipateam/nuinsseg/human%20bladder%2Fvague%20areas%2Fmask%20binary%2Fhuman_bladder_06.png"
+    }
+  }
+}

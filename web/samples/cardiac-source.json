@@ -1,0 +1,98 @@
+{
+  "case": "s1162",
+  "title": "TotalSegmentator cardiac CT \u00b7 seven-structure training crop",
+  "creator": "Wasserthal et al., TotalSegmentator (Radiology: Artificial Intelligence, 2023). Cardiac subset distributed by MedOtter.",
+  "citation": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10546353/",
+  "parent": "https://doi.org/10.5281/zenodo.6802613",
+  "url": "https://huggingface.co/datasets/MedOtter/totalsegmentator-cardiac/tree/e17ea8e65236ba7640211122a3f52bee523dc840/s1162",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "image_sha256": "b1eb52f2a9e220e4a4aea753c856f679500e4176b8ecb1544bbc1a9dc8b3a2c2",
+  "channels_sha256": "5aafe672f4a7b781f45a81f1200baaea3bb06083cb916ecbda20b2a1709f5238",
+  "crop_image_sha256": "cb67bee5c2b48bb64f4d1416d1a6c5f6598baef1edb635500900e10dc97196b1",
+  "crop_labels_sha256": "6d7bc44fe6add30f250b682e421c5694262a247a1dc5a54930687665b8982abb",
+  "changes": "Subset of 7 channels, cropped jointly. Image converted to int16 without changing measurements. Header rebuilt without identifiers. Origin translated for crop. No spatial interpolation. Shared voxels assigned to the lowest original label in the composite map. Separate binary masks retain overlap.",
+  "units": "Source affine spacing 1.5 along each axis. NIfTI unit unspecified in mirror. Set to nominal millimetres based on the TotalSegmentator data description for demonstration only. Laterality follows dataset labels. Orientation, anatomical completeness and physical accuracy not independently verified.",
+  "limits": "Research and education only. The aorta reaches the scan edge. These masks are supplied annotations, not a prediction or a clinical reference standard.",
+  "crop_start": [
+    40,
+    70,
+    0
+  ],
+  "crop_stop_exclusive": [
+    159,
+    185,
+    166
+  ],
+  "grid": [
+    119,
+    115,
+    166
+  ],
+  "affine": [
+    [
+      1.5,
+      0.0,
+      0.0,
+      -98.34979248046875
+    ],
+    [
+      0.0,
+      1.5,
+      0.0,
+      -81.04978942871094
+    ],
+    [
+      0.0,
+      0.0,
+      1.5,
+      -290.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "overlap_voxels": 5,
+  "labels": {
+    "1": "Aorta",
+    "2": "Left atrium",
+    "3": "Right atrium",
+    "4": "Myocardium",
+    "5": "Left ventricle",
+    "6": "Right ventricle",
+    "13": "Pulmonary artery"
+  },
+  "counts": {
+    "1": {
+      "independent": 32493,
+      "composite": 32493
+    },
+    "2": {
+      "independent": 17449,
+      "composite": 17449
+    },
+    "3": {
+      "independent": 21519,
+      "composite": 21514
+    },
+    "4": {
+      "independent": 30986,
+      "composite": 30986
+    },
+    "5": {
+      "independent": 27963,
+      "composite": 27963
+    },
+    "6": {
+      "independent": 42173,
+      "composite": 42173
+    },
+    "13": {
+      "independent": 16538,
+      "composite": 16538
+    }
+  }
+}

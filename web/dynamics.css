@@ -1,0 +1,40 @@
+.dyn{--dblue:#4357b2;--dline:#dbe3ee;min-width:0}
+.dyn [hidden]{display:none!important}
+.dyn .dy-head,.dyn .dy-row,.dyn .dy-play{display:flex;align-items:center;flex-wrap:wrap;gap:9px}
+.dyn .dy-head{justify-content:space-between;gap:12px;margin:0 0 15px}
+.dyn .dy-head h1{font-size:28px}.dyn .dy-head h2{font-size:19px;overflow-wrap:anywhere}
+.dyn .dy-head small{margin-top:4px}
+.dyn button,.dyn .dy-row a{font-size:13px;padding:6px 11px}
+.dyn button.main{background:var(--dblue);color:#fff;border-color:var(--dblue);padding:7px 13px}
+.dyn button.main:hover{background:#313f8c;color:white;border-color:#313f8c}
+.dyn .dy-panel{padding:18px;border:1px solid var(--dline);border-radius:12px;background:#fff;min-width:0}
+.dyn .dy-control{display:grid;grid-template-columns:1.7fr 1fr 1fr 1fr auto;gap:14px;align-items:end}
+.dyn .dy-control label{font-size:13px;color:#546580;min-width:0}
+.dyn .dy-control input:not([type=checkbox]),.dyn .dy-control select{display:block;font-size:14px;color:#263247;margin-top:6px;height:37px;padding:7px 9px}
+.dyn .dy-control button{height:37px}
+.dyn .dy-sim{margin-bottom:13px;background:#f8faff}
+.dyn .dy-sim strong{margin-right:16px;color:#253e7b}
+.dyn .dy-sim small,.dyn #dy-diagnostic small{color:#546580;font-size:13px;line-height:1.6}
+.dyn .dy-sim form{margin:11px 0 8px}
+.dyn #dy-diagnostic{padding:12px 16px;background:#eff2fe;color:#314184;font-size:14px;border-radius:10px}
+.dyn #dy-energy{margin-top:3px}
+.dyn .dy-control input:disabled,.dyn .dy-control select:disabled{background:#f5f7fc;color:#70839c}
+.dyn #dy-note{font-size:13px;color:#8d5520;margin:14px 0}
+.dyn .dy-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+.dyn #dy-space{width:100%;height:auto;display:block;touch-action:none;background:radial-gradient(ellipse at 48% 44%,#fff,#eff3fd);cursor:grab;border-radius:7px}
+.dyn #dy-space:active{cursor:grabbing}
+.dyn .dy-stage .dy-head{margin:0 0 9px;gap:6px}
+.dyn .dy-play{margin:12px 0;flex-wrap:nowrap}
+.dyn .dy-play input[type=range]{flex:1;border:none;width:90px;padding:0;accent-color:var(--dblue)}
+.dyn .dy-stage select{width:auto;padding:5px 7px;max-width:160px;font-size:12px}
+.dyn .dy-values{margin-top:13px;padding-top:13px;border-top:1px solid var(--dline);gap:12px 24px;color:#394b7d;font-size:13px}
+.dyn #dy-tabs{gap:6px}
+.dyn #dy-tabs button{padding:5px 11px}
+.dyn #dy-tabs button[aria-pressed=true]{background:#eef1ff;color:#334ba5;border-color:#b7c3f3;font-weight:600}
+.dyn #dy-chart{margin-top:13px}
+.dyn #dy-explain,.dyn .dy-help p{font-size:13px;color:var(--weak);line-height:1.75}
+.dyn .dy-help{margin-top:17px}.dyn .dy-help summary{color:var(--dblue);font-size:14px;cursor:pointer}
+.dyn .dy-help p{margin-top:12px}
+.dyn .dy-help pre{background:#f6f8fb;padding:12px 16px;border-radius:7px;overflow:auto;font-size:13px}
+@media(max-width:910px){.dyn .dy-control{grid-template-columns:1.5fr 1fr 1fr}.dyn .dy-grid{grid-template-columns:1fr}.dyn .dy-control button{grid-column:2/-1}}
+@media(max-width:600px){.dyn .dy-control{grid-template-columns:1fr 1fr;gap:8px}.dyn .dy-control button{grid-column:1/-1}.dyn .dy-panel{padding:12px}.dyn .dy-head h1{font-size:23px}.dyn #dy-tabs button,.dyn button,.dyn .dy-row a{padding:6px;font-size:12px}.dyn .dy-row{gap:6px}.dyn .dy-head h2{font-size:17px}}

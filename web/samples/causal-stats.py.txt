@@ -1,0 +1,125 @@
+"""Cross-fitted intervention contrasts and honest evaluation splits.
+One row per independent subject. Binary exposure and numeric outcome.
+This module has no network or storage operations. It is also an exportable replay script.
+"""
+import math
+import numpy as np
+
+def ensure(test, reason):
+    if not test:
+        raise ValueError(reason)
+
+def interval(value, se):
+    ensure(math.isfinite(value) and math.isfinite(se),'No finite variance estimate. Review support.')
+    return dict(value=float(value),se=float(se),lo=float(value-1.95996398454*se),hi=float(value+1.95996398454*se))
+
+def learn(job):
+    import sklearn
+    from sklearn.model_selection import StratifiedKFold, train_test_split
+    from sklearn.pipeline import make_pipeline
+    from sklearn.linear_model import LogisticRegression, Ridge
+    from sklearn.preprocessing import StandardScaler
+    from sklearn.ensemble import (RandomForestClassifier, RandomForestRegressor,
+          ExtraTreesClassifier, ExtraTreesRegressor, GradientBoostingClassifier, GradientBoostingRegressor)
+    from sklearn.metrics import roc_auc_score
+    X=np.asarray(job['X'],float)
+    W=np.asarray(job['W'],float)
+    Y=np.asarray(job['Y'],float)
+    ensure(X.ndim==2 and 1<=X.shape[1]<=80 and 50<=X.shape[0]<=20000 and X.size<=1500000,'Invalid feature dimensions')
+    n,p=X.shape
+    ensure(W.shape==(n,) and Y.shape==(n,) and np.all(np.isin(W,[0.,1.])) and np.isfinite(Y).all() and np.isfinite(X).all(),'Invalid row alignment or exposure encoding')
+    ensure(np.max(np.abs(X))<1e12 and np.max(np.abs(Y))<1e12 and np.var(Y)>0,'Check numeric magnitude and outcome variation.')
+    ensure(min(np.sum(W==1),np.sum(W==0))>=10,'At least ten subjects per arm are required.')
+    kind=job['kind'];method=job['model'];k=int(job['folds']);seed=int(job['seed'])
+    clip=float(job.get('clip',.02))
+    known=job.get('known')
+    ensure(kind in ['forest','aipw','dr','rlearner'] and method in ['linear','rf','extra','boost'],'Invalid learner')
+    ensure(2<=k<=8 and 0<seed<=2147483600 and .001<=clip<=.20,'Check seed, folds or propensity bound')
+    if known is not None:
+        ensure(.01<=float(known)<=.99,'Invalid randomization probability')
+        known=float(known)
+        ensure(clip<=min(known,1-known),'The clipping bound exceeds the stated allocation probability.')
+    binary=bool(np.isin(Y,[0,1]).all())
+    idx=np.arange(n)
+    if kind=='aipw':
+        train=idx; test=np.array([],int)
+    else:
+        hold=float(job.get('hold',.30))
+        ensure(n>=150 and .2<=hold<=.5,'Use at least 150 subjects and hold out 20 to 50 percent.')
+        train,test=train_test_split(idx, test_size=hold,random_state=seed,stratify=W)
+        ensure(min(np.sum(W[test]==a) for a in (0,1))>=8,'Very few held-out subjects per arm. Adjust the split or cohort.')
+    ensure(min(np.sum(W[train]==a) for a in (0,1))>=max(8,k*2),'Insufficient treatment-group support for these folds.')
+    # Splits never use outcomes, including the held-out outcomes.
+    def learner(is_class,ss):
+        if method=='linear':
+            model=LogisticRegression(max_iter=1200,C=1.,solver='lbfgs') if is_class else Ridge(alpha=1.)
+            return make_pipeline(StandardScaler(),model)
+        if method=='boost':
+            f=GradientBoostingClassifier if is_class else GradientBoostingRegressor
+            return f(n_estimators=70,learning_rate=.045,max_depth=2,min_samples_leaf=6,random_state=ss)
+        f=(RandomForestClassifier if is_class else RandomForestRegressor) if method=='rf' else (ExtraTreesClassifier if is_class else ExtraTreesRegressor)
+        return f(n_estimators=100,min_samples_leaf=6,max_features=.8,random_state=ss,n_jobs=1)
+    def fit(tr,te,target,is_class,ss):
+        if is_class:
+            ensure(len(np.unique(target[tr]))==2,'A training fold lacks one outcome or treatment level. Reduce folds or select a larger cohort.')
+        model=learner(is_class,ss)
+        model.fit(X[tr],target[tr])
+        return model.predict_proba(X[te])[:,1] if is_class else model.predict(X[te])
+    raw=np.full(n,np.nan);g=np.full((n,2),np.nan);fold=np.full(n,-1,int)
+    folds=[]
+    def nuisance(tr,te,ff):
+        fold[te]=ff
+        raw[te]=known if known is not None else fit(tr,te,W,True,seed+ff)
+        for a in (0,1):
+            ii=tr[W[tr]==a]
+            ensure(len(ii)>=5,'Insufficient outcome training data within a treatment arm.')
+            g[te,a]=fit(ii,te,Y,binary,seed+10+2*ff+a)
+        folds.append(dict(fold=int(ff),train=int(len(tr)),validation=int(len(te)),
+               train1=int(W[tr].sum()),validation1=int(W[te].sum()),
+               low=float(raw[te].min()),high=float(raw[te].max())))
+    for j,(it,iv) in enumerate(StratifiedKFold(n_splits=k,shuffle=True,random_state=seed).split(X[train],W[train]),1):
+        nuisance(train[it],train[iv],j)
+    if len(test):
+        nuisance(train,test,0)
+    ensure(np.isfinite(g).all() and np.isfinite(raw).all() and np.min(fold)>=0,'Incomplete nuisance predictions.')
+    e=raw.clip(clip,1-clip)
+    m=g[:,1]*e+g[:,0]*(1-e)
+    mu0=g[:,0]+(1-W)*(Y-g[:,0])/(1-e)
+    mu1=g[:,1]+W*(Y-g[:,1])/e
+    psi=mu1-mu0
+    u=Y-m
+    v=W-e
+    targets=test if len(test) else train
+    estimates=interval(psi[targets].mean(),psi[targets].std(ddof=1)/np.sqrt(len(targets)))
+    estimates.update(mean0=float(mu0[targets].mean()),mean1=float(mu1[targets].mean()))
+    observed=W*g[:,1]+(1-W)*g[:,0]
+    err=observed[targets]-Y[targets]
+    quality=dict(clipped=int(np.sum(raw!=e)),outcome_rmse=float(np.mean(err**2)**.5),
+         exposure_brier=float(np.mean((raw[targets]-W[targets])**2)),
+         exposure_auc=float(roc_auc_score(W[targets],raw[targets])),
+         exposure_mean=float(np.mean(raw[targets])),exposure_observed=float(np.mean(W[targets])))
+    out=dict(algorithm=method,kind=kind,engine='scikit-learn '+sklearn.__version__,
+          raw=raw.tolist(),e=e.tolist(),g0=g[:,0].tolist(),g1=g[:,1].tolist(),
+          residual_y=u.tolist(),residual_w=v.tolist(),score=psi.tolist(),train=train.tolist(),
+          test=test.tolist(),fold=fold.tolist(),folds=folds,effect=estimates,quality=quality,
+          outcome_binary=binary)
+    if kind in ['dr','rlearner']:
+        from sklearn.ensemble import RandomForestRegressor
+        second=RandomForestRegressor(n_estimators=240,min_samples_leaf=max(8,len(train)//100),max_features=.9,n_jobs=1,random_state=seed+33)
+        if kind=='dr':
+            second.fit(X[train],psi[train])
+        else:
+            second.fit(X[train],u[train]/v[train],sample_weight=v[train]**2)
+        out.update(prediction=second.predict(X[test]).tolist(),importance=second.feature_importances_.tolist())
+    return out
+
+if __name__=='__main__':
+    import json
+    from pathlib import Path
+    p=Path(__file__).parent
+    file=p/'job.json'
+    data=json.loads(file.read_text(encoding='utf-8'))
+    out=learn(data)
+    (p/'scores.json').write_text(json.dumps(out,ensure_ascii=False,allow_nan=False),encoding='utf8')
+    print(out['effect'])
+

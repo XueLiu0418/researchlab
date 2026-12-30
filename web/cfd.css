@@ -1,0 +1,30 @@
+.cf-lab{--cblue:#4357b5;--cedge:#dfe5ef}
+.cf-lab [hidden]{display:none!important}
+.cf-lab .cf-head,.cf-lab .cf-tabs,.cf-lab .cf-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.cf-lab .cf-head{justify-content:space-between;margin-bottom:16px;gap:14px}
+.cf-lab h1{font-size:28px}.cf-lab small{font-size:13px;color:#64708a;line-height:1.65}
+.cf-lab .cf-box{min-width:0;background:white;border:1px solid var(--cedge);border-radius:12px;padding:17px}
+.cf-lab button{font-size:13px;padding:6px 12px}
+.cf-lab button.main{background:var(--cblue);border-color:var(--cblue);color:white;height:37px}
+.cf-lab button.main:hover{background:#3045a1;color:#fff;border-color:#3045a1}
+.cf-lab button[aria-pressed=true]{background:#edf1ff;color:#3448b2;border-color:#b6c3f7;font-weight:600}
+.cf-lab #cf-fields{display:grid;align-items:end;grid-template-columns:repeat(4,minmax(0,1fr)) auto;gap:14px}
+.cf-lab #cf-fields label{font-size:13px;color:#415472}
+.cf-lab #cf-fields input,.cf-lab #cf-fields select{font-size:14px;margin-top:5px;height:37px;padding:6px 10px}
+.cf-lab #cf-notes{margin-top:12px}
+.cf-lab #cf-state{margin:12px 0;font-size:13px;color:#314184}
+.cf-lab #cf-state.cf-warn{color:#965718;background:#fff7e6;padding:8px;border-radius:7px}
+.cf-lab .cf-metrics{display:grid;grid-template-columns:repeat(4,1fr);margin:18px 0;gap:12px}
+.cf-lab .cf-metrics>div{border-left:2px solid #c0c9ee;padding-left:14px}
+.cf-lab .cf-metrics strong{display:block;font-size:23px;font-weight:560;color:#263c6d;line-height:1.55}
+.cf-lab .cf-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:16px}
+.cf-lab .cf-row label{display:flex;gap:4px;align-items:center;font-size:13px}
+.cf-lab .cf-row input{accent-color:var(--cblue)}
+.cf-lab .cf-row select{width:auto;padding:6px 10px;font-size:13px}
+.cf-lab #cf-check{margin-top:14px;padding:14px;border-radius:8px;background:#f4f6fe;color:#364a77;line-height:1.75;font-size:13px}
+.cf-lab #cf-map,.cf-lab #cf-chart{margin:12px 0;min-width:0}
+.cf-lab .cf-download{margin:16px 0;padding:4px}
+.cf-lab .cf-help summary{color:var(--cblue);font-size:14px;cursor:pointer}
+.cf-lab .cf-help p{font-size:13px;color:#556681;margin-top:12px}
+@media(max-width:850px){.cf-lab .cf-grid{grid-template-columns:1fr}.cf-lab #cf-fields{grid-template-columns:1fr 1fr}.cf-lab #cf-fields button{grid-column:1/-1}.cf-lab .cf-metrics{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.cf-lab .cf-box{padding:12px}.cf-lab button{padding:6px 8px;font-size:12px}.cf-lab .cf-metrics strong{font-size:20px}.cf-lab .cf-row,.cf-lab .cf-tabs{gap:5px}.cf-lab h1{font-size:23px}.cf-lab .cf-metrics>div{padding-left:8px}.cf-lab .cf-metrics small{font-size:12px}}

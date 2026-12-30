@@ -1,0 +1,20 @@
+.ll-launch{display:grid;grid-template-columns:minmax(230px,30%) minmax(0,1fr);gap:18px;margin:0 0 24px;position:relative}
+.ll-lead{background:linear-gradient(120deg,#202e55,#314184 62%,#29396d);color:white;display:flex;isolation:isolate;flex-direction:column;gap:12px;align-items:start;justify-content:space-between;padding:22px 24px 19px;border-radius:13px;position:relative;overflow:hidden}
+.ll-launch a{transition:background-color .17s,transform .17s,box-shadow .17s}
+.ll-lead:hover{color:white;box-shadow:0 8px 19px #202e5520;transform:translateY(-2px)}
+.ll-lead small,.ll-lead b,.ll-lead span{display:block}
+.ll-lead small{color:#a7b4dc;font:600 12px/1.4 Arial,sans-serif;letter-spacing:.1em}
+.ll-lead b{font-size:clamp(18px,1.47vw,21px);font-weight:570;line-height:1.38;color:white;margin:5px 0 7px;letter-spacing:-.015em}
+.ll-lead span{color:#dce2f4;font-size:13px;line-height:1.6;max-width:33ch}
+.ll-lead strong{font-size:13px;color:white;margin-top:9px;font-weight:550}
+.ll-paper{position:absolute;right:15px;bottom:11px;width:38%;height:auto;color:#c9d2ef;z-index:-1}
+.ll-modules{display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));gap:8px}
+.ll-modules a{display:flex;gap:11px;align-items:center;border:1px solid #dce2f4;border-radius:10px;background:#fff;padding:14px;color:#202e55;line-height:1.42;font-weight:550;font-size:14px;overflow-wrap:anywhere}
+.ll-modules svg{flex:none;color:#384da9}
+.ll-modules a:nth-child(3n+2) svg{color:#404f74}
+.ll-modules a:nth-child(3n) svg{color:#5B68A2}
+.ll-modules a:hover{background:#f7f8fe;border-color:#8193c8;transform:translateY(-1px);color:#29396d}
+@media(max-width:1060px){.ll-modules{grid-template-columns:repeat(3,minmax(0,1fr))}.ll-modules a{padding:12px 9px;gap:8px}.ll-lead{padding:18px}.ll-paper{width:34%}}
+@media(max-width:820px){.ll-launch{grid-template-columns:1fr;gap:10px}.ll-lead{padding:19px 22px}.ll-paper{width:min(29%,158px);bottom:21%}.ll-lead>div{max-width:67%}.ll-lead span{max-width:unset}.ll-lead strong{margin:0}}
+@media(max-width:580px){.ll-modules{grid-template-columns:repeat(2,minmax(0,1fr))}.ll-modules a{font-size:13px;padding:12px 8px}.ll-modules svg{width:22px}.ll-paper{width:25%;bottom:27%}.ll-lead>div{max-width:75%}}
+@media(prefers-reduced-motion:reduce){.ll-launch a{transition:none}}

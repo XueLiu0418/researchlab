@@ -1,0 +1,25 @@
+.rgLibrary{--rg-dark:#283f98;--rg-bg:#f1f4ff;--rg-hint:#617088}
+.rgLibrary [hidden]{display:none!important}.rgLibrary .bar,.rgRow,.rgHeader,.rgTabs,#rgFilters,.rgLinks,.rgReview,.rgUpload{display:flex;align-items:center;flex-wrap:wrap;gap:13px}
+.rgLibrary .bar,.rgHeader,.rgRow{justify-content:space-between}.rgLibrary .bar{margin-bottom:18px}.rgHeader{margin-bottom:14px}
+.rgTabs{border:1px solid var(--line);border-radius:10px;background:white;padding:4px;gap:4px}.rgTabs button,#rgFilters button{border:none;background:transparent;padding:7px 13px}.rgTabs button[aria-pressed=true]{background:var(--rg-dark);color:white}.rgTabs b{font-weight:500;opacity:.84}
+#rgFind{max-width:375px;font-size:14px}#rgFilters{gap:5px;margin-bottom:17px}#rgFilters button{color:var(--weak);padding:6px 13px}#rgFilters button[aria-pressed=true]{background:#e6ecfe;color:var(--rg-dark);font-weight:600}
+#rgContent{display:grid;grid-template-columns:minmax(215px,27%) minmax(0,1fr);align-items:start;gap:20px}
+#rgMenu{padding:8px;position:sticky;top:12px;max-height:min(86vh,805px);overflow:auto;scrollbar-width:thin}
+#rgMenu button{border:1px solid transparent;border-radius:8px;display:flex;align-items:center;justify-content:space-between;width:100%;text-align:left;padding:12px 11px;margin:2px 0;gap:5px}
+#rgMenu button span:last-child{text-align:right;font-size:14px;color:var(--rg-dark)}
+#rgMenu button[aria-pressed=true]{background:var(--rg-bg);border-color:#cbd4ff;color:var(--rg-dark)}
+#rgMenu button small{font-size:11.5px;color:var(--rg-hint)}#rgMenu button strong{font-size:14px}
+#rgDetail,#rgResult{scroll-margin-top:14px;min-width:0}#rgDetail .box{margin-bottom:17px}
+#rgDetail h2{margin:4px 0 6px}#rgDetail h3{margin:0 0 5px}#rgDetail p,#rgDetail details,.rgRow a,.rgLinks a,.rgReview{font-size:14px}
+.rgNumbers{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;border-block:1px solid var(--line);padding:12px 0;margin:17px 0}
+.rgNumbers strong{font-size:23px;font-weight:560;line-height:1.45}.rgProfile{display:grid;grid-template-columns:minmax(0,1fr) 145px;gap:19px;margin:12px 0}.rgProfile>div{min-width:0}
+.rgChart{display:flex;flex-direction:column;align-items:center}.rgCal{display:block;width:136px;color:#5b6883;fill:currentColor;font-size:10px}
+.rgChart small{font-size:12px}.rgLibrary .scroll{margin:10px 0 13px;max-height:320px}.rgLibrary .scroll td,.rgLibrary .scroll th{font-size:12.5px;white-space:nowrap;padding:8px 9px}
+.rgLibrary .rgLimit{padding:12px 15px;border-left:3px solid #c5904f;background:#fffbf3;margin:15px auto;color:#724d27;border-radius:0 7px 7px 0}.rgKicker{font-size:12px;font-weight:600;color:var(--rg-dark);letter-spacing:.04em}
+.rgLibrary details{border-bottom:1px solid var(--line);padding-block:9px}.rgLibrary summary{cursor:pointer;color:var(--ink);font-weight:500}.rgLibrary details small{margin-top:9px}.rgLibrary pre{max-height:215px;overflow:auto;font-size:12px;background:#f4f6fc;padding:12px}.rgLinks{margin-top:16px;gap:18px}
+.rgReview{gap:8px;margin:10px 0;flex-wrap:nowrap}.rgUpload{gap:10px;padding:15px 0 6px}.rgUpload input{flex:1;min-width:190px;font-size:13px}
+#rgResult:not(:empty){margin-top:17px;border-top:1px solid var(--line);padding-top:18px}.rgBins{display:flex;align-items:end;gap:5px;margin:12px 0}.rgBins>div{flex:1;text-align:center;min-width:0}.rgBins i{width:100%;display:block;border-radius:3px 3px 0 0;background:#4f68ca}.rgBins small{font-size:11px}
+#rgTools{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}.rgTool{display:block;color:var(--ink);font-size:15px}.rgTool:hover{border-color:#b5bfde}.rgTool small{margin:8px 0}.rgTool p{font-size:13px;color:var(--rg-dark);line-height:1.5}
+@media(max-width:940px){#rgTools{grid-template-columns:repeat(2,minmax(0,1fr))}.rgHeader #rgFind{max-width:310px}.rgProfile{grid-template-columns:minmax(0,1fr) 125px;gap:12px}.rgCal{width:115px}}
+@media(max-width:799px){#rgContent{grid-template-columns:minmax(0,1fr);gap:14px}#rgMenu{position:static;max-height:235px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px}#rgMenu button{padding:8px;margin:0}.rgTabs button{padding-inline:10px}}
+@media(max-width:540px){#rgTools,#rgMenu,.rgProfile{grid-template-columns:minmax(0,1fr)}.rgHeader #rgFind{max-width:none}.rgNumbers{grid-template-columns:repeat(2,minmax(0,1fr))}.rgUpload input{width:100%;flex:auto}.rgNumbers strong{font-size:20px}.rgCal{width:150px}#rgFilters button{padding:5px 8px;font-size:13px}.rgLibrary .box{padding:15px}.rgLibrary .rgTabs{gap:2px}.rgTabs button{font-size:13px;gap:5px}}

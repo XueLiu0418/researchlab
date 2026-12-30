@@ -1,0 +1,866 @@
+[
+ {
+  "name": "lattice",
+  "version": "0.23-1",
+  "file": "lattice_0.23-1.tgz",
+  "size": 932059,
+  "sha256": "13f764637c2e16767b9b6d2970601b01e85948f8d6803a6e26aa2d386ac02a75",
+  "source": "https://cran.r-universe.dev/bin/emscripten/contrib/4.6/lattice_0.23-1.tgz",
+  "license": "GPL (>= 2)"
+ },
+ {
+  "name": "Matrix",
+  "version": "1.7-8",
+  "file": "Matrix_1.7-8.tgz",
+  "size": 3223309,
+  "sha256": "307ab23bb909210d7f5a5597ecf11c0905ad930faa7110d994fa5d0ba3a2cdbf",
+  "source": "https://cran.r-universe.dev/bin/emscripten/contrib/4.6/Matrix_1.7-8.tgz",
+  "license": "GPL (>= 2) | file LICENCE"
+ },
+ {
+  "name": "nlme",
+  "version": "3.1-173",
+  "file": "nlme_3.1-173.tgz",
+  "size": 1743802,
+  "sha256": "e07853e017c183e2678183b8ca0d42f29d4e292fb970d63021f02bef199ad135",
+  "source": "https://cran.r-universe.dev/bin/emscripten/contrib/4.6/nlme_3.1-173.tgz",
+  "license": "GPL (>= 2)"
+ },
+ {
+  "name": "metadat",
+  "version": "1.6-0",
+  "file": "metadat_1.6-0.tgz",
+  "size": 1078238,
+  "sha256": "d6b914818b597a3bf563bfc1a1d8a9ef3e99098e2fc60ebe5e038fe3b6cd1976",
+  "source": "https://cran.r-universe.dev/bin/emscripten/contrib/4.6/metadat_1.6-0.tgz",
+  "license": "GPL (>= 2)"
+ },
+ {
+  "name": "numDeriv",
+  "version": "2016.8-1.1",
+  "file": "numDeriv_2016.8-1.1.tgz",
+  "size": 73761,
+  "sha256": "751ad44772c83e8e6337460c01740feab7470e144c3dc1a18fb4cef9c225ddd6",
+  "source": "https://cran.r-universe.dev/bin/emscripten/contrib/4.6/numDeriv_2016.8-1.1.tgz",
+  "license": "GPL-2"
+ },
+ {
+  "name": "mathjaxr",
+  "version": "2.0-0",
+  "file": "mathjaxr_2.0-0.tgz",
+  "size": 2973139,
+  "sha256": "a47cb7791f34787a732d2c37eb50ca444d8cb17237af2c333b6be3be323bb0b7",
+  "source": "https://cran.r-universe.dev/bin/emscripten/contrib/4.6/mathjaxr_2.0-0.tgz",
+  "license": "GPL-3"
+ },
+ {
+  "name": "pbapply",
+  "version": "1.7-5",
+  "file": "pbapply_1.7-5.tgz",
+  "size": 64919,
+  "sha256": "7073a91ace4f7d1d52dadb8b1ef744f5733f0f468233e7c0514dfbd30710a465",
+  "source": "https://cran.r-universe.dev/bin/emscripten/contrib/4.6/pbapply_1.7-5.tgz",
+  "license": "GPL (>= 2)"
+ },
+ {
+  "name": "digest",
+  "version": "0.6.39",
+  "file": "digest_0.6.39.tgz",
+  "size": 162057,
+  "sha256": "b62f0feab4e6813c2d6d200f59ab68cdb78eed99f770a6e390411fc3449d58b0",
+  "source": "https://cran.r-universe.dev/bin/emscripten/contrib/4.6/digest_0.6.39.tgz",
+  "license": "GPL (>= 2)"
+ },
+ {
+  "name": "metafor",
+  "version": "5.2-1",
+  "file": "metafor_5.2-1.tgz",
+  "size": 3710275,
+  "sha256": "0a7c6e79275034872589ba798f24a7d28068ff0509624c2e245b2ee79289c9de",
+  "source": "https://cran.r-universe.dev/bin/emscripten/contrib/4.6/metafor_5.2-1.tgz",
+  "license": "GPL (>= 2)"
+ },
+ {
+  "name": "statmod",
+  "version": "1.5.3",
+  "file": "statmod_1.5.3.tgz",
+  "size": 210488,
+  "sha256": "d3051a6a62529a7d736aee4066b5623a553bec5352d7b35946065c0da3990012",
+  "source": "https://cran.r-universe.dev/bin/emscripten/contrib/4.6/statmod_1.5.3.tgz",
+  "license": "GPL-2 | GPL-3"
+ },
+ {
+  "name": "limma",
+  "version": "4.1.5",
+  "file": "limma_4.1.5.tgz",
+  "size": 2415269,
+  "sha256": "84fdd70e8b99b25b76453211023e6f560adc90372fc92ceceee9e2ab9ee2c4be",
+  "source": "https://bioc.r-universe.dev/bin/emscripten/contrib/4.6/limma_4.1.5.tgz",
+  "license": "GPL (>=2)"
+ },
+ {
+  "name": "edgeR",
+  "version": "5.1.3",
+  "file": "edgeR_5.1.3.tgz",
+  "size": 2413312,
+  "sha256": "f589376b1f3c6de69756dc9b6c5015af4382128582dbccd5380446715e806446",
+  "source": "https://bioc.r-universe.dev/bin/emscripten/contrib/4.6/edgeR_5.1.3.tgz",
+  "license": "GPL (>=2)"
+ },
+ {
+  "name": "R6",
+  "version": "2.6.1",
+  "file": "R6_2.6.1.tgz",
+  "size": 67716,
+  "sha256": "cd62f4858583a10eb9c9a401b374b5e9ae7adfa97a493e55ebcedcb3750aed66",
+  "source": "https://cran.r-universe.dev/bin/emscripten/contrib/4.6/R6_2.6.1.tgz",
+  "license": "MIT + file LICENSE"
+ },
+ {
+  "name": "data.table",
+  "version": "1.18.6.1",
+  "file": "data.table_1.18.6.1.tgz",
+  "size": 2517489,
+  "sha256": "e550070a2e7c85f9e1b137f8df917659f47ca403c21fded2be7794eaebb2cac8",
+  "source": "https://cran.r-universe.dev/bin/emscripten/contrib/4.6/data.table_1.18.6.1.tgz",
+  "license": "MPL-2.0 | file LICENSE"
+ },
+ {
+  "name": "backports",
+  "version": "1.5.1",
+  "file": "backports_1.5.1.tgz",
+  "size": 87274,
+  "sha256": "cc63a0161e3f1a8fd315b28c52756e9afbf4c4b30c07c839bb646784cd680c79",
+  "source": "https://cran.r-universe.dev/bin/emscripten/contrib/4.6/backports_1.5.1.tgz",
+  "license": "GPL-2 | GPL-3"
+ },
+ {
+  "name": "checkmate",
+  "version": "2.3.4",
+  "file": "checkmate_2.3.4.tgz",
+  "size": 767343,
+  "sha256": "4d7fc3a28b89b14259206b643aa4fd5da5ae4cfee732da62bfb67ddfed2fe36b",
+  "source": "https://cran.r-universe.dev/bin/emscripten/contrib/4.6/checkmate_2.3.4.tgz",
+  "license": "BSD_3_clause + file LICENSE"
+ },
+ {
+  "name": "cli",
+  "version": "3.6.6",
+  "file": "cli_3.6.6.tgz",
+  "size": 956077,
+  "sha256": "12573283a8ebfb924b957962f1e4085a783948151cf35713fe507327ad970951",
+  "source": "https://cran.r-universe.dev/bin/emscripten/contrib/4.6/cli_3.6.6.tgz",
+  "license": "MIT + file LICENSE"
+ },
+ {
+  "name": "evaluate",
+  "version": "1.0.5",
+  "file": "evaluate_1.0.5.tgz",
+  "size": 71532,
+  "sha256": "566051df6c1a6ac34fa2c65ffa684351c2144bcfc80b4e98260ac4f96d3bf9f8",
+  "source": "https://cran.r-universe.dev/bin/emscripten/contrib/4.6/evaluate_1.0.5.tgz",
+  "license": "MIT + file LICENSE"
+ },
+ {
+  "name": "codetools",
+  "version": "0.2-20",
+  "file": "codetools_0.2-20.tgz",
+  "size": 48484,
+  "sha256": "dea4bd00e56a47a3eaa0604f3aa2b7b302e37e9a738cf9dab115418ce4d2d511",
+  "source": "https://cran.r-universe.dev/bin/emscripten/contrib/4.6/codetools_0.2-20.tgz",
+  "license": "GPL"
+ },
+ {
+  "name": "globals",
+  "version": "0.21.0",
+  "file": "globals_0.21.0.tgz",
+  "size": 102549,
+  "sha256": "3e3f6149d20eee27de9aca9479c45231c4b067be2a55d37e8778a4e46b359fba",
+  "source": "https://cran.r-universe.dev/bin/emscripten/contrib/4.6/globals_0.21.0.tgz",
+  "license": "LGPL (>= 2.1)"
+ },
+ {
+  "name": "listenv",
+  "version": "1.2.0",
+  "file": "listenv_1.2.0.tgz",
+  "size": 96301,
+  "sha256": "33a5ddd8f957cc0bef663953653c0537cae26b93aaeab277f58f87d12e33dcf6",
+  "source": "https://cran.r-universe.dev/bin/emscripten/contrib/4.6/listenv_1.2.0.tgz",
+  "license": "Apache License (>= 2)"
+ },
+ {
+  "name": "parallelly",
+  "version": "1.50.0",
+  "file": "parallelly_1.50.0.tgz",
+  "size": 500132,
+  "sha256": "a93356261c8293b8648bfd2b2847a09a6997d06a5fbbf38c8cb622595f302fa6",
+  "source": "https://cran.r-universe.dev/bin/emscripten/contrib/4.6/parallelly_1.50.0.tgz",
+  "license": "LGPL (>= 2.1)"
+ },
+ {
+  "name": "future",
+  "version": "1.83.0",
+  "file": "future_1.83.0.tgz",
+  "size": 723752,
+  "sha256": "51c99ffad904d7e40d272bc9ab47eb522785b474aff3287b593f6ec33d2d823e",
+  "source": "https://cran.r-universe.dev/bin/emscripten/contrib/4.6/future_1.83.0.tgz",
+  "license": "Apache License (>= 2)"
+ },
+ {
+  "name": "future.apply",
+  "version": "1.21.0",
+  "file": "future.apply_1.21.0.tgz",
+  "size": 150427,
+  "sha256": "c910795c27839c3dae393ce7782fb76a3d457505330ceaed23f537ecce03aff8",
+  "source": "https://cran.r-universe.dev/bin/emscripten/contrib/4.6/future.apply_1.21.0.tgz",
+  "license": "GPL (>= 2)"
+ },
+ {
+  "name": "lgr",
+  "version": "0.5.2",
+  "file": "lgr_0.5.2.tgz",
+  "size": 904596,
+  "sha256": "73c6454c7f38d009e28927bd33cbb5dced8bc280f2447b248e29f0bcd1eeff66",
+  "source": "https://cran.r-universe.dev/bin/emscripten/contrib/4.6/lgr_0.5.2.tgz",
+  "license": "MIT + file LICENSE"
+ },
+ {
+  "name": "nanonext",
+  "version": "1.10.4",
+  "file": "nanonext_1.10.4.tgz",
+  "size": 492803,
+  "sha256": "f1f1ea07490b568c3c879691150918a5190ab644db335753d2cfabde88489b81",
+  "source": "https://cran.r-universe.dev/bin/emscripten/contrib/4.6/nanonext_1.10.4.tgz",
+  "license": "MIT + file LICENSE"
+ },
+ {
+  "name": "mirai",
+  "version": "2.7.4",
+  "file": "mirai_2.7.4.tgz",
+  "size": 282507,
+  "sha256": "b022e99aeda0ab2f89def6d4aa10c5870b7c3df0f8ba07c59103de7d130a010b",
+  "source": "https://cran.r-universe.dev/bin/emscripten/contrib/4.6/mirai_2.7.4.tgz",
+  "license": "MIT + file LICENSE"
+ },
+ {
+  "name": "mlbench",
+  "version": "2.1-12",
+  "file": "mlbench_2.1-12.tgz",
+  "size": 1048151,
+  "sha256": "7ec0bd1c3adc9a7569f110e6055e7322a2ca8da975e2cc490cf9c8ef7c59bf57",
+  "source": "https://cran.r-universe.dev/bin/emscripten/contrib/4.6/mlbench_2.1-12.tgz",
+  "license": "GPL-2"
+ },
+ {
+  "name": "mlr3misc",
+  "version": "0.24.0",
+  "file": "mlr3misc_0.24.0.tgz",
+  "size": 332875,
+  "sha256": "f064a47802d20848f76806e3f91ad1df0830ca53a25c07e01bc1d039d298c5c4",
+  "source": "https://cran.r-universe.dev/bin/emscripten/contrib/4.6/mlr3misc_0.24.0.tgz",
+  "license": "LGPL-3"
+ },
+ {
+  "name": "rlang",
+  "version": "1.3.0",
+  "file": "rlang_1.3.0.tgz",
+  "size": 1117380,
+  "sha256": "af5a54d69da9ab6b5998516abc91e63323ba7988d5c95ff9cf81fd31502eb79e",
+  "source": "https://cran.r-universe.dev/bin/emscripten/contrib/4.6/rlang_1.3.0.tgz",
+  "license": "MIT + file LICENSE"
+ },
+ {
+  "name": "PRROC",
+  "version": "1.4",
+  "file": "PRROC_1.4.tgz",
+  "size": 390048,
+  "sha256": "b984fddabb3806dcc9f167225af01f2168041fa2469caa4f5bf626e1baca1705",
+  "source": "https://cran.r-universe.dev/bin/emscripten/contrib/4.6/PRROC_1.4.tgz",
+  "license": "GPL-3"
+ },
+ {
+  "name": "mlr3measures",
+  "version": "1.3.0",
+  "file": "mlr3measures_1.3.0.tgz",
+  "size": 313967,
+  "sha256": "c9d5dea9ddb431f3f75b1496dc6871db8958033469a0461bb6d3131f6827e89a",
+  "source": "https://cran.r-universe.dev/bin/emscripten/contrib/4.6/mlr3measures_1.3.0.tgz",
+  "license": "LGPL-3"
+ },
+ {
+  "name": "palmerpenguins",
+  "version": "0.1.1",
+  "file": "palmerpenguins_0.1.1.tgz",
+  "size": 3007972,
+  "sha256": "6f5a8645bb5dce7048e9b432cfab87539f38c91179d03d969a6909e7b9a12f09",
+  "source": "https://cran.r-universe.dev/bin/emscripten/contrib/4.6/palmerpenguins_0.1.1.tgz",
+  "license": "CC0"
+ },
+ {
+  "name": "paradox",
+  "version": "1.0.1",
+  "file": "paradox_1.0.1.tgz",
+  "size": 934506,
+  "sha256": "1904bde72f6773eceb9c9e2dfe085713219d401e57904a14db3fc39e7bb5c824",
+  "source": "https://cran.r-universe.dev/bin/emscripten/contrib/4.6/paradox_1.0.1.tgz",
+  "license": "LGPL-3"
+ },
+ {
+  "name": "uuid",
+  "version": "1.2-2",
+  "file": "uuid_1.2-2.tgz",
+  "size": 36229,
+  "sha256": "b68a56b05ca715bbf2b32593b176fa49ca245681a83173f2fea9bb96e691bfcb",
+  "source": "https://cran.r-universe.dev/bin/emscripten/contrib/4.6/uuid_1.2-2.tgz",
+  "license": "MIT + file LICENSE"
+ },
+ {
+  "name": "mlr3",
+  "version": "1.8.0",
+  "file": "mlr3_1.8.0.tgz",
+  "size": 2433262,
+  "sha256": "871a5954819b76375823e5bf25de60d7855a8ab86256b3fd62172c88e3afdd5d",
+  "source": "https://cran.r-universe.dev/bin/emscripten/contrib/4.6/mlr3_1.8.0.tgz",
+  "license": "LGPL-3"
+ },
+ {
+  "name": "matrixStats",
+  "version": "1.6.0",
+  "file": "matrixStats_1.6.0.tgz",
+  "size": 319783,
+  "sha256": "4154e18ac3b5b8a1f7e5ad2c4a58539eca827415d87fe0658cb148e9e94f444b",
+  "source": "https://cran.r-universe.dev/bin/emscripten/contrib/4.6/matrixStats_1.6.0.tgz",
+  "license": "Artistic-2.0"
+ },
+ {
+  "name": "rbibutils",
+  "version": "2.4.1",
+  "file": "rbibutils_2.4.1.tgz",
+  "size": 1070949,
+  "sha256": "442c1925cb78237ead967814fb4515969106f941a23daaedf21261e339fe408d",
+  "source": "https://cran.r-universe.dev/bin/emscripten/contrib/4.6/rbibutils_2.4.1.tgz",
+  "license": "GPL-2"
+ },
+ {
+  "name": "Rdpack",
+  "version": "2.6.6",
+  "file": "Rdpack_2.6.6.tgz",
+  "size": 1036135,
+  "sha256": "a2d5c765b6e5d6abd18451ba08d97e907ab9647cea5175b528c47826b7c145e2",
+  "source": "https://cran.r-universe.dev/bin/emscripten/contrib/4.6/Rdpack_2.6.6.tgz",
+  "license": "GPL (>= 2)"
+ },
+ {
+  "name": "moocore",
+  "version": "0.3.2",
+  "file": "moocore_0.3.2.tgz",
+  "size": 1423552,
+  "sha256": "d866f067d6707d53fd0c071ea22d4899c8c9353076c6fc076191e635e5b7f3db",
+  "source": "https://cran.r-universe.dev/bin/emscripten/contrib/4.6/moocore_0.3.2.tgz",
+  "license": "LGPL (>= 2.1)"
+ },
+ {
+  "name": "bbotk",
+  "version": "1.13.1",
+  "file": "bbotk_1.13.1.tgz",
+  "size": 1105613,
+  "sha256": "9f534f068194f9929dc54039d6ccfa2b5d797f37861b4c46e8207c463bd7f6b8",
+  "source": "https://cran.r-universe.dev/bin/emscripten/contrib/4.6/bbotk_1.13.1.tgz",
+  "license": "LGPL-3"
+ },
+ {
+  "name": "mlr3tuning",
+  "version": "1.7.0",
+  "file": "mlr3tuning_1.7.0.tgz",
+  "size": 844673,
+  "sha256": "cd7b71aa7652cb698b953ef458f7fc3ca423e74298bc2fd3155fa5db5215b26c",
+  "source": "https://cran.r-universe.dev/bin/emscripten/contrib/4.6/mlr3tuning_1.7.0.tgz",
+  "license": "LGPL-3"
+ },
+ {
+  "name": "mvtnorm",
+  "version": "1.5-0.9001",
+  "file": "mvtnorm_1.5-0.9001.tgz",
+  "size": 7397,
+  "sha256": "c783b2539617cbe325ca9e2760d510bddce6cff259e9827eddacffab0d45e584",
+  "source": "https://cran.r-project.org/src/contrib/mvtnorm_1.5-0.tar.gz",
+  "license": "GPL-2 \u00b7 ResearchLab R-only profile. rmvnorm, dmvnorm only. See mvtnorm-source.zip."
+ },
+ {
+  "name": "MASS",
+  "version": "7.3-66",
+  "file": "MASS_7.3-66.tgz",
+  "size": 858399,
+  "sha256": "3a12f3c907d61c1421a58f236bdd562e20a32e188039b5e72eabe22bea30bbc8",
+  "source": "https://cran.r-universe.dev/bin/emscripten/contrib/4.6/MASS_7.3-66.tgz",
+  "license": "GPL-2 | GPL-3"
+ },
+ {
+  "name": "clusterGeneration",
+  "version": "1.3.8",
+  "file": "clusterGeneration_1.3.8.tgz",
+  "size": 162436,
+  "sha256": "3604e79dc5d5d853cf331bc04db4e3d2d89a9d537fd0fd62016a3d38f76ec76c",
+  "source": "https://cran.r-universe.dev/bin/emscripten/contrib/4.6/clusterGeneration_1.3.8.tgz",
+  "license": "GPL (>= 2)"
+ },
+ {
+  "name": "Rcpp",
+  "version": "1.1.2",
+  "file": "Rcpp_1.1.2.tgz",
+  "size": 2081958,
+  "sha256": "0dbb83e749810d628710650f2eee287f13b5c479510344d991f5ccf33f336907",
+  "source": "https://cran.r-universe.dev/bin/emscripten/contrib/4.6/Rcpp_1.1.2.tgz",
+  "license": "GPL (>= 2)"
+ },
+ {
+  "name": "readstata13",
+  "version": "0.11.0",
+  "file": "readstata13_0.11.0.tgz",
+  "size": 400237,
+  "sha256": "9ffa05bd0ddff29b22be74e45f2fbd9e31f525b52b4fb243a14f50a9f60c9e06",
+  "source": "https://cran.r-universe.dev/bin/emscripten/contrib/4.6/readstata13_0.11.0.tgz",
+  "license": "GPL-2 | file LICENSE"
+ },
+ {
+  "name": "mlr3learners",
+  "version": "0.16.0",
+  "file": "mlr3learners_0.16.0.tgz",
+  "size": 540929,
+  "sha256": "b1cbd010bf60f944877fbcf2f53fc6ba3d76beb570049a213d755d1dfeb4df7e",
+  "source": "https://cran.r-universe.dev/bin/emscripten/contrib/4.6/mlr3learners_0.16.0.tgz",
+  "license": "LGPL-3"
+ },
+ {
+  "name": "DoubleML",
+  "version": "1.0.3",
+  "file": "DoubleML_1.0.3.tgz",
+  "size": 613933,
+  "sha256": "54bf98fc87abea76348c3dbde1f9da5d1ae0b7c931c0891057952dd346534776",
+  "source": "https://cran.r-universe.dev/bin/emscripten/contrib/4.6/DoubleML_1.0.3.tgz",
+  "license": "MIT + file LICENSE"
+ },
+ {
+  "name": "generics",
+  "version": "0.1.4",
+  "file": "generics_0.1.4.tgz",
+  "size": 72872,
+  "sha256": "513e96d309a2fcf5405b54ef8ac9293d53c005f5916a5ac30722b7d042ac6d2a",
+  "source": "https://cran.r-universe.dev/bin/emscripten/contrib/4.6/generics_0.1.4.tgz",
+  "license": "MIT + file LICENSE"
+ },
+ {
+  "name": "glue",
+  "version": "1.8.1",
+  "file": "glue_1.8.1.tgz",
+  "size": 144723,
+  "sha256": "f1cbd412bb7c5fcbac86845174a5855e783367bfca795b10ee4dc21d9a387903",
+  "source": "https://cran.r-universe.dev/bin/emscripten/contrib/4.6/glue_1.8.1.tgz",
+  "license": "MIT + file LICENSE"
+ },
+ {
+  "name": "lifecycle",
+  "version": "1.0.5",
+  "file": "lifecycle_1.0.5.tgz",
+  "size": 95768,
+  "sha256": "aff12a75d5cf610ca0219fb8673e2fb0ea58063f2162d7bf53757795e4ac223d",
+  "source": "https://cran.r-universe.dev/bin/emscripten/contrib/4.6/lifecycle_1.0.5.tgz",
+  "license": "MIT + file LICENSE"
+ },
+ {
+  "name": "magrittr",
+  "version": "2.0.5",
+  "file": "magrittr_2.0.5.tgz",
+  "size": 211730,
+  "sha256": "045e4f8901d11a903b6de3cffc36cc6248331c19182941067aed17d8325e610c",
+  "source": "https://cran.r-universe.dev/bin/emscripten/contrib/4.6/magrittr_2.0.5.tgz",
+  "license": "MIT + file LICENSE"
+ },
+ {
+  "name": "utf8",
+  "version": "1.2.6",
+  "file": "utf8_1.2.6.tgz",
+  "size": 116192,
+  "sha256": "cd97afac068b58a325f427664142f0637482ec152d8b675ff845a6a76e03deb1",
+  "source": "https://cran.r-universe.dev/bin/emscripten/contrib/4.6/utf8_1.2.6.tgz",
+  "license": "Apache License (== 2.0) | file LICENSE"
+ },
+ {
+  "name": "vctrs",
+  "version": "0.7.4",
+  "file": "vctrs_0.7.4.tgz",
+  "size": 1404942,
+  "sha256": "a0b18ea41e79fe18efd4c4b2a81a6ee151f0da3b880ef8d9dbb641b6e22e8bd3",
+  "source": "https://cran.r-universe.dev/bin/emscripten/contrib/4.6/vctrs_0.7.4.tgz",
+  "license": "MIT + file LICENSE"
+ },
+ {
+  "name": "pillar",
+  "version": "1.11.1",
+  "file": "pillar_1.11.1.tgz",
+  "size": 257589,
+  "sha256": "df0b52254e34433fa8f79b6ee112285a7460c46ebdac9970ea652e539418b018",
+  "source": "https://cran.r-universe.dev/bin/emscripten/contrib/4.6/pillar_1.11.1.tgz",
+  "license": "MIT + file LICENSE"
+ },
+ {
+  "name": "pkgconfig",
+  "version": "2.0.3",
+  "file": "pkgconfig_2.0.3.tgz",
+  "size": 18004,
+  "sha256": "fba688b32140894d9b20613d1f38bda3933fff961c8dff2c646c65018a519104",
+  "source": "https://cran.r-universe.dev/bin/emscripten/contrib/4.6/pkgconfig_2.0.3.tgz",
+  "license": "MIT + file LICENSE"
+ },
+ {
+  "name": "tibble",
+  "version": "3.3.1",
+  "file": "tibble_3.3.1.tgz",
+  "size": 394854,
+  "sha256": "dbbb0e6efa3d2d1c98c04a49cf1d98529d74719ba7af6316d22e4ef6c0b5ea21",
+  "source": "https://cran.r-universe.dev/bin/emscripten/contrib/4.6/tibble_3.3.1.tgz",
+  "license": "MIT + file LICENSE"
+ },
+ {
+  "name": "withr",
+  "version": "3.0.3",
+  "file": "withr_3.0.3.tgz",
+  "size": 180735,
+  "sha256": "7bb50b78b1bd5c10e5db825ef1fcb5c2b86f038baf67cee823bad17c7d1dade9",
+  "source": "https://cran.r-universe.dev/bin/emscripten/contrib/4.6/withr_3.0.3.tgz",
+  "license": "MIT + file LICENSE"
+ },
+ {
+  "name": "tidyselect",
+  "version": "1.2.1",
+  "file": "tidyselect_1.2.1.tgz",
+  "size": 156965,
+  "sha256": "0b046b5dfab8570dd0c14ecd4d7bc75ad5a94bc034f48ce61c3fdc2ca3a0b085",
+  "source": "https://cran.r-universe.dev/bin/emscripten/contrib/4.6/tidyselect_1.2.1.tgz",
+  "license": "MIT + file LICENSE"
+ },
+ {
+  "name": "dplyr",
+  "version": "1.2.1",
+  "file": "dplyr_1.2.1.tgz",
+  "size": 1096115,
+  "sha256": "276b6fa4681e04e9bfe2d1842223ebf4840615992c32944f2425bff95d1bebd6",
+  "source": "https://cran.r-universe.dev/bin/emscripten/contrib/4.6/dplyr_1.2.1.tgz",
+  "license": "MIT + file LICENSE"
+ },
+ {
+  "name": "crayon",
+  "version": "1.5.3",
+  "file": "crayon_1.5.3.tgz",
+  "size": 110472,
+  "sha256": "5177e2f593877e46d3587514ecf30e679e9e40a33c0391fc7b101a3a743f235c",
+  "source": "https://cran.r-universe.dev/bin/emscripten/contrib/4.6/crayon_1.5.3.tgz",
+  "license": "MIT + file LICENSE"
+ },
+ {
+  "name": "prettyunits",
+  "version": "1.2.0",
+  "file": "prettyunits_1.2.0.tgz",
+  "size": 135155,
+  "sha256": "7c1495066026a177ce7ac8a8a1f1299b91b814ae79673b1e4907cdcf65a90b13",
+  "source": "https://cran.r-universe.dev/bin/emscripten/contrib/4.6/prettyunits_1.2.0.tgz",
+  "license": "MIT + file LICENSE"
+ },
+ {
+  "name": "lobstr",
+  "version": "1.2.2",
+  "file": "lobstr_1.2.2.tgz",
+  "size": 130367,
+  "sha256": "2689a8c91bf2b5fdc0bfa30fdd23b1ec80fa13f37fa8374bdba88693ff2f3acd",
+  "source": "https://cran.r-universe.dev/bin/emscripten/contrib/4.6/lobstr_1.2.2.tgz",
+  "license": "MIT + file LICENSE"
+ },
+ {
+  "name": "carrier",
+  "version": "0.4.0",
+  "file": "carrier_0.4.0.tgz",
+  "size": 27259,
+  "sha256": "91ae58d777f2f7a9eb86505997e1a1ec3fee4b34a84f7a2c891d2281351414d7",
+  "source": "https://cran.r-universe.dev/bin/emscripten/contrib/4.6/carrier_0.4.0.tgz",
+  "license": "MIT + file LICENSE"
+ },
+ {
+  "name": "purrr",
+  "version": "1.3.0",
+  "file": "purrr_1.3.0.tgz",
+  "size": 436859,
+  "sha256": "6230e3a0dc973adc2056bc81ff8930bd1bf41dcfb65bf326a9ff6dbf56a84315",
+  "source": "https://cran.r-universe.dev/bin/emscripten/contrib/4.6/purrr_1.3.0.tgz",
+  "license": "MIT + file LICENSE"
+ },
+ {
+  "name": "stringi",
+  "version": "1.8.9",
+  "file": "stringi_1.8.9.tgz",
+  "size": 14072639,
+  "sha256": "80930a8b004cf7620903e6a10c21f1070d4bf39aa43f702beeb05f77661ba21a",
+  "source": "https://cran.r-universe.dev/bin/emscripten/contrib/4.6/stringi_1.8.9.tgz",
+  "license": "file LICENSE"
+ },
+ {
+  "name": "stringr",
+  "version": "1.6.0",
+  "file": "stringr_1.6.0.tgz",
+  "size": 267501,
+  "sha256": "1ef1029ed85ab6a30b4d861f6cc5915acff824ec4a62de9b00268c5195fe8861",
+  "source": "https://cran.r-universe.dev/bin/emscripten/contrib/4.6/stringr_1.6.0.tgz",
+  "license": "MIT + file LICENSE"
+ },
+ {
+  "name": "tidyr",
+  "version": "1.3.2",
+  "file": "tidyr_1.3.2.tgz",
+  "size": 1004007,
+  "sha256": "ca5bbc829fa1579cb9ea8ec4023a539e96951907e03e601bf8c3f45c1a7c2439",
+  "source": "https://cran.r-universe.dev/bin/emscripten/contrib/4.6/tidyr_1.3.2.tgz",
+  "license": "MIT + file LICENSE"
+ },
+ {
+  "name": "broom",
+  "version": "1.0.13",
+  "file": "broom_1.0.13.tgz",
+  "size": 1489633,
+  "sha256": "3abb596dbbacac75e4aebee84a696f97349cd5a11853143ccf9ee91bd2c4e5b6",
+  "source": "https://cran.r-universe.dev/bin/emscripten/contrib/4.6/broom_1.0.13.tgz",
+  "license": "MIT + file LICENSE"
+ },
+ {
+  "name": "DBI",
+  "version": "1.4.0",
+  "file": "DBI_1.4.0.tgz",
+  "size": 841398,
+  "sha256": "8a05dcffa1fb5c32c69a52fd16ff4dbec60cf7da5c2f6f91d45069417e2127b2",
+  "source": "https://cran.r-universe.dev/bin/emscripten/contrib/4.6/DBI_1.4.0.tgz",
+  "license": "LGPL (>= 2.1)"
+ },
+ {
+  "name": "duckdb",
+  "version": "2.0.1",
+  "file": "duckdb_2.0.1.tgz",
+  "size": 9092838,
+  "sha256": "597e8c35f05d774fc0da82e15cb8b41694dcc32fc6de205e58e977adc7c97a7a",
+  "source": "https://cran.r-universe.dev/bin/emscripten/contrib/4.6/duckdb_2.0.1.tgz",
+  "license": "MIT + file LICENSE"
+ },
+ {
+  "name": "operator.tools",
+  "version": "1.6.3.1",
+  "file": "operator.tools_1.6.3.1.tgz",
+  "size": 44939,
+  "sha256": "aa2f2e6cad1ed4cbffd2be289a6e29861286117ea37959cd8cd6fefbed359bc9",
+  "source": "https://cran.r-universe.dev/bin/emscripten/contrib/4.6/operator.tools_1.6.3.1.tgz",
+  "license": "GPL-2 | file LICENSE"
+ },
+ {
+  "name": "formula.tools",
+  "version": "1.7.1",
+  "file": "formula.tools_1.7.1.tgz",
+  "size": 72817,
+  "sha256": "a66f3d1a96c3b10694f90f3d70d41db10ab455a2c08f7701ea8b04425d93deec",
+  "source": "https://cran.r-universe.dev/bin/emscripten/contrib/4.6/formula.tools_1.7.1.tgz",
+  "license": "GPL-2 | file LICENSE"
+ },
+ {
+  "name": "zoo",
+  "version": "1.9-1",
+  "file": "zoo_1.9-1.tgz",
+  "size": 1705009,
+  "sha256": "8aac6e7538c90f7b88053e94574d1b7b87b2e345cb807f4ccd25351948a1617f",
+  "source": "https://cran.r-universe.dev/bin/emscripten/contrib/4.6/zoo_1.9-1.tgz",
+  "license": "GPL-2 | GPL-3"
+ },
+ {
+  "name": "lmtest",
+  "version": "0.9-40",
+  "file": "lmtest_0.9-40.tgz",
+  "size": 376943,
+  "sha256": "cc1bc7458aa97bb8b11678b866d77082c0949be584614e0a17fb104dec004d80",
+  "source": "https://cran.r-universe.dev/bin/emscripten/contrib/4.6/lmtest_0.9-40.tgz",
+  "license": "GPL-2 | GPL-3"
+ },
+ {
+  "name": "sandwich",
+  "version": "3.1-3",
+  "file": "sandwich_3.1-3.tgz",
+  "size": 2422229,
+  "sha256": "7a50d6ea48d92659d0081df230146dd50dcadd7b85d8125750a8d8d44576b009",
+  "source": "https://cran.r-universe.dev/bin/emscripten/contrib/4.6/sandwich_3.1-3.tgz",
+  "license": "GPL-2 | GPL-3"
+ },
+ {
+  "name": "TrialEmulation",
+  "version": "0.0.5",
+  "file": "TrialEmulation_0.0.5.tgz",
+  "size": 2685239,
+  "sha256": "537aa2ef55ec47e4fd59bd742ee623c9ae24a5bf4a24c39074fbbc64f324b256",
+  "source": "https://cran.r-universe.dev/bin/emscripten/contrib/4.6/TrialEmulation_0.0.5.tgz",
+  "license": "Apache License (>= 2)"
+ },
+ {
+  "name": "gtable",
+  "version": "0.3.6",
+  "file": "gtable_0.3.6.tgz",
+  "size": 180952,
+  "sha256": "dd7813bc468d1ead305adda4764195882d3b1de66f1c233ccf149cc1ce80ea90",
+  "source": "https://cran.r-universe.dev/bin/emscripten/contrib/4.6/gtable_0.3.6.tgz",
+  "license": "MIT + file LICENSE"
+ },
+ {
+  "name": "isoband",
+  "version": "0.3.0",
+  "file": "isoband_0.3.0.tgz",
+  "size": 2997958,
+  "sha256": "8e918e0158ec0a1a09ef771f6cca67a4d36c14ac93641386a6cb48caa4a2b0e6",
+  "source": "https://cran.r-universe.dev/bin/emscripten/contrib/4.6/isoband_0.3.0.tgz",
+  "license": "MIT + file LICENSE"
+ },
+ {
+  "name": "S7",
+  "version": "1.0.1",
+  "file": "S7_1.0.1.tgz",
+  "size": 348119,
+  "sha256": "b97a33348d1ab37d22035f19426701867f69ee31f7671aa9c8191131ea643b47",
+  "source": "https://cran.r-universe.dev/bin/emscripten/contrib/4.6/S7_1.0.1.tgz",
+  "license": "MIT + file LICENSE"
+ },
+ {
+  "name": "farver",
+  "version": "2.1.2",
+  "file": "farver_2.1.2.tgz",
+  "size": 1316740,
+  "sha256": "c1b4da8d8d286774f29a53daa6a4b9f3495c1923f161a2d91372f2e5652016b2",
+  "source": "https://cran.r-universe.dev/bin/emscripten/contrib/4.6/farver_2.1.2.tgz",
+  "license": "MIT + file LICENSE"
+ },
+ {
+  "name": "labeling",
+  "version": "0.4.3",
+  "file": "labeling_0.4.3.tgz",
+  "size": 41957,
+  "sha256": "e30aa62896e30e2a05012335d8f5e95e6e72c33ec3720bbe9478c2dff0bd531f",
+  "source": "https://cran.r-universe.dev/bin/emscripten/contrib/4.6/labeling_0.4.3.tgz",
+  "license": "MIT + file LICENSE | Unlimited"
+ },
+ {
+  "name": "RColorBrewer",
+  "version": "1.1-3",
+  "file": "RColorBrewer_1.1-3.tgz",
+  "size": 26966,
+  "sha256": "8ca7ebb5b06abe3b994e494793c9afecc6a2b7d75dd1b3bad5b97fde442c75a6",
+  "source": "https://cran.r-universe.dev/bin/emscripten/contrib/4.6/RColorBrewer_1.1-3.tgz",
+  "license": "Apache License 2.0"
+ },
+ {
+  "name": "viridisLite",
+  "version": "0.4.3",
+  "file": "viridisLite_0.4.3.tgz",
+  "size": 1295659,
+  "sha256": "9c7b792ae25fe19c9fe0020a298cdc096b98fc1d57e17ea967ab78291c61e824",
+  "source": "https://cran.r-universe.dev/bin/emscripten/contrib/4.6/viridisLite_0.4.3.tgz",
+  "license": "MIT + file LICENSE"
+ },
+ {
+  "name": "scales",
+  "version": "1.4.0",
+  "file": "scales_1.4.0.tgz",
+  "size": 615088,
+  "sha256": "a29b4a126f3c20847c620bf284b9ee518608ab2a67d4900602d0038cf124a264",
+  "source": "https://cran.r-universe.dev/bin/emscripten/contrib/4.6/scales_1.4.0.tgz",
+  "license": "MIT + file LICENSE"
+ },
+ {
+  "name": "ggplot2",
+  "version": "4.0.5",
+  "file": "ggplot2_4.0.5.tgz",
+  "size": 6527288,
+  "sha256": "0725bc5f175acd8b6894d6afbee90b8a64952e053816c6c47986c40ceee0b234",
+  "source": "https://cran.r-universe.dev/bin/emscripten/contrib/4.6/ggplot2_4.0.5.tgz",
+  "license": "MIT + file LICENSE"
+ },
+ {
+  "name": "gridExtra",
+  "version": "2.3.1",
+  "file": "gridExtra_2.3.1.tgz",
+  "size": 1013712,
+  "sha256": "3e910a14ceef59a6967f56af4221ef381de351938375a7da5fbc8971b0b8ed72",
+  "source": "https://cran.r-universe.dev/bin/emscripten/contrib/4.6/gridExtra_2.3.1.tgz",
+  "license": "GPL (>= 2)"
+ },
+ {
+  "name": "arg",
+  "version": "0.2.1",
+  "file": "arg_0.2.1.tgz",
+  "size": 205962,
+  "sha256": "801f5a395022a03d8faefe35bd162d15bd95a6a7a126837d702ed0a9f5e139f8",
+  "source": "https://cran.r-universe.dev/bin/emscripten/contrib/4.6/arg_0.2.1.tgz",
+  "license": "GPL (>= 2)"
+ },
+ {
+  "name": "cobalt",
+  "version": "5.1.0",
+  "file": "cobalt_5.1.0.tgz",
+  "size": 3943099,
+  "sha256": "ff8108ee6073d6279100e910e8522cf8489e0f25af813bb6bf4afabd2a135d52",
+  "source": "https://cran.r-universe.dev/bin/emscripten/contrib/4.6/cobalt_5.1.0.tgz",
+  "license": "GPL (>= 2)"
+ },
+ {
+  "name": "WeightIt",
+  "version": "2.2.0",
+  "file": "WeightIt_2.2.0.tgz",
+  "size": 1306639,
+  "sha256": "1de57b336758c85c99fddaaf3fe39986ae577be3ed5adc73f3b459992fb2cdc3",
+  "source": "https://cran.r-universe.dev/bin/emscripten/contrib/4.6/WeightIt_2.2.0.tgz",
+  "license": "GPL (>= 2)"
+ },
+ {
+  "name": "MatchIt",
+  "version": "4.8.2",
+  "file": "MatchIt_4.8.2.tgz",
+  "size": 2131640,
+  "sha256": "0bb9516c11c89fa4744e86fc40d1bc5bb222c04a748ff7219901efa391061397",
+  "source": "https://cran.r-universe.dev/bin/emscripten/contrib/4.6/MatchIt_4.8.2.tgz",
+  "license": "GPL (>= 2)"
+ },
+ {
+  "name": "modeltools",
+  "version": "0.2-25",
+  "file": "modeltools_0.2-25.tgz",
+  "size": 180352,
+  "sha256": "b114b993147e10210307fcc8548c679b23fb18b5e0544c5edd74e44455d8d0b7",
+  "source": "https://cran.r-universe.dev/bin/emscripten/contrib/4.6/modeltools_0.2-25.tgz",
+  "license": "GPL-2"
+ },
+ {
+  "name": "nnet",
+  "version": "7.3-21",
+  "file": "nnet_7.3-21.tgz",
+  "size": 66470,
+  "sha256": "49ffcaa30f4187b6b6d6f1c1ff3f87373c984b3ed5748a8c9cce807c2ec8d864",
+  "source": "https://cran.r-universe.dev/bin/emscripten/contrib/4.6/nnet_7.3-21.tgz",
+  "license": "GPL-2 | GPL-3"
+ },
+ {
+  "name": "flexmix",
+  "version": "2.3-21",
+  "file": "flexmix_2.3-21.tgz",
+  "size": 2560590,
+  "sha256": "091a4b0d876b92e76a5b63e247d37dcfdea5cf4573477ff73ee2e36f2eac72bf",
+  "source": "https://cran.r-universe.dev/bin/emscripten/contrib/4.6/flexmix_2.3-21.tgz",
+  "license": "GPL (>= 2)"
+ },
+ {
+  "name": "lavaan",
+  "version": "0.7-4.9001",
+  "file": "lavaan_0.7-4.9001.tgz",
+  "size": 1810243,
+  "sha256": "8971f08360e3495e9fd4e64be7feeab18cc9ed1c9fd4f9a37f1f9ed4de9b9372",
+  "source": "https://cran.r-project.org/src/contrib/lavaan_0.7-4.tar.gz",
+  "license": "GPL (>= 2) \u00b7 ResearchLab continuous SEM profile. See lavaan-source.zip."
+ }
+]

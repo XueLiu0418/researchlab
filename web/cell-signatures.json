@@ -1,0 +1,79 @@
+{
+ "T cells": [
+  "CD3D",
+  "CD3E",
+  "CD3G",
+  "TRAC"
+ ],
+ "CD4 memory-like": [
+  "IL7R",
+  "LTB",
+  "CCR7",
+  "MAL"
+ ],
+ "Cytotoxic T": [
+  "CD8A",
+  "CD8B",
+  "CCL5",
+  "GZMK"
+ ],
+ "NK": [
+  "NKG7",
+  "GNLY",
+  "PRF1",
+  "KLRD1"
+ ],
+ "B cells": [
+  "CD79A",
+  "MS4A1",
+  "CD79B",
+  "CD19"
+ ],
+ "Plasma": [
+  "MZB1",
+  "JCHAIN",
+  "SDC1",
+  "XBP1"
+ ],
+ "CD14 mono": [
+  "LYZ",
+  "S100A8",
+  "S100A9",
+  "CD14"
+ ],
+ "FCGR3A mono": [
+  "FCGR3A",
+  "LST1",
+  "MS4A7",
+  "FCER1G"
+ ],
+ "Dendritic": [
+  "FCER1A",
+  "CD1C",
+  "CST3",
+  "CLEC10A"
+ ],
+ "Platelet": [
+  "PPBP",
+  "PF4",
+  "GNG11"
+ ],
+ "Stromal": [
+  "COL1A1",
+  "COL3A1",
+  "DCN",
+  "LUM"
+ ],
+ "Endothelial": [
+  "PECAM1",
+  "VWF",
+  "KDR",
+  "PLVAP"
+ ],
+ "Cycling": [
+  "TOP2A",
+  "MKI67",
+  "STMN1",
+  "TYMS"
+ ]
+}

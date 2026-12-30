@@ -1,0 +1,28 @@
+.val-page .val-top{display:grid;grid-template-columns:1fr 1fr;align-items:stretch;gap:18px;margin-bottom:16px}
+.val-page .val-top>.lx-panel{min-width:0;margin:0}
+.val-page h1,.val-page h2{letter-spacing:-.014em}
+.val-page .lx-panel h2{font:650 17px/1.45 Inter,"Microsoft YaHei",sans-serif;color:#172e57}
+.val-page .lx-panel p,.val-page .lx-panel small{line-height:1.65;color:#4e617e;font-size:13px}
+.val-page .val-order{display:grid;margin:10px 0 16px;border-top:1px solid #dce3f6}
+.val-page .val-order>div{display:grid;grid-template-columns:42px 1fr auto;align-items:center;gap:6px;min-height:39px;border-bottom:1px solid #e2e8f6;font-size:14px}
+.val-page .val-order b{font-weight:640;color:#30499c}
+.val-page .val-order small{font-size:11.5px;font-variant-numeric:tabular-nums}
+.val-page .val-order button{font-size:12px;border:0;padding:4px;background:none;color:#425dab}
+.val-page .val-pills{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:7px 0}
+.val-page .val-pills button{border-radius:5px;font-size:12px;padding:4px 8px;min-height:27px;line-height:1.35}
+.val-page .val-pills [aria-pressed=true]{color:#fff;background:#2f469e;border-color:#2f469e}
+.val-page .val-file{display:flex;flex-wrap:wrap;gap:12px;align-items:baseline;padding:12px 0 14px}
+.val-page .val-file strong{font-size:22px;color:#1d345a;font-weight:600;font-variant-numeric:tabular-nums}
+.val-page .val-grid,.val-page .val-conf{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.val-page .val-conf{grid-template-columns:repeat(5,minmax(0,1fr));margin:8px auto 15px}
+.val-page .lx-field{min-width:0}
+.val-page .lx-field select,.val-page .lx-field input{max-width:100%;min-width:0}
+.val-page .lx-controls a,.val-page .lx-between a{font-size:13px}
+.val-page td{font-variant-numeric:tabular-nums;white-space:nowrap}
+.val-page summary{font-size:14px;font-weight:600;cursor:pointer;color:#263d87}
+.val-page .lx-panel[open] summary{margin-bottom:14px}
+.val-page .val-order span{overflow-wrap:anywhere}
+.val-page .lx-controls input[hidden],.val-page [hidden]{display:none!important}
+@media(max-width:900px){.val-page .val-top{grid-template-columns:minmax(0,1fr)}.val-page .val-conf{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:450px){.val-page .val-grid{grid-template-columns:minmax(0,1fr)}.val-page .val-conf{gap:10px}.val-page .val-pills button{font-size:11.5px}}
+

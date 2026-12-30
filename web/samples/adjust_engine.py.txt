@@ -1,0 +1,201 @@
+"""Pre-specified nested adjustment with a fixed complete-case cohort by default.
+Only the exposure coefficient is targeted. Other coefficients are conditional nuisance terms.
+"""
+import io,csv,hashlib,json,math,platform,warnings
+import numpy as np
+import scipy
+from scipy import stats
+import statsmodels as sm
+from statsmodels.genmod.generalized_linear_model import GLM
+from statsmodels.genmod.families import Binomial,Poisson
+from statsmodels.regression.linear_model import OLS
+
+def guard(cond,txt):
+ if not cond:raise ValueError(txt)
+def allowed(x):return str(x).strip().lower() not in ('','na','null','nan','n/a','.','none')
+def number(x):
+ if not allowed(x):return np.nan
+ try:r=float(x)
+ except (TypeError,ValueError):raise ValueError('非数值变量请设为分类 / Set non-numeric fields to categorical')
+ guard(math.isfinite(r) and abs(r)<1e30,'不可用数值 / Non-finite or oversized value.')
+ return r
+def sig(b):return hashlib.sha256(b if isinstance(b,bytes) else b.encode('utf8')).hexdigest()
+def col(s):
+ return str(s).strip()
+def read(text):
+ guard(isinstance(text,str) and 5<len(text)<12000000,'CSV 须小于 12 MB / CSV must be smaller than 12 MB.')
+ txt=text.lstrip('\ufeff').strip();rd=csv.reader(io.StringIO(txt),delimiter='\t' if '\t' in txt.split('\n')[0] else ',')
+ h=list(map(col,next(rd)))
+ guard(2<=len(h)<=140 and all(0<len(k)<=110 for k in h) and len(set(h))==len(h),'列名须唯一且完整 / Use unique headers.')
+ data={k:[] for k in h};nn=0
+ for row in rd:
+    if not row or not any(x.strip() for x in row):continue
+    guard(len(row)==len(h),'CSV 列数不一致 / Inconsistent CSV.')
+    nn+=1;guard(nn<=50000,'最多 50,000 行 / Maximum 50,000 rows.')
+    for k,x in zip(h,row):data[k].append(col(x))
+ guard(nn>=12,'样本小于 12 行，无法稳定拟合。 / Fewer than 12 observations.')
+ return data,nn
+def check_config(data,cfg,n):
+ guard(isinstance(cfg,dict),'Invalid plan.')
+ method=cfg.get('family')
+ guard(method in ('logit','poisson','linear','cox'),'请选择模型族 / Choose regression family.')
+ x=cfg.get('exposure');y=cfg.get('outcome');time=cfg.get('time') if method=='cox' else None
+ required=[x,y]+([time] if method=='cox' else [])
+ guard(all(k in data for k in required) and len(set(required))==len(required),'核对暴露、结局和随访时间列。 / Check distinct exposure, outcome and time columns.')
+ conf=cfg.get('blocks',[])
+ guard(isinstance(conf,list) and len(conf)==3 and all(isinstance(b,list) for b in conf),'需要 3 个累积调整层。 / Three nested blocks required.')
+ names=[k for b in conf for k in b]
+ guard(0<len(names)<=35 and len(set(names+required))==len(names+required) and all(k in data for k in names),'协变量不可重复或与暴露、结局重叠。 / Select 1–35 distinct covariates.')
+ no=cfg.get('exclude',{})
+ guard(all(k not in no for k in names+required),'已排除的变量不能进入估计。 / Remove excluded roles from the model.')
+ guard(set(cfg.get('categorical',{}))<=set(names),'仅调整变量可设为分类。 / Use binary coded exposure or a numeric increment.')
+ guard(cfg.get('primary') in (0,1,2,3) and (not cfg['primary'] or conf[cfg['primary']-1]),'主模型必须对应非空调整层。 / Select a defined primary model.')
+ reasons=cfg.get('reasons',[])
+ guard(len(reasons)==3 and all(not b or isinstance(r,str) and len(r.strip())>=2 for b,r in zip(conf,reasons)),'请说明每层的临床调整依据。 / Document each block rationale.')
+ guard(len(str(cfg.get('why','')).strip())>=2,'请先写明主模型选择依据。 / State the primary model rationale.')
+ guard(cfg.get('population','common') in ('common','available'),'未知样本策略。 / Unknown population.')
+ dx=float(cfg.get('increment',1))
+ guard(math.isfinite(dx) and 0<dx<1e20,'请提供正的暴露增量。 / Choose a positive exposure increment.')
+ raw={}
+ for k in required+names:
+    if k in cfg.get('categorical',{}):
+        raw[k]=np.array(data[k],object)
+        levels=sorted(set(v for v in data[k] if allowed(v)))
+        guard(2<=len(levels)<=15 and str(cfg['categorical'][k]) in levels,k+' 需选择 2–15 个分类中的有效参考水平。 / Choose a valid reference level.')
+    else:
+        try:raw[k]=np.array([number(v) for v in data[k]],float)
+        except ValueError as e:raise ValueError(k+' · '+str(e))
+ valid={k:np.array([allowed(v) for v in data[k]],bool) for k in required+names}
+ guard(valid[x].any() and valid[y].any(),'暴露或结局全缺失。 / Empty exposure or outcome.')
+ if method!='linear':guard(set(raw[y][valid[y]])=={0,1},'二元结局必须含 0 和 1。 / Outcome must contain both 0 and 1.')
+ if time:guard((raw[time][valid[time]]>0).all(),'随访时间必须为正。 / Duration must be positive.')
+ if set(raw[x][valid[x]])=={0,1}:guard(dx==1,'0/1 暴露的增量应为 1。 / Binary contrast is 1 versus 0.')
+ return required,names,raw,valid,dx
+def estimate(raw,sel,base,adj,cfg,dx,index,population):
+ fam=cfg['family'];x,y=base[:2];time=base[2] if fam=='cox' else None
+ target=raw[y][sel];n=len(target);exposure=raw[x][sel]
+ events=int(target.sum()) if fam!='linear' else None
+ guard(n>=12 and np.ptp(target)>0 and np.ptp(exposure)>0,'有效样本、暴露或结局的变异不足。 / Insufficient complete data or variation.')
+ if time:guard(0<events<n,'Cox 模型需事件与删失记录。 / Include events and censoring for Cox.')
+ cols=[exposure];terms=[x];ref=cfg.get('categorical',{});alerts=[]
+ sparse=[]
+ for k in adj:
+    v=raw[k][sel]
+    if k not in ref:
+       cols.append(v);terms.append(k);continue
+    reference=str(ref[k]);levels=sorted(set(v))
+    guard(2<=len(levels) and reference in levels,k+' 的参考类别在此样本缺失。 / Missing categorical reference.')
+    for level in levels:
+        mark=v==level
+        if mark.sum()<5:sparse.append(k+'='+level)
+        if level!=reference:
+           terms.append(k+'['+level+' vs '+reference+']');cols.append(mark.astype(float))
+ Z=np.column_stack(cols).astype(float);d=Z.shape[1]
+ guard(d<=55 and n>d+3,'参数相对样本过多。 / Too many independent terms for this sample.')
+ sd=Z.std(axis=0);mu=Z.mean(axis=0)
+ guard((sd>0).all(),'存在常量协变量，请核对样本。 / Constant covariate in this cohort.')
+ Z=(Z-mu)/sd
+ sv=np.linalg.svd(Z,compute_uv=False)
+ guard(sv[-1]>sv[0]*1e-10,'设计矩阵秩不足，检查重复或完全共线变量。 / Rank deficient design.')
+ kappa=float(sv[0]/sv[-1]);vif=np.diag(np.linalg.inv((Z.T@Z)/n))
+ if kappa>30 or np.max(vif)>5:alerts.append('存在共线性信号。 / Inspect collinearity.')
+ if sparse:alerts.append('小类别样本数 < 5 / Sparse levels: '+', '.join(sparse[:6]))
+ if fam!='linear':
+    effective=(events if time else min(events,n-events))
+    if effective/d<10:alerts.append('每个斜率参数的信息较少，估计可能不稳定。 / Limited outcome information per slope. Assess uncertainty.')
+ if fam=='logit' and set(exposure)=={0.,1.}:
+    for value in [0,1]:guard(len(set(target[exposure==value]))==2,'二元暴露分层中存在零格，常规 Logistic 估计无效。 / Zero cell by exposure. Standard logistic fit withheld.')
+ X=Z if time else np.column_stack((np.ones(n),Z))
+ ci_kind='Model-based';offset=0 if time else 1;pred=None
+ with warnings.catch_warnings(record=True) as caught:
+    warnings.simplefilter('always')
+    if fam=='linear':
+        fit=OLS(target,X).fit(cov_type='HC3',use_t=True);ci_kind='HC3 · t'
+    elif fam=='cox':
+        from statsmodels.duration.hazard_regression import PHReg
+        fit=PHReg(raw[time][sel],X,status=target,ties='efron').fit(disp=False,maxiter=120)
+        ci_kind='Efron ties · Wald'
+        score=fit.model.score(fit.params)
+        guard(finite(score) and np.linalg.norm(score,np.inf)<1e-4*max(1,events),'Cox 极值点不稳定。 / Cox score did not converge.')
+    else:
+        fit=GLM(target,X,family=Binomial() if fam=='logit' else Poisson()).fit(maxiter=120,tol=1e-10,cov_type='nonrobust' if fam=='logit' else 'HC0')
+        guard(fit.converged,'模型未收敛。 / Fit did not converge.')
+        if fam=='poisson':
+           ci_kind='Modified Poisson · HC0'
+           pred=fit.fittedvalues
+           if max(pred)>1:alerts.append('有 '+str(int((pred>1).sum()))+' 个拟合均值 > 1，不应用作个体概率。 / Some fitted means exceed 1. Do not use for risk prediction.')
+        elif max(abs(fit.params))>28 or max(fit.bse)>25:raise ValueError('疑似完全或近似分离。 / Suspected logistic separation.')
+    codes=sorted(set(w.category.__name__ for w in caught))
+    guard(not any('Separation' in a or 'Convergence' in a for a in codes),'出现分离或未收敛。 / Separation or convergence warning.')
+    if codes:alerts.append('Package warning · '+', '.join(codes))
+ beta=fit.params[offset:]/sd;se=fit.bse[offset:]/sd
+ guard(finite(beta) and finite(se) and min(se)>0,'估计或标准误异常。 / Non-finite fit or invalid standard error.')
+ ci0=fit.conf_int()[offset:,:]/sd[:,None]
+ pp=fit.pvalues[offset:]
+ guard(finite(ci0) and finite(pp),'置信区间或 P 值不可用。 / Non-finite intervals.')
+ co=[]
+ for j,k in enumerate(terms):
+    per=dx if j==0 else 1.
+    vals=[beta[j]*per,*list(ci0[j]*per)]
+    if fam!='linear':
+       guard(max(abs(v) for v in vals)<90,'比值区间过宽，请检查稀疏或极端数值。 / Unstable ratio or interval.')
+       vals=np.exp(vals)
+    co.append(dict(term=k,estimate=float(vals[0]),lower=float(vals[1]),upper=float(vals[2]),p=float(pp[j]),beta=float(beta[j]),se=float(se[j]),vif=float(vif[j]),increment=per))
+ balance=None
+ if set(exposure)=={0.,1.}:
+    balance=[dict(level=v,n=int((exposure==v).sum()),events=int(target[exposure==v].sum()) if fam!='linear' else None,mean=float(target[exposure==v].mean())) for v in [0,1]]
+ return dict(index=index,population=population,complete_hash=sig(np.where(sel)[0].astype('<i8').tobytes()),n=n,events=events,slopes=d,
+    intercept=None if time else float(fit.params[0]-np.dot(mu,beta)),condition=kappa,max_vif=float(max(vif)),coefficients=co,balance=balance,target=co[0],covariates=list(adj),ci=ci_kind,warnings=alerts)
+def finite(v):return np.isfinite(v).all()
+def fit_plan(text,cfg):
+ data,n=read(text);base,names,raw,valid,dx=check_config(data,cfg,n)
+ population=cfg.get('population','common')
+ indices=[0]+[k+1 for k,b in enumerate(cfg['blocks']) if b]
+ allcols=base+names
+ assert len(set(allcols))==len(allcols)
+ common=np.logical_and.reduce([valid[k] for k in allcols]);poss={};used={}
+ for i in indices:
+    used[i]=[v for b in cfg['blocks'][:i] for v in b]
+    poss[i]=np.logical_and.reduce([valid[k] for k in base+used[i]])
+ flow=[dict(index=i,available=int(poss[i].sum()),excluded=int(n-poss[i].sum()),incremental=int((n if not j else poss[indices[j-1]].sum())-poss[i].sum())) for j,i in enumerate(indices)]
+ guard(int(common.sum())>=12,'共同完整病例不足 12 例。 / Fewer than 12 complete observations.')
+ missing=[dict(field=k,n=int(n-valid[k].sum()),rate=float(1-valid[k].mean())) for k in allcols]
+ fits=[];sensitivity=[];cache={}
+ def fit(i,pop):
+    sel=common if pop=='common' else poss[i]
+    key=(i,sel.tobytes())
+    if key not in cache:cache[key]=estimate(raw,sel,base,used[i],cfg,dx,i,pop)
+    return {**cache[key],'population':pop}
+ for i in indices:
+    try:fits.append(fit(i,population))
+    except (ValueError,FloatingPointError,OverflowError,np.linalg.LinAlgError,ZeroDivisionError) as e:raise ValueError(('Crude' if not i else 'Model '+str(i))+' · '+str(e)[:260]) from e
+ for i in indices:
+    pop='available' if population=='common' else 'common'
+    try:sensitivity.append(fit(i,pop))
+    except (ValueError,FloatingPointError,OverflowError,np.linalg.LinAlgError,ZeroDivisionError) as e:sensitivity.append(dict(index=i,error=str(e)[:215],population=pop))
+ primary=next(r for r in fits if r['index']==cfg['primary'])
+ measure={'logit':'OR','poisson':'RR / PR','linear':'β','cox':'HR'}[cfg['family']]
+ def label(i):return 'Crude' if not i else 'Model '+str(i)
+ rows=[[label(r['index']),r['n'],r['events'],r['target']['estimate'],r['target']['lower'],r['target']['upper'],r['target']['p'],r['max_vif']] for r in fits]
+ panel=dict(type='interval',title='Exposure across models',xlabel=measure if cfg['family']=='linear' else 'ln('+measure+')',rows=[],zero=True)
+ trans=math.log if cfg['family']!='linear' else float
+ for row in rows:panel['rows'].append(dict(key=row[0],v=trans(row[3]),lo=trans(row[4]),hi=trans(row[5])))
+ diff=dict(type='interval',title='Model-specific sample size',xlabel='Complete observations',zero=True,rows=[dict(key=label(a['index']),v=a['available']) for a in flow])
+ return dict(method='adjust',n=n,input_sha256=sig(text),plan_sha256=sig(json.dumps(cfg,sort_keys=True,ensure_ascii=False,separators=(',',':'))),
+    estimate=primary['target']['estimate'],lower=primary['target']['lower'],upper=primary['target']['upper'],measure=measure,metrics={'Common N':int(common.sum()),'Primary model':label(primary['index']),'Primary N':primary['n'],'Events':primary['events'],'P':primary['target']['p']},
+    model=cfg['family'],population=population,primary=cfg['primary'],n_common=int(common.sum()),missing=missing,flow=flow,fits=fits,sensitivity=sensitivity,columns=['Model','N','Events',measure,'L95','U95','P','Max VIF'],rows=rows,panels=[panel,diff],
+    note='Prespecified blocks and primary model. Compare common-case estimates before interpreting sample drift. A change in an odds ratio need not reflect confounding. No causal adjustment set is inferred.'+(' Assess proportional hazards and censoring.' if cfg['family']=='cox' else ''),
+    runtime={'python':platform.python_version(),'statsmodels':sm.__version__,'numpy':np.__version__,'scipy':scipy.__version__})
+def fixture():
+ rows=['x,y,a,b,c']
+ for x in [0,1]:
+    for a in [0,1]:
+       for b in [0,1]:
+          for c in [0,1]:
+             for j in range(6):rows.append(','.join(map(str,[x,int(j<(3 if x else 2)),a,b,c])))
+ return '\n'.join(rows),dict(family='logit',exposure='x',outcome='y',increment=1,blocks=[['a'],['b'],['c']],primary=3,why='Fixture',reasons=['Design','History','Procedure'],population='common',categorical={'c':'0'})
+def check():
+ text,c=fixture();v=fit_plan(text,c)
+ try:fit_plan(text,{**c,'blocks':[['x'],['b'],['c']]});negative=False
+ except ValueError:negative=True
+ return dict(method='adjust',passed=negative and all(abs(r['target']['estimate']-2)<1e-7 for r in v['fits']),n=v['n'],expected=2,actual=v['estimate'],invalid_rejected=negative,test_csv=text,config=c,code_version='1.0')

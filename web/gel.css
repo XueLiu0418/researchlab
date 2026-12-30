@@ -1,0 +1,54 @@
+/* ResearchLab gel workspace. Scoped to the mounted panel. */
+.glab{--gel:#4255b1;--faint:#f2f4ff;--edge:#dfe4ed;display:block;min-width:0;color:var(--ink)}
+.glab [hidden]{display:none!important}
+.glab .ghead,.glab .gline,.glab .gtools,.glab .gfoot{display:flex;gap:7px;align-items:center;flex-wrap:wrap}
+.glab .ghead,.glab .gspread,.glab .gfoot,.glab .gtools{justify-content:space-between}
+.glab .ghead{gap:12px;margin-bottom:16px}.glab .ghead h1{font-size:28px}
+.glab .ghead small{margin-top:3px}
+.glab button{min-height:31px;padding:5px 10px;border-color:var(--edge);font-size:13px;border-radius:7px;color:#344363}
+.glab button:hover:not(:disabled){color:#3648a8;border-color:#a3afd8;background:#f4f6ff}
+.glab button.main{background:var(--gel);color:white;border-color:var(--gel);padding:7px 13px}
+.glab button.main:hover{background:#33459c;color:white;border-color:#33459c}
+.glab button[aria-pressed=true]{background:#e9edff;color:#3449ad;font-weight:600;border-color:#b6c2fa}
+.glab button.gdel{border:none;color:#b14043;background:#fff}
+.glab button.text{padding:2px 4px;color:var(--gel);font-weight:600}
+.glab .ggrid{display:grid;grid-template-columns:minmax(0,1fr) 276px;align-items:start;gap:16px}
+.glab .gsheet{min-width:0;background:white;border:1px solid var(--edge);border-radius:12px;overflow:hidden}
+.glab .gtools{padding:12px 13px 0}
+.glab .ginfo{padding:9px 14px 10px;color:#5b6781;font-size:12px}
+.glab .gview{display:block;background:#161c27;max-height:min(68vh,660px);overflow:auto;position:relative;overscroll-behavior:contain}
+.glab #g-image{display:block;touch-action:none;max-width:none;margin:auto;outline-offset:-3px}
+.glab .gfoot{padding:9px 13px;gap:7px;border-bottom:1px solid var(--edge)}
+.glab .gfoot button{background:#f8f9fc;padding:3px 8px;font-size:12px;min-height:27px}
+.glab #g-name{flex:1;min-width:110px;white-space:nowrap;text-overflow:ellipsis;overflow:hidden;color:var(--weak);font-size:12px}
+.glab #g-name.gdemo{font-weight:600;color:#835417}
+.glab #g-profile:not(:empty){padding:10px 15px 12px;font-size:13px}
+.glab #g-profile svg{display:block;width:100%;height:75px;margin-top:6px;background:linear-gradient(180deg,#fafbff,#f5f7fd);border-bottom:1px solid #d6dbed}
+.glab .gside{padding:15px}
+.glab .gside h3{font-size:16px}
+.glab .gside label{display:block;font-size:12px;line-height:1.5;color:#53617b;margin:10px 0 0;font-weight:500;min-width:0}
+.glab .gside small{font-size:12px;line-height:1.6;padding-top:6px}
+.glab .gpair,.glab .gcoords{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.glab .gcoords{grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+.glab .gcoords input[type=number]{appearance:textfield;-moz-appearance:textfield;padding:7px 4px;text-align:center}
+.glab .gcoords input::-webkit-inner-spin-button,.glab .gcoords input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.glab input:not([type=checkbox]),.glab select{padding:6px 7px;margin:4px 0 0;font-size:13px;height:33px;line-height:1.2;color:#253650;font-weight:400}
+.glab .gopts{border-top:1px solid var(--edge);padding-top:13px;margin-top:15px}
+.glab summary{font-size:13px;color:var(--gel);cursor:pointer;font-weight:500}
+.glab .gempty{background:var(--faint);padding:12px;margin:13px 0;font-size:13px;border-radius:6px}
+.glab .gbottom{margin-top:17px;padding:18px 20px}
+.glab .gbottom .ghead{margin-bottom:10px}
+.glab .gbottom h2{font-size:18px}
+.glab .gbottom h3{margin:17px 0 9px;font-size:15px}
+.glab .gbottom select{width:auto;max-width:200px;margin:0;padding:4px 8px;height:30px}
+.glab .gscroll{overflow:auto;max-height:375px}
+.glab table{width:100%;font-size:13px;border-collapse:collapse}
+.glab th,.glab td{text-align:left;white-space:nowrap;max-width:360px;overflow:hidden;text-overflow:ellipsis;border-bottom:1px solid #edf0f6;padding:6px 12px}
+.glab th{color:#5b6781;background:#f7f8fb;font-weight:500;position:sticky;top:0;z-index:1}
+.glab tr.gsel{background:#f1f4ff}
+.glab .gerr{color:#a63531}
+.glab #g-merge>.gline{font-size:13px;margin-block:10px}
+.glab #g-merge small{margin-top:7px}
+.glab .ghelp p{font-size:13px;margin:10px 0;color:#526479}
+@media(max-width:950px){.glab .ggrid{grid-template-columns:minmax(0,1fr) 240px;gap:10px}.glab .gside{padding:12px}.glab .gtools button{padding:4px 7px}}
+@media(max-width:770px){.glab .ggrid{grid-template-columns:1fr}.glab .ghead h1{font-size:23px}.glab .gbottom{padding:13px}.glab .gline{gap:5px}.glab .gfoot{padding-inline:10px}.glab .gfoot button{padding-inline:5px}.glab .gtools{padding-inline:10px}.glab .gside .gcoords{gap:10px}.glab .gview{max-height:56vh}.glab #g-profile svg{height:57px}}

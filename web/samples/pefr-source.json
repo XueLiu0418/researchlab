@@ -1,0 +1,18 @@
+{
+  "study": "Bland JM & Altman DG. Lancet 1986;1:307–310. doi:10.1016/S0140-6736(86)90837-8",
+  "authors_copy": "https://www-users.york.ac.uk/~mb55/meas/ba.htm",
+  "source": "https://raw.githubusercontent.com/cran/blandr/master/data/bland.altman.PEFR.1986.rda",
+  "sha256": "8b363e22804e3d7ff02410b703171c2111c6fcde3d79d1f70c51d9ac4083eacc",
+  "table_sha256": "4f2e11a45c22701c7368a3099287735eec1562ad1c4e51d247fefef2729c43db",
+  "description": "blandr 0.6.0 / Table 1. First pair per subject only. method_a = WrightFirst, method_b = MiniWrightFirst. L/min. Teaching comparison only. The original demonstration is not representative of any defined population.",
+  "licence": "Only the measurements were extracted from the public blandr data. Its maintainer explicitly permits reuse of this dataset for testing. No package source code is included.",
+  "documentation": "https://search.r-project.org/CRAN/refmans/blandr/html/bland.altman.PEFR.1986.html",
+  "reference": {
+    "N": 17,
+    "Mean A minus B": -2.1,
+    "Sample SD": 38.8,
+    "LoA - 2 SD": -79.7,
+    "LoA + 2 SD": 75.5,
+    "r": 0.94
+  }
+}

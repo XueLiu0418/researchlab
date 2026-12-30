@@ -1,0 +1,27 @@
+"""Reproducible synthetic cohort. No real patient data."""
+from pathlib import Path
+import numpy as np, csv
+def generate(path):
+ rng=np.random.default_rng(170224)
+ def draw(logit):
+    return int(rng.random()<1/(1+np.exp(-logit)))
+ with open(path,'w',newline='',encoding='utf8') as f:
+    w=csv.writer(f)
+    w.writerow(['id','period','eligible','treatment','event','censored','age','prior','severity'])
+    for i in range(1,951):
+       age=rng.integers(45,84)
+       a=(age-64)/10
+       prior=draw(-.8+.42*a)
+       s=rng.normal(0,1)
+       tx=0
+       ever=0
+       for k in range(9):
+          eligible=int(ever==0 and k<=3)
+          tx=draw(-1.05+.18*a+.32*prior+.52*s) if not tx else draw(2.22+.1*prior-.32*s)
+          ever=max(ever,tx)
+          event=draw(-2.5+.29*a+.41*prior+.36*s-.53*tx+.025*k)
+          censor=0 if event or k==8 else draw(-3.55+.13*a+.42*s+.3*tx)
+          w.writerow([i,k,eligible,tx,event,censor,age,prior,round(s,6)])
+          if event or censor:break
+          s=.62*s+.18*prior-.18*tx+rng.normal(0,.7)
+if __name__=='__main__':generate(Path(__file__).with_name('simulated-followup.csv'))
