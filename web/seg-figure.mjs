@@ -1,7 +1,7 @@
-import {colors,labels,axisRange,axes,plate,ink,white,light,muted,wash,mid,end,glyph,seg,mark,box,ci,seq,short,thin,tip} from './clinical-art.mjs?v=ec74853b0a8b68'
-import {photo,barList,records} from './biomed-art.mjs?v=ec74853b0a8b68'
-import {pct,dec,readNote} from './figure-reading.mjs?v=ec74853b0a8b68'
-import {attachNotes} from './analysis-plate.mjs?v=ec74853b0a8b68'
+import {colors,labels,axisRange,axes,plate,ink,white,light,muted,wash,mid,end,glyph,seg,mark,box,ci,seq,short,thin,tip} from './clinical-art.mjs?v=8810d9f55925a3'
+import {photo,barList,records} from './biomed-art.mjs?v=8810d9f55925a3'
+import {pct,dec,readNote} from './figure-reading.mjs?v=8810d9f55925a3'
+import {attachNotes} from './analysis-plate.mjs?v=8810d9f55925a3'
 export const links=[
  ['SegScale · Code','https://github.com/script-Yang/SegScale'],
  ['Checkpoint','https://huggingface.co/yscript/SegScale'],

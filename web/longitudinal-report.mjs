@@ -1,9 +1,9 @@
-import {addArt} from './clinical-art-controls.mjs?v=ec74853b0a8b68'
-import {t,n,h,select,field,area,table,save,zip,sha,utf8,csv} from './labkit.mjs?v=ec74853b0a8b68'
-import {stats} from './causal-report.mjs?v=ec74853b0a8b68'
-import {codeText,isUsable,setName,modelName,fitLabel,pathsOf,fmtP,longFigures} from './longitudinal-figures.mjs?v=ec74853b0a8b68'
-import {longMethods,clinicalDemos} from './longitudinal-data.mjs?v=ec74853b0a8b68'
-import {sum,mean,quantile} from './causal-data.mjs?v=ec74853b0a8b68'
+import {addArt} from './clinical-art-controls.mjs?v=8810d9f55925a3'
+import {t,n,h,select,field,area,table,save,zip,sha,utf8,csv} from './labkit.mjs?v=8810d9f55925a3'
+import {stats} from './causal-report.mjs?v=8810d9f55925a3'
+import {codeText,isUsable,setName,modelName,fitLabel,pathsOf,fmtP,longFigures} from './longitudinal-figures.mjs?v=8810d9f55925a3'
+import {longMethods,clinicalDemos} from './longitudinal-data.mjs?v=8810d9f55925a3'
+import {sum,mean,quantile} from './causal-data.mjs?v=8810d9f55925a3'
 import {Papa} from './vendor/research.mjs'
 
 export const longRefs=()=>[

@@ -109,6 +109,8 @@ function start(root,spec,options={},saved){
  ${validData?`<p>${e(validData[0])} · ${e(validData[2])} · DOI ${validData[1]} · <a href="https://creativecommons.org/licenses/by/4.0/" rel="noreferrer" target="_blank">CC BY 4.0</a> · ${t('原始字段经整理并用于拟合示例模型。','Fields were adapted to train the example models.')}</p>`:''}
  </div></details><p class="sc-disclaimer">${t('仅供科研与教学，不用于诊断、治疗或个人健康决策。输入在本页计算。','Research and teaching only. No diagnosis, treatment or individual health decisions. Inputs are evaluated in this page.')}</p>
  <dialog class="sc-dialog"><div class="sc-tools"><h2>${type}</h2><button type="button" data-close>${t('关闭','Close')} ×</button></div><div data-zoom></div></dialog>`
+ const layouts=global.ResearchLayouts?.attach(root,spec,opt,values,refresh)
+ const stem=()=>opt.layout&&opt.layout!=='classic'?opt.layout:base
  function show(){
   const outside=[]
   const v=values.map((x,i)=>{
@@ -123,6 +125,7 @@ function start(root,spec,options={},saved){
   isComplete=blank===0
   const reset=reference(spec)
   const atRef=values.every((x,i)=>String(x)===String(reset[i]))
+  isComplete=isComplete&&!outside.length
   const input=isComplete?v:reset
   const result=S.compute(spec,input,false);last=result
   const highlight=isComplete&&!outside.length&&!!$('[data-mark]')?.checked
@@ -145,12 +148,16 @@ function start(root,spec,options={},saved){
   $('[data-prob]').textContent=isComplete?pct(prob):'—'
   $('[data-total]').textContent=isComplete&&rule&&!outside.length?t('总分 ','Score ')+result.total.toFixed(1):''
   $('[data-fill]').style.width=(isComplete?100*prob:0)+'%'
-  $('[data-cut]').textContent=!isComplete?t('请补全 '+blank+' 个字段','Complete '+blank+' more fields'):(atRef?t('参考组合','Reference profile'):t('当前输入','Current inputs'))+'  ·  '+t('预设阈值 ','Cut-off ')+pct(spec.threshold)+'  ·  '+(prob>=spec.threshold?t('达到','Reached'):t('低于','Below'))
+  $('[data-cut]').textContent=outside.length?t('请核对范围和单位','Check ranges and units'):!isComplete?t('请补全 '+blank+' 个字段','Complete '+blank+' more fields'):(atRef?t('参考组合','Reference profile'):t('当前输入','Current inputs'))+'  ·  '+t('预设阈值 ','Cut-off ')+pct(spec.threshold)+'  ·  '+(prob>=spec.threshold?t('达到','Reached'):t('低于','Below'))
   $('.sc-warn').hidden=!outside.length
   $('.sc-warn').textContent=t('超出模型范围，核对单位。','Outside model range. Check units. ')+outside.join(' / ')
   $('[data-check]').textContent=rule&&isComplete?t('积分换算概率与直接预测的绝对差 ','Absolute probability difference after points conversion ')+Math.abs(result.viaPoints-prob).toExponential(2):''
   spec.features.forEach((f,i)=>{ $('#sc-each-'+i).textContent=highlight?result.points[i].toFixed(1)+t(' 分',' pt'):'' })
-  if(!rule&&!isComplete){
+  const custom=layouts?.render(input,result,isComplete,outside)
+  if(custom){
+    currentSVG=custom.svg
+    $('.sc-chart').innerHTML=custom.svg||'<p class="sc-prompt">'+e(custom.prompt)+'</p>'
+  }else if(!rule&&!isComplete){
     if($('.sc-chart').nextElementSibling?.matches('.rl-read'))$('.sc-chart').nextElementSibling.remove()
     currentSVG='';$('.sc-chart').innerHTML='<p class="sc-prompt">'+t('填写全部输入，或点击“参考值”查看敏感性图。','Complete the inputs or use reference values to see the sensitivity chart.')+'</p>'
   }else{
@@ -162,8 +169,10 @@ function start(root,spec,options={},saved){
   $('.sc-error').textContent=''
  }
  let handle
+ const scoreGrid=$('.sc-grid')
  function refresh(){
    clearTimeout(handle)
+   if(!root.querySelector('#sc-var-0')||root.querySelector('.sc-grid')!==scoreGrid)return
    try{show()}catch(err){currentSVG='';last=null;$('.sc-chart').replaceChildren();$('[data-prob]').textContent='—';$('[data-total]').textContent='';$('[data-cut]').textContent='';$('[data-fill]').style.width='0';$('.sc-error').textContent=err.message}
  }
  all('[data-field]').forEach((el,i)=>{
@@ -176,6 +185,7 @@ function start(root,spec,options={},saved){
  })
  all('.sc-options input').forEach(el=>el.oninput=refresh)
  function reset(clear){
+    if(clear)layouts?.clear()
     spec.features.forEach((f,i)=>{
        values[i]=clear?'':f.fill
        $('#sc-var-'+i).value=clear?'':f.type==='number'?f.fill:String(f.levels.indexOf(f.fill))
@@ -183,10 +193,10 @@ function start(root,spec,options={},saved){
  }
  $('[data-reset]').onclick=()=>reset(false)
  $('[data-clear]').onclick=()=>reset(true)
- $('[data-svg]').onclick=()=>{refresh();if(currentSVG)download(new Blob([currentSVG],{type:'image/svg+xml;charset=utf-8'}),base+'.svg')}
+ $('[data-svg]').onclick=()=>{refresh();if(currentSVG)download(new Blob([currentSVG],{type:'image/svg+xml;charset=utf-8'}),stem()+'.svg')}
  $('[data-png]').onclick=async()=>{
    refresh();if(!currentSVG)return
-   try{download(await bitmap(currentSVG),base+'-600dpi.png')}catch{$('.sc-error').textContent=t('图版较大，请下载矢量 SVG。','Please save the vector SVG for this figure.')}
+   try{download(await bitmap(currentSVG),stem()+'-600dpi.png')}catch{$('.sc-error').textContent=t('图版较大，请下载矢量 SVG。','Please save the vector SVG for this figure.')}
  }
  $('[data-print]').onclick=()=>{refresh();if(currentSVG)window.print()}
  $('[data-large]').onclick=()=>{refresh();if(currentSVG){$('[data-zoom]').innerHTML=currentSVG;$('.sc-dialog').showModal()}}

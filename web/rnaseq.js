@@ -1,11 +1,11 @@
-import {snapshot} from './publishing-reading.mjs?v=ec74853b0a8b68'
-import {sendTo,receive,packageFigure} from './handoffs.mjs?v=ec74853b0a8b68'
-import {h,n,t,english,area,select,field,table,csv,save,sha,zip,palette,asPNG,styleSheet,listenWhileMounted,useButtons} from './labkit.mjs?v=ec74853b0a8b68'
-import {defaults,metadata,groups,parseExpression,design,pathwayFile,inputFiles,validate} from './rna-design.mjs?v=ec74853b0a8b68'
-import {parseJob,methods,qcFlags,geneValues,report,method,setTable,geneTable,references} from './rna-results.mjs?v=ec74853b0a8b68'
-import {program,readFiles} from './rna-analysis.mjs?v=ec74853b0a8b68'
-import {runTemplate} from './r-runtime.mjs?v=ec74853b0a8b68'
-import {figure,geneFigure} from './rna-figures.mjs?v=ec74853b0a8b68'
+import {snapshot} from './publishing-reading.mjs?v=8810d9f55925a3'
+import {sendTo,receive,packageFigure} from './handoffs.mjs?v=8810d9f55925a3'
+import {h,n,t,english,area,select,field,table,csv,save,sha,zip,palette,asPNG,styleSheet,listenWhileMounted,useButtons} from './labkit.mjs?v=8810d9f55925a3'
+import {defaults,metadata,groups,parseExpression,design,pathwayFile,inputFiles,validate} from './rna-design.mjs?v=8810d9f55925a3'
+import {parseJob,methods,qcFlags,geneValues,report,method,setTable,geneTable,references} from './rna-results.mjs?v=8810d9f55925a3'
+import {program,readFiles} from './rna-analysis.mjs?v=8810d9f55925a3'
+import {runTemplate} from './r-runtime.mjs?v=8810d9f55925a3'
+import {figure,geneFigure} from './rna-figures.mjs?v=8810d9f55925a3'
 const button=(act,label,primary=false,attrs='')=>`<button data-act="${act}" class="${primary?'lx-primary':''}" ${attrs}>${h(label)}</button>`
 const check=(k,label,v)=>`<label class="lx-check"><input name="${k}" type="checkbox" ${v?'checked':''}>${h(label)}</label>`
 const num=(k,label,v,lo=0,hi=100000,step=1)=>field(k,label,v,`type="number" min="${lo}" max="${hi}" step="${step}"`)
@@ -76,7 +76,7 @@ function options(){
  ${ctl(button('run',t('运行转录组分析','Run RNA analysis'),true,!d||!s.ack?'disabled':'')+button('stage',t('返回导入','Back to inputs'),false,'data-v="0"'))}
  <small>${t('首次运行下载 R 和所需包，计数与分组留在此页面。','The first run loads R and packages. Counts and metadata stay in this tab.')}</small>`)}</aside></div>`
 }
-import {expressionGuide} from './expression-reading.mjs?v=ec74853b0a8b68'
+import {expressionGuide} from './expression-reading.mjs?v=8810d9f55925a3'
 function imageBox(a,k){
  const svg=getFig(a,k)
  const title=figureNames()[k]||t('单基因表达','Feature expression')
@@ -234,18 +234,18 @@ export async function mount(main,ctx){
    focus:b=>{s.a.focus=+b.dataset.id;focusList();const box=el.querySelector('#rna-focus');box.innerHTML=geneFocus(s.a);box.scrollIntoView?.({block:'nearest'})},
    gcsv:()=>save('RNA-selection.csv',geneTable(s.a,chosen(s.a)),'text/csv'),
    volcanoBio:async()=>{
-     const a=s.a,{toCSV}=await import('./bio-parse.mjs?v=ec74853b0a8b68')
+     const a=s.a,{toCSV}=await import('./bio-parse.mjs?v=8810d9f55925a3')
      const rows=a.all_results.map(r=>[a.d.genes[r.id-1],r.log2FC,r.FDR,r.p_value])
      sendTo('biofig',{kind:'volcano',input:{text:toCSV([['gene','log2FC','FDR','pvalue'],...rows]),label:a.source+' · '+method(a.o)},options:{p:'FDR',adjust:'provided',alpha:a.o.alpha,lfc:a.o.fold}})
    },
    goBio:async()=>{
-     const a=s.a,{hitInput}=await import('./bio-data.mjs?v=ec74853b0a8b68')
+     const a=s.a,{hitInput}=await import('./bio-data.mjs?v=8810d9f55925a3')
      const rows=a.all_results.filter(r=>r.FDR!=null&&Number.isFinite(r.FDR)),ids=x=>x.map(r=>a.d.genes[r.id-1])
      if(!rows.some(r=>r.direction))throw Error(t('当前检验未选出候选基因。','No genes passed the current filters.'))
      sendTo('biofig',{kind:'go',input:{...hitInput(ids(rows),ids(rows.filter(r=>r.direction))),label:a.source+' · '+method(a.o)}})
    },
    heatBio:async()=>{
-     const a=s.a,{asMatrix}=await import('./bio-data.mjs?v=ec74853b0a8b68')
+     const a=s.a,{asMatrix}=await import('./bio-data.mjs?v=8810d9f55925a3')
      const rows=a.all_results.filter(r=>r.FDR!=null).slice().sort((a,b)=>a.FDR-b.FDR||a.id-b.id).slice(0,220).filter(r=>geneValues(a,r.id).length===a.d.a.length)
      if(rows.length<2)throw Error(t('标准化矩阵中可用的基因不足。','Not enough genes with normalized expression.'))
      const bySample=a.d.a

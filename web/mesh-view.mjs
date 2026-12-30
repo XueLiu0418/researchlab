@@ -1,7 +1,7 @@
 /* Orthographic viewer with a matching depth-buffer renderer for devices without WebGL2.
    The display transfer, offsets and clipping operations are never applied to exported source vertices. */
 import * as T from './vendor/scene.mjs'
-import {t,h} from './labkit.mjs?v=ec74853b0a8b68'
+import {t,h} from './labkit.mjs?v=8810d9f55925a3'
 const V=(...v)=>new T.Vector3(...v)
 const valid=(ok)=>{if(!ok)throw Error(t('表面数据不完整，请重新计算。','Incomplete surface. Rebuild before continuing.'))}
 export function readLayers(data){

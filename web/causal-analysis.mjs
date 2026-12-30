@@ -1,8 +1,8 @@
-import {t,h,n,parseCSV} from './labkit.mjs?v=ec74853b0a8b68'
-import {check} from './clinical-core.mjs?v=ec74853b0a8b68'
-import {numberInRange as limit,metrics,mean,sum,variance,quantile,meanCI,ordinaryEffect,prepare} from './causal-data.mjs?v=ec74853b0a8b68'
-import {designR,trialR,doubleR,runR} from './causal-r.mjs?v=ec74853b0a8b68'
-import {runForest} from './causal-grf.mjs?v=ec74853b0a8b68'
+import {t,h,n,parseCSV} from './labkit.mjs?v=8810d9f55925a3'
+import {check} from './clinical-core.mjs?v=8810d9f55925a3'
+import {numberInRange as limit,metrics,mean,sum,variance,quantile,meanCI,ordinaryEffect,prepare} from './causal-data.mjs?v=8810d9f55925a3'
+import {designR,trialR,doubleR,runR} from './causal-r.mjs?v=8810d9f55925a3'
+import {runForest} from './causal-grf.mjs?v=8810d9f55925a3'
 
 const quant=(v,l)=>quantile(v,l)
 const ci=(value,se)=>({value,se,lo:value-1.95996398454*se,hi:value+1.95996398454*se})

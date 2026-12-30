@@ -1,6 +1,6 @@
 /* Deterministic statistical synthesis. Inputs are independent parallel-arm studies, one result per cohort. */
 import {jStat as J} from './vendor/research.mjs'
-import {t} from './labkit.mjs?v=ec74853b0a8b68'
+import {t} from './labkit.mjs?v=8810d9f55925a3'
 export const ratios=['RR','OR','HR']
 export const measures=[...ratios,'RD','MD','SMD','GEN']
 const sum=x=>x.reduce((a,b)=>a+b,0),avg=x=>sum(x)/x.length

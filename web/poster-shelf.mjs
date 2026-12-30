@@ -1,5 +1,6 @@
-import {t,h,save} from './labkit.mjs?v=ec74853b0a8b68'
-import {deviceCollection,unpackCollection,onDevice,collectionLabel,collectionTitle,collectionSize,variantOf,useFrame} from './poster-collection.mjs?v=ec74853b0a8b68'
+import {t,h,save} from './labkit.mjs?v=8810d9f55925a3'
+import {sourceURL} from './poster-editions.mjs?v=8810d9f55925a3'
+import {siteCollection,deviceCollection,unpackCollection,onDevice,collectionLabel,collectionTitle,collectionSize,variantOf,useFrame} from './poster-collection.mjs?v=8810d9f55925a3'
 let session=null
 const mime='application/vnd.openxmlformats-officedocument.presentationml.presentation'
 export function posterShelf({el,ctx,current,action,drop,activate,render,close,activeTab}){
@@ -17,7 +18,7 @@ export function posterShelf({el,ctx,current,action,drop,activate,render,close,ac
    return `<div class="pd-select-row"><div>${choose('A0-'+dir,'A0',fmt==='A0')}${choose('90-'+dir,'90 × 120 cm',fmt==='90')}</div><div>${choose(fmt+'-P',t('竖版','Portrait'),dir==='P')}${choose(fmt+'-L',t('横版','Landscape'),dir==='L')}</div></div>`
  }
  function cards(big=false){
-    const preview=t('查看原稿','View original')
+    const preview=builtin()?t('放大预览','Preview'):t('查看原稿','View original')
     return `<div class="pd-cards ${big?'roomy':''} ${variant.endsWith('L')?'horizontal':''}">${list().map(item=>{
       const {code}=item,used=previous()===code&&active()?.checks[0]===item.checks[0],title=collectionTitle(item),label=collectionLabel(item)
       return `<div class="pd-card">
@@ -40,22 +41,23 @@ export function posterShelf({el,ctx,current,action,drop,activate,render,close,ac
     }
  }
  const picked=()=>shelf?.find(previous())?.checks[0]===active()?.checks[0]&&!!active()
- const sourceButton=code=>action('originalCanvas',t('另存原版 PPTX','Save original PPTX'),'pd-inline',code,'download')
+ const builtin=()=>shelf?.mode==='edition'
+ const sourceButton=code=>builtin()?`<a class="pd-source-file" target="_blank" rel="noreferrer" href="${sourceURL(code)}" title="${t('请登录有权限的 GitHub 账号','Sign in to the GitHub account with library access')}">${t('GitHub 原稿','Source PPTX')} ↗</a>`:action('originalCanvas',t('另存原版 PPTX','Save original PPTX'),'pd-inline',code,'download')
  const fileButton=()=>drop('privatePack',t('打开个人素材库','Open a private library'),t('ResearchLab 素材包 ZIP · 仅本机读取','ResearchLab collection ZIP · on this device'),'.zip')
  function panel(){
     const info=active()
     const desc=info?`<section class="pd-active-design"><b>${h(collectionLabel(info))}</b><div>${info.width} × ${info.height} mm · ${info.columns} ${t('栏','columns')}</div>
-     ${picked()?`<div class="pd-row">${action('previewCanvas',t('对照原稿','See original'),'pd-inline',info.code)}${sourceButton(info.code)}</div>`:''}
+     ${picked()?`<div class="pd-row">${action('previewCanvas',builtin()?t('查看示例','Preview sample'):t('对照原稿','See original'),'pd-inline',info.code)}${sourceButton(info.code)}</div>`:''}
      <p>${t('画布使用原底版。题名、署名、图文与二维码来自当前工程，导出时不含模板示例内容。','The original backdrop carries your study, figures and QR code. Sample copy is excluded.')}</p></section>`:''
-    if(!shelf)return `${desc}<details class="pd-collection-drop"><summary>${t('个人模板素材库','Private template library')}</summary>${fileButton()}<p class="pd-micro">${t('普通 PPTX 或模板压缩包请用下方的“导入海报模板”。','For regular PPTX files and ZIPs use Import poster styles below.')}</p></details>${warning?`<p role="status">${h(warning)}</p>`:''}`
+    if(!shelf)return `${desc}<details open class="pd-collection-drop"><summary>${t('个人模板素材库','Private template library')}</summary>${fileButton()}<p class="pd-micro">${t('普通 PPTX 或模板压缩包请用下方的“导入海报模板”。','For regular PPTX files and ZIPs use Import poster styles below.')}</p></details>${warning?`<p role="status">${h(warning)}</p>`:''}`
     const count=new Set(entries().map(x=>x.code.slice(0,2))).size
     return `<div class="pd-collection">
-      <div class="pd-row"><strong>${t('我的海报','My posters')}</strong>${action('libraryView',t('放大浏览','Browse'),'pd-inline','','expand')}</div>
-      <div class="pd-collection-count">${count} ${t('套','designs')} · ${entries().length} ${t('个版式','layouts')}<span>${shelf.mode==='local'?t('本机素材库','On device'):shelf.mode==='saved'?t('已记住','Saved'):t('本次使用','This tab')}</span></div>
+      <div class="pd-row"><strong>${builtin()?t('PPT 海报模板','PPT templates'):t('我的海报','My posters')}</strong>${action('libraryView',t('放大浏览','Browse'),'pd-inline','','expand')}</div>
+      <div class="pd-collection-count">${count} ${t('套','designs')} · ${entries().length} ${t('个版式','layouts')}<span>${builtin()?t('已内置','Included'):shelf.mode==='local'?t('本机素材库','On device'):shelf.mode==='saved'?t('已记住','Saved'):t('本次使用','This tab')}</span></div>
       ${picker()}${cards()}${desc}
-      ${shelf.mode==='local'?'':`<div class="pd-row">${shelf.mode==='session'?action('retainLibrary',t('在此浏览器记住','Keep in this browser'),'pd-inline'):''}${action('clearLibrary',forget?t('确认移除','Confirm removal'):t('移除素材库','Remove library'),'pd-inline')}${forget?action('noClear',t('取消','Cancel'),'pd-inline'):''}</div>
+      ${builtin()?`<p class="pd-micro">${t('选择卡片即可套用。可编辑 PPTX 会带入当前研究。查看随包原稿需登录素材库账号。','Choose a layout to reflow your study. Export an editable PPTX. Original files use your GitHub library account.')}</p><details class="pd-collection-drop"><summary>${t('个人模板素材库','Private template library')}</summary>${fileButton()}</details>`:shelf.mode==='local'?'':`<div class="pd-row">${shelf.mode==='session'?action('retainLibrary',t('在此浏览器记住','Keep in this browser'),'pd-inline'):''}${action('clearLibrary',forget?t('确认移除','Confirm removal'):t('移除素材库','Remove library'),'pd-inline')}${forget?action('noClear',t('取消','Cancel'),'pd-inline'):''}</div>
       <p class="pd-micro">${t('记住会在此站点的浏览器存储中保留原模板。请勿在共享设备操作。移除只影响浏览器副本。','Keeping retains the original templates for this site. Avoid shared devices. Removing only clears the browser copy.')}</p>`}
-      <p class="pd-micro">${t('点击模板套用。放大镜用于查看原稿。请按授权范围使用，勿转发模板包。','Click a design to apply. Use the magnifier to view the original. Respect the licence and keep the collection private.')}</p>
+      <p class="pd-micro" ${builtin()?'hidden':''}>${t('点击模板套用。放大镜用于查看原稿。请按授权范围使用，勿转发模板包。','Click a design to apply. Use the magnifier to view the original. Respect the licence and keep the collection private.')}</p>
       ${warning?`<p role="status">${h(warning)}</p>`:''}
     </div>`
  }
@@ -75,13 +77,13 @@ export function posterShelf({el,ctx,current,action,drop,activate,render,close,ac
  const dismiss=()=>action('close',t('关闭','Close'),'pd-inline')
  function gallery(){
     if(!shelf)return
-    showDialog(`<div class="pd-collection-gallery"><div class="pd-row"><h2>${t('个人海报素材库','My poster library')}</h2>${dismiss()}</div>${picker()}${cards(true)}<p class="pd-micro">${t('缩略图展示原稿示例。套用时只保留版式和空白底图，当前工程的署名与数据保持不变。','Previews show the original slides. Applying a template retains your study and replaces the design.')}</p></div>`)
+    showDialog(`<div class="pd-collection-gallery"><div class="pd-row"><h2>${builtin()?t('PPT 海报模板','PPT poster templates'):t('个人海报素材库','My poster library')} · ${entries().length}</h2>${dismiss()}</div>${picker()}${cards(true)}<p class="pd-micro">${builtin()?t('四种纸张与方向各有六套。缩略图展示公开示例研究，套用时保留你当前的图表、文字和署名。','Select page size and orientation to view all six layouts per format. Applying a layout preserves your own figures, copy and authors.'):t('缩略图展示原稿示例。套用时只保留版式和空白底图，当前工程的署名与数据保持不变。','Previews show the original slides. Applying a template retains your study and replaces the design.')}</p></div>`)
  }
  function preview(code){
    const item=shelf?.find(code)
    if(!item)return
    const variants=entries().filter(d=>d.code.slice(0,2)===code.slice(0,2))
-   showDialog(`<div class="pd-original"><div class="pd-row"><h2>${h(collectionTitle(item))} · ${t('原稿预览','Original preview')}</h2>${dismiss()}</div>
+   showDialog(`<div class="pd-original"><div class="pd-row"><h2>${h(collectionTitle(item))} · ${builtin()?t('海报预览','Poster preview'):t('原稿预览','Original preview')}</h2>${dismiss()}</div>
    <div class="pd-row"><div class="pd-original-vars">${variants.map(a=>action('previewCanvas',collectionSize(a)+' '+(a.width>a.height?t('横','L'):t('竖','P')),a.code===code?'main':'',a.code)).join('')}</div>
     ${action('libraryView',t('全部模板','Browse all'),'pd-inline')}</div>
    <div class="pd-reference"><img data-private-image="${code}" alt="${h(collectionLabel(item))}"></div>
@@ -100,13 +102,15 @@ export function posterShelf({el,ctx,current,action,drop,activate,render,close,ac
  }
  async function open(file,initial=false){
     const id=++turn
-    const chosen=file?await unpackCollection(file):session||await deviceCollection()||await onDevice('read')
+    const chosen=file?await unpackCollection(file):session||await deviceCollection()||await onDevice('read').catch(()=>null)||await siteCollection()
     if(id!==turn||!chosen||!el.isConnected)return
     session=shelf=chosen;warning='';forget=false
     variant=active()?variantOf(active()):variants().has('A0-P')?'A0-P':variantOf(chosen.items[0])
     if(!list().length)variant=variantOf(chosen.items[0])
-    if(initial&&current()?.demo&&!current()?.material&&activeTab()==='templates')await apply(list()[0].code,true)
+    const route=location.hash.split('/')[1]
+    if(initial&&current()?.demo&&!current()?.material&&activeTab()==='templates')await apply(chosen.find(route)?.code||list()[0].code,true)
     else render()
+    if(initial&&route==='templates'&&el.isConnected)gallery()
  }
  function match(landscape,format){
     if(!active()||!picked())return null
@@ -137,10 +141,11 @@ export function posterShelf({el,ctx,current,action,drop,activate,render,close,ac
    clearLibrary:async()=>{
       if(!forget){forget=true;render();return}
       if(shelf?.mode==='saved')await onDevice('clear')
-      ++turn;session=shelf=null;forget=false;render()
+      ++turn;session=shelf=await siteCollection();forget=false;render()
    },noClear:()=>{forget=false;render()}
  }
  return {panel,images,open,events,match,switchTo,
+    headline:()=>shelf?action('libraryView',t('PPT 模板','Templates')+' · '+entries().length,'pd-edition-button','','templates'):'',
     focus:()=>{if(active()&&shelf?.find(active().code))variant=variantOf(active())},
     init:async()=>{try{await open(null,true)}catch(e){warning=t('本机素材库未载入。可重新选择素材包。','The local collection did not load. Reopen it from the ZIP.');if(el.isConnected)render()}}
  }

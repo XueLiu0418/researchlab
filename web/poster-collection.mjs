@@ -1,7 +1,13 @@
-/* Optional device-only canvas library. No private artwork or paths ship in the public application. */
-import {t,sha} from './labkit.mjs?v=ec74853b0a8b68'
+import {catalogue,fetchPlate} from './poster-editions.mjs?v=8810d9f55925a3'
+export async function siteCollection(){
+ const items=validateManifest(await catalogue())
+ const selected=library(items,async k=>fetchPlate(k.split('/').at(-1).split('.')[0]),null,'edition')
+ selected.preview=async code=>dataURI(await fetchPlate(code,true),'png')
+ return selected
+}
+import {t,sha} from './labkit.mjs?v=8810d9f55925a3'
 import {unzipSync,strFromU8} from './vendor/research.mjs'
-import {applyMaterial,verifyMaterial} from './poster-materials.mjs?v=ec74853b0a8b68'
+import {applyMaterial,verifyMaterial} from './poster-materials.mjs?v=8810d9f55925a3'
 const unavailable=()=>Error(t('素材库读取失败，请选用完整的海报素材包。','Cannot open this library. Choose an intact poster collection.'))
 const check=o=>{if(!o)throw unavailable()}
 const within=(x,min,max)=>typeof x==='number'&&Number.isFinite(x)&&x>=min&&x<=max

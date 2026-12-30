@@ -1,6 +1,6 @@
-import {labels,colors,box,mid,end,glyph,seg,ink,light,muted,white,wash,mix,arrow,mark,plate,short,axisRange,axes,ci,ciV,tabLine,trace,tick,scale,fmt} from './clinical-art.mjs?v=ec74853b0a8b68'
-import {locale,dec as f,interval,extent,pct,direction,readNote,finite} from './figure-reading.mjs?v=ec74853b0a8b68'
-import {attachNotes} from './analysis-plate.mjs?v=ec74853b0a8b68'
+import {labels,colors,box,mid,end,glyph,seg,ink,light,muted,white,wash,mix,arrow,mark,plate,short,axisRange,axes,ci,ciV,tabLine,trace,tick,scale,fmt} from './clinical-art.mjs?v=8810d9f55925a3'
+import {locale,dec as f,interval,extent,pct,direction,readNote,finite} from './figure-reading.mjs?v=8810d9f55925a3'
+import {attachNotes} from './analysis-plate.mjs?v=8810d9f55925a3'
 export const refs=[
  ['JAMA · AGReMA','https://doi.org/10.1001/jama.2021.14075'],
  ['CMAverse · natural effects','https://bs1125.github.io/CMAverse/articles/overview.html'],

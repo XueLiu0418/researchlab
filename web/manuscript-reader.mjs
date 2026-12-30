@@ -1,5 +1,5 @@
-import {t,sha} from './labkit.mjs?v=ec74853b0a8b68'
-import {readPDF} from './study-agent.mjs?v=ec74853b0a8b68'
+import {t,sha} from './labkit.mjs?v=8810d9f55925a3'
+import {readPDF} from './study-agent.mjs?v=8810d9f55925a3'
 const rules=[
  ['abstract',/^(?:abstract|summary|摘\s*要|概述)$/i],
  ['question',/^(?:background(?: and (?:aims?|purpose|objectives?))?|objectives?|purpose|aims?|motivation|introduction|context|背景(?:及目的|与目的)?|研究背景|研究问题|研究目的|目的|前言|引言)$/i],

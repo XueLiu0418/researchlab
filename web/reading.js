@@ -1,5 +1,5 @@
-import {setupNotebook} from './reading-notebook.mjs?v=ec74853b0a8b68'
-import {listenWhileMounted} from './labkit.mjs?v=ec74853b0a8b68'
+import {setupNotebook} from './reading-notebook.mjs?v=8810d9f55925a3'
+import {listenWhileMounted} from './labkit.mjs?v=8810d9f55925a3'
 export function mount(main){
  main.innerHTML='<section translate="no" class="lx bk"></section>'
  const el=main.firstElementChild

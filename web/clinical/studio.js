@@ -40,6 +40,7 @@ function guard(fn){return async ev=>{try{status();await fn(ev)}catch(ex){status(
 function syncPage(){
  const url=new URL(location.href)
  url.searchParams.set('lang',linkLang())
+ if(options.layout)url.searchParams.set('layout',options.layout)
  ;['run','bench','model','site'].forEach(k=>url.searchParams.delete(k))
  url.searchParams.delete('new')
  if(trainingTab(tab)||tab==='manual')url.searchParams.set('new',tab)
@@ -60,9 +61,9 @@ function renderChrome(){
  const tabs=[['demo',t('公开模型','Public models')],['fit',t('表格建模','Train from CSV')],['stack',t('堆叠模型','Stacking')],['deep',t('深度学习','Deep learning')],['moe',t('混合专家 MoE','Mixture of experts')],['manual',t('输入回归系数','Enter coefficients')]]
  if(inApp)tabs.push(['saved',t('已训练模型','Saved fits')])
  tabs.push(['import',t('导入模型','Import model')])
- store.innerHTML=`<div class="st-head"><div><h1>${t('列线图与网页计算器','Nomograms and calculators')}</h1>
+ store.innerHTML=`<div class="st-head"><div><h1>${t('临床网页计算器','Clinical calculator studio')}</h1>
  <p>${t('从已训练模型、去标识化表格或回归系数开始，核对预测后导出独立网页。','Start with a fitted model, de-identified table or coefficients. Verify the result before publishing.')}</p></div>
- <div class="st-actions"><button type="button" id="st-style" ${spec?'':'disabled'}>${sliders}${t('图表设置','Figure settings')}</button>
+ <div class="st-actions"><button type="button" id="st-bind-models" ${spec?'':'disabled'}>${t('绑定结局模型','Add outcome models')}</button><button type="button" id="st-style" ${spec?'':'disabled'}>${sliders}${t('图表设置','Figure settings')}</button>
  <button type="button" class="st-main" id="st-export" ${spec?'':'disabled'}>${send}${t('导出与部署','Export and deploy')}</button></div></div>
  <section class="st-panel"><div class="st-tabs">${tabs.map(([k,v])=>`<button type="button" data-tab="${k}" aria-pressed="${k===tab}">${v}</button>`).join('')}
  ${inApp?`<a href="/researchlab/#benchmark" class="st-tablink">${t('17 种算法比较','Compare 17 algorithms')} ↗</a>`:''}</div>
@@ -70,6 +71,8 @@ function renderChrome(){
  <div class="st-status" hidden role="alert" id="st-status"></div>
  <dialog class="st-dialog" id="st-popup"></dialog>`
  $('#st-style').onclick=()=>settings()
+ $('#st-bind-models').onclick=()=>{if(spec&&!calc.hidden&&!busy)bindings()}
+ calc.addEventListener('calculator-layout',syncPage)
  $('#st-export').onclick=()=>deliver()
  all('[data-tab]').forEach(b=>b.onclick=guard(async()=>{
    if(busy||b.dataset.tab===tab)return
@@ -78,8 +81,8 @@ function renderChrome(){
    if(trainingTab(next)&&table?.config?.mode!==next)training=null
    tab=next;renderSource();syncPage()
    if(next==='demo')await load('demo',kind==='demo'&&ref?ref:'heart_logistic')
-   else if(next==='saved'&&spec&&['bench','run','site'].includes(kind)){calc.hidden=false;$('#st-style').disabled=false;$('#st-export').disabled=false}
-   else if(trainingTab(next)&&training&&kind==='browser'){calc.hidden=false;$('#st-style').disabled=false;$('#st-export').disabled=false}
+   else if(next==='saved'&&spec&&['bench','run','site'].includes(kind)){calc.hidden=false;$('#st-bind-models').disabled=false;$('#st-style').disabled=false;$('#st-export').disabled=false}
+   else if(trainingTab(next)&&training&&kind==='browser'){calc.hidden=false;$('#st-bind-models').disabled=false;$('#st-style').disabled=false;$('#st-export').disabled=false}
    else hideDraft()
  }))
  renderSource()
@@ -123,16 +126,16 @@ function methodNote(){
 }
 function use(type,key,model,opt={}){
  S.validate(model)
- const setting={en,marks:true,ordered:false,axis:'#386694',accent:'#ad4d34',...opt}
+ const setting={en,marks:true,ordered:false,axis:'#386694',accent:'#ad4d34',...opt,layout:ResearchLayouts.cleanKey(opt.layout||options.layout||params.get('layout')||(type==='browser'?'compact':'classic'))}
  const mountedNext=C.start(calc,model,setting)
  spec=model;kind=type;ref=key;options=setting;mounted=mountedNext
- $('#st-style').disabled=false;$('#st-export').disabled=false;calc.hidden=false
+ $('#st-bind-models').disabled=false;$('#st-style').disabled=false;$('#st-export').disabled=false;calc.hidden=false
  if(spec.source!=='browser')training=null
  methodNote();syncPage();status()
 }
 async function load(type,key){
  const ticket=++revision
- busy=true;$('#st-style').disabled=true;$('#st-export').disabled=true
+ busy=true;$('#st-bind-models').disabled=true;$('#st-style').disabled=true;$('#st-export').disabled=true
  calc.hidden=true
  status(t('正在载入模型参数…','Loading model parameters…'),true)
  try{
@@ -156,9 +159,13 @@ function pop(title,body){
  return d
 }
 function settings(){
+ const L=ResearchLayouts,viewLabels=L.names(en,!!S.ruler(spec))
+ const keys=Object.keys(L.metadata({})),titles=t(['研究人群','结局定义','时间窗','模型出处','预测时点','注意事项'],['Population','Endpoint','Horizon','Reference','Index time','Notes'])
  const palettes=[['#386694','#ad4d34'],['#2c6a73','#a05d82'],['#0072b2','#d55e00'],['#21547d','#16806f'],['#2d3943','#733e6a']]
  const fields=spec.features.map((f,i)=>`<tr><td>${e(f.name)}</td><td><input id="st-label-${i}" aria-label="${e(f.name)}" maxlength="80" placeholder="${e(F.trans(f.name,en))}" value="${e(options.labels?.[i]?.label||'')}"></td><td><input id="st-unit-${i}" maxlength="32" aria-label="${t('单位','Unit')} ${i+1}" value="${e(F.unit(f,i,options))}" ${f.type==='category'?'disabled':''}></td></tr>`).join('')
  const d=pop(t('图表与网页设置','Figure and site settings'),`<div class="st-grid">
+ ${select('st-layout',t('默认模板','Default layout'),opts(L.ids.map((k,i)=>[k,viewLabels[i]]),options.layout))}
+ ${keys.map((k,i)=>inp('st-cv-'+k,titles[i],options[k]||'','text','maxlength="'+([3,5].includes(i)?220:96)+'"')).join('')}
  ${inp('st-title',t('图题与网页标题','Figure and page title'),options.title||'','text','maxlength="80"')}
  ${inp('st-brand',t('计算器署名','Calculator byline'),options.brand||'ResearchLab','text','maxlength="60"')}</div>
  <div class="st-row st-spacer"><div class="st-actions">${inp('st-axis',t('轴线','Scales'),options.axis,'color')}${inp('st-dot',t('标记','Markers'),options.accent,'color')}${inp('st-ink',t('文字','Text'),options.ink||'#193948','color')}</div>
@@ -168,7 +175,7 @@ function settings(){
  <div class="st-footer"><button id="st-defaults">${t('恢复默认设置','Reset settings')}</button><button class="st-main" id="st-save-style">${t('应用设置','Apply settings')}</button></div>`)
  all('#st-popup [data-theme]').forEach(b=>b.onclick=()=>{const [a,c]=palettes[+b.dataset.theme];$('#st-axis').value=a;$('#st-dot').value=c})
  function apply(next){
-   options=next;mounted=C.start(calc,spec,options,mounted.values);d.close()
+   options=next;mounted=C.start(calc,spec,options,mounted.values);syncPage();d.close()
  }
  $('#st-defaults').onclick=()=>apply({en,marks:true,axis:'#386694',accent:'#ad4d34'})
  $('#st-save-style').onclick=()=>{
@@ -178,7 +185,7 @@ function settings(){
       if(unit!==F.trans(f.unit,en))obj.unit=unit
       return obj
    })
-   apply({...options,title:$('#st-title').value.trim(),brand:$('#st-brand').value.trim(),axis:$('#st-axis').value,accent:$('#st-dot').value,ink:$('#st-ink').value,labels})
+   apply({...options,layout:$('#st-layout').value,...L.metadata(Object.fromEntries(keys.map(k=>[k,$('#st-cv-'+k).value]))),title:$('#st-title').value.trim(),brand:$('#st-brand').value.trim(),axis:$('#st-axis').value,accent:$('#st-dot').value,ink:$('#st-ink').value,labels})
  }
 }
 
@@ -257,7 +264,7 @@ function manualForm(root){
 }
 function hideDraft(){
  if(!$('#st-export'))return
- calc.hidden=true;$('#st-export').disabled=true;$('#st-style').disabled=true
+ calc.hidden=true;$('#st-export').disabled=true;$('#st-bind-models').disabled=true;$('#st-style').disabled=true
 }
 function fitForm(root){
  const illustration=tab==='moe'?'<rect x="3" y="17" width="13" height="14" rx="2"/><path d="M16 24h9M35 24h8M30 19V8h13M30 29v12h13M54 8h9v33h-9M54 24h16"/><circle cx="30" cy="24" r="5"/><g fill="#edf2ff" stroke="#384e94"><rect x="43" y="3" width="11" height="10" rx="2"/><rect x="43" y="19" width="11" height="10" rx="2"/><rect x="43" y="35" width="11" height="10" rx="2"/></g>':tab==='stack'?'<path d="M7 9h16v7H7zm0 13h16v7H7zm0 13h16v7H7zM23 12l19 11m-19 2h19m-19 13l19-11M42 20h13v10H42zM55 25h13m-5-5 5 5-5 5"/>':'<g stroke-opacity=".58"><path d="M8 12L27 6 8 25 27 20 8 12M8 38L27 20 8 25 27 34 8 38M27 6L47 15 27 20 47 31 27 34 47 15 65 24 47 31"/></g>'+[[8,12],[8,25],[8,38],[27,6],[27,20],[27,34],[47,15],[47,31],[65,24]].map(([x,y])=>'<circle cx="'+x+'" cy="'+y+'" r="3" fill="#fff"/>').join('')
@@ -420,7 +427,7 @@ function trainingFields(){
    try{
      const msg={table,params:read()}
      const r=typeof Worker==='undefined'?T.train(table,msg.params):await new Promise((resolve,reject)=>{
-       const worker=new Worker('train.js?v=ec74853b0a8b68')
+       const worker=new Worker('train.js?v=8810d9f55925a3')
        const timer=setTimeout(()=>{worker.terminate();reject(Error(t('计算超时。','Training timed out.')))},msg.params.tune.enabled?600000:180000)
        function end(){clearTimeout(timer);worker.terminate()}
        worker.onmessage=ev=>{if(ev.data.tuneProgress){const [i,n,f,k]=ev.data.tuneProgress;status(t('调参组 ','Trial ')+i+' / '+n+t('　验证折 ',' · Fold ')+f+' / '+k,true);return}end();ev.data.error?reject(Error(ev.data.error)):resolve(ev.data)}
@@ -438,13 +445,89 @@ function trainingFields(){
  })
 }
 
+function bindings(){
+ const L=ResearchLayouts
+ let rows=(options.panels||[]).map(q=>({...q}))
+ const primary={spec,...L.metadata(options)}
+ const dialog=pop(t('绑定结局与时间窗','Bind outcomes and horizons'),`<p>${t('以当前模型的输入表单为准，每一行使用独立拟合的模型。支持模型所需字段是主表单的子集，按原字段名、类型、单位和类别集合校验。','Use the current model’s input fields. Each row is a separate fit. A subset of fields is allowed. Names, types, units and category sets must match.')}</p>
+   <div class="st-actions st-spaced"><input id="cv-more" accept=".json" type="file" multiple hidden><button id="cv-files">${t('添加模型 JSON','Add model JSON')}</button>
+   ${kind==='demo'?`<button id="cv-peers">${t('添加同队列的对照模型','Add same-cohort models')}</button>`:''}</div>
+   <p id="cv-feedback" role="status"></p><div id="cv-rows"></div>
+   <label class="st-privacy"><input type="checkbox" id="cv-same"><span>${t('我已核对各模型的人群、指标定义、测量时点、原始单位、类别含义及结局时间窗。','I verified populations, predictor definitions, measurement timing, units, coding and outcome horizons across models.')}</span></label>
+   <p class="st-mute">${t('公开示例只有同期标签，不能据此推算未来。自有模型的多个时点需分别训练。结局不求和，独立训练的估计可能不单调。请勿填入患者信息。','Public UCI examples have contemporaneous labels. Each horizon requires its own fit. Estimates are not additive or necessarily monotonic. Do not enter personal information.')}</p>
+   <div class="st-footer"><button id="cv-dismiss">${t('取消','Cancel')}</button><button class="st-main" id="cv-apply">${t('应用并查看看板','Apply and inspect')}</button></div>`)
+ const feedback=(msg='')=>{$('#cv-feedback').textContent=msg}
+ const pull=()=>[primary,...rows].forEach((r,i)=>{
+    for(const k of ['endpoint','horizon','timing'])r[k]=$('#cv-'+k+'-'+i).value.trim()
+ })
+ function paint(){
+   $('#cv-same').checked=false
+   $('#cv-rows').innerHTML=[primary,...rows].map((r,i)=>`<section class="cv-binding"><div class="st-row"><b>${i+1}　${e(en?r.spec.methodEN:r.spec.method)} · ${e(r.spec.target)} = ${e(r.spec.positive)}</b>
+       ${i?`<button type="button" data-dropmodel="${i-1}">${t('移除','Remove')}</button>`:`<small>${t('主表单','Primary form')}</small>`}</div><small>${r.spec.features.length} ${t('个字段','inputs')} · ${e(r.spec.revision||r.spec.algorithm)}</small>
+       <div class="cv-binding-labels">${inp('cv-endpoint-'+i,t('结局或模型标签','Outcome or label'),r.endpoint||'','text',`maxlength="96" placeholder="${e(r.spec.target)}"`)}
+       ${inp('cv-timing-'+i,t('预测时点','Index time'),r.timing||'','text','maxlength="96"')}
+       ${inp('cv-horizon-'+i,t('结局时间窗','Horizon'),r.horizon||'','text','maxlength="96"')}</div></section>`).join('')
+   all('[data-dropmodel]').forEach(a=>a.onclick=()=>{pull();rows.splice(+a.dataset.dropmodel,1);paint()})
+ }
+ const append=async fn=>{
+    try{
+      pull();feedback(t('正在核对模型…','Checking models…'))
+      const added=await fn()
+      const next=[...rows,...added]
+      if(next.length>5)throw Error(t('最多绑定 5 个附加模型。','Attach at most five additional models.'))
+      const keys=new Set()
+      for(const r of [primary,...next]){
+        const sig=JSON.stringify(E.packageData(r.spec,{}).spec)
+        if(keys.has(sig))throw Error(t('同一模型重复，不能用相同参数冒充新的时间窗。','Duplicate fit. A new horizon requires a separately fitted model.'))
+        keys.add(sig)
+      }
+      L.checkPanel(spec,next)
+      const total=JSON.stringify(next).length+JSON.stringify(primary).length
+      if(total>12000000)throw Error(t('合并模型超过 12 MB，请减少模型。','Combined models exceed 12 MB.'))
+      rows=next;paint();feedback(t('字段结构一致。请继续核查临床含义。','Field structure matches. Verify clinical definitions.'))
+    }catch(x){feedback(x.message)}
+ }
+ $('#cv-files').onclick=()=>$('#cv-more').click()
+ $('#cv-more').onchange=async ev=>{
+   const files=[...ev.target.files];ev.target.value=''
+   if(!files.length)return
+   await append(async()=>{
+    if(files.length>5||files.reduce((n,f)=>n+f.size,0)>15000000)throw Error(t('一次至多 5 份模型，共 15 MB。','Choose up to five models totalling 15 MB.'))
+    return Promise.all(files.map(async f=>{
+      const data=JSON.parse(await f.text())
+      const obj=E.packageData(data.spec||data,{})
+      return {spec:obj.spec,...L.metadata(data.options||{})}
+    }))
+   })
+ }
+ if($('#cv-peers'))$('#cv-peers').onclick=()=>append(async()=>{
+   const ds=ref.split('_')[0]
+   const ids=['logistic','forest','mlp'].map(k=>ds+'_'+k).filter(k=>k!==ref)
+   const fits=await Promise.all(ids.map(k=>json(libraryPath(k))))
+   return fits.map(q=>({spec:E.packageData(q,{}).spec}))
+ })
+ $('#cv-dismiss').onclick=()=>dialog.close()
+ $('#cv-apply').onclick=()=>{
+   try{
+     pull()
+     if(rows.length&&!$('#cv-same').checked)throw Error(t('请先复核字段含义和时间窗。','Verify field meanings and timelines.'))
+     const missing=[primary,...rows].filter(x=>!x.horizon)
+     if(rows.some(a=>a.spec.target!==spec.target)&&missing.length)throw Error(t('结局不同，请为每个模型注明时间窗。同期标签请填写“同期”。','Specify each horizon for distinct outcomes. Use “concurrent” for a same-time label.'))
+     L.checkPanel(spec,rows)
+     options={...options,...L.metadata(primary),panels:rows,layout:'outcomes'}
+     mounted=C.start(calc,spec,options,mounted.values);syncPage();dialog.close()
+   }catch(x){feedback(x.message)}
+ }
+ paint()
+}
+
 function deliver(){
  if(!spec||calc.hidden||busy)return
  const opts=E.packageData(spec,options)
- const local=inApp&&['run','bench','demo','manual','site','browser'].includes(kind)
+ const local=inApp&&!options.panels?.length&&['run','bench','demo','manual','site','browser'].includes(kind)
  const dialog=pop(t('导出与部署','Export and deploy'),`
  <div class="st-headline"><h3>${e(options.title||t('二分类研究计算器','Binary research calculator'))}</h3>
- <small>${e(en?spec.methodEN:spec.method)} · ${spec.features.length} ${t('个变量','predictors')} · ${e(svgName(spec))} · ${e(spec.revision||t('本页生成','Built in this page'))}</small></div>
+ <small>${e(en?spec.methodEN:spec.method)} · ${spec.features.length} ${t('个变量','predictors')} · ${e(ResearchLayouts.names(en,!!S.ruler(spec))[ResearchLayouts.ids.indexOf(ResearchLayouts.cleanKey(options.layout))])} · ${e(spec.revision||t('本页生成','Built in this page'))}</small></div>
  <div class="st-step"><div><h3>${t('独立网页','Standalone calculator')}</h3><small>${t('双击 HTML 即可离线运行，中英文切换和图形导出均保留。','Open the HTML file offline. It includes both languages and figure exports.')}</small></div><button id="st-html" class="st-main">${t('下载 HTML','Download HTML')}</button></div>
  <div class="st-step"><div><h3>${t('静态站点包','Static site package')}</h3><small>${t('ZIP 包含首页、错误页和响应头配置。支持 Cloudflare Pages 直接上传。','ZIP includes the homepage, 404 page and response headers for Cloudflare Pages Direct Upload.')}</small></div><button id="st-zip">${t('下载 Pages ZIP','Download Pages ZIP')}</button></div>
  <div class="st-step"><div><h3>${t('模型配置','Model configuration')}</h3><small>${t('保留拟合参数、字段范围、标签和配色，供本页再次导入。','Keep fitted parameters, ranges, labels and colours for reimport.')}</small></div><button id="st-config">${t('保存 JSON','Save JSON')}</button></div>

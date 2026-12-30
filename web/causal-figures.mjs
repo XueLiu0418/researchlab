@@ -1,7 +1,7 @@
-import {clinicalPlate} from './causal-plates.mjs?v=ec74853b0a8b68'
-import {h,n,t,svgText as text,svgLine as line,palette} from './labkit.mjs?v=ec74853b0a8b68'
-import {xy,interval,manuscript,frame,short,dot,nice,scale,tick} from './atlas-chart.mjs?v=ec74853b0a8b68'
-import {sum} from './causal-data.mjs?v=ec74853b0a8b68'
+import {clinicalPlate} from './causal-plates.mjs?v=8810d9f55925a3'
+import {h,n,t,svgText as text,svgLine as line,palette} from './labkit.mjs?v=8810d9f55925a3'
+import {xy,interval,manuscript,frame,short,dot,nice,scale,tick} from './atlas-chart.mjs?v=8810d9f55925a3'
+import {sum} from './causal-data.mjs?v=8810d9f55925a3'
 
 export const targets=()=>({ATE:t('总体平均效应','Population average effect'),ATT:t('干预者平均效应','Treated-population effect'),ATTE:t('干预者平均效应','Treated-population effect'),ATO:t('重叠人群平均效应','Overlap-population effect'),PLR:t('部分线性系数','Partially linear coefficient'),ITT:t('起始策略效应','Initiation contrast'),PP:t('持续策略效应','Sustained strategy contrast')})
 export function effectTerm(d,r){

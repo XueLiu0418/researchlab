@@ -44,7 +44,7 @@ html body .toolcell:focus-within .plate.method-plot{transform:scale(1.05)}
 @media(prefers-reduced-motion:reduce){html body .plate.method-plot{transition:none;transform:none!important}}
 /* Portable interface typefaces */
 @font-face{font-family:ResearchInter;src:url("./vendor/InterLatin.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
-@font-face{font-family:ResearchSC;src:url("./vendor/ResearchSansSC.woff2?v=ec74853b0a8b68") format("woff2");font-weight:100 900;font-style:normal;font-display:swap;unicode-range:U+3000-9FFF,U+FF00-FFEF}
+@font-face{font-family:ResearchSC;src:url("./vendor/ResearchSansSC.woff2?v=8810d9f55925a3") format("woff2");font-weight:100 900;font-style:normal;font-display:swap;unicode-range:U+3000-9FFF,U+FF00-FFEF}
 :root{--rl-sans:ResearchInter,ResearchSC,"Segoe UI","PingFang SC","Microsoft YaHei UI","Microsoft YaHei","Noto Sans CJK SC",Arial,sans-serif}
 html:root,html body,html body :is(button,select,input,option,textarea,dialog,output,.brand b,.brand span,.lx,.sc,.st){font-family:var(--rl-sans);font-optical-sizing:auto}
 html body :is(input,output,th,td,.lx-stat,.lg-compare,.lg-lags,.ce-estimate,.pa-estimate,.metric,.stat){font-variant-numeric:lining-nums tabular-nums}
@@ -59,3 +59,16 @@ html body .lx :is(.ce-estimate>strong,.lg-compare strong,.lg-lags strong,.pa-est
 html body .lx th{font-weight:590}
 html body .lx .lx-stepbar b{font-family:var(--rl-sans);font-weight:630;font-variant-numeric:lining-nums tabular-nums}
 @media(max-width:640px){html body .lx .lx-stat{padding-top:10px;gap:5px}html body .lx .lx-stat small{font-size:12px}html body .lx .lx-stat b{font-size:21px}}
+
+/* The journal mark retains its open counter down to navigation size. */
+html body header .navwrap .brand{gap:0;display:inline-flex;align-items:center;color:#202e55;white-space:nowrap;text-decoration:none;height:40px;padding:0;flex:none}
+html body header .navwrap .brand::before,html body header .navwrap .brand::after{display:none}
+html body header .navwrap .brand img{display:block;object-fit:contain;width:35px;height:32px;border:0;border-radius:0;margin:0 10px 0 0;padding:0;box-shadow:none;flex:none}
+html body header .navwrap .brand b{font:680 20px/1.15 var(--rl-sans,"Microsoft YaHei",sans-serif);letter-spacing:.065em}
+html body header .navwrap .brand span{font:565 17.5px/1.15 var(--rl-sans,"Segoe UI",Arial,sans-serif);color:#29396d;letter-spacing:-.031em;display:inline-flex;align-items:center}
+html body header .navwrap .brand span::before{content:"";display:block;width:1px;height:16px;background:#a7b4dc;margin:1px 11px 0 10px}
+html[lang^=en] body header .navwrap .brand b,html[lang^=en] body header .navwrap .brand span::before{display:none}
+html[lang^=en] body header .navwrap .brand span{font-size:19.5px;font-weight:610}
+@media(max-width:1090px){html body header .navwrap .brand img{width:30px;height:28px;margin-right:8px}html body header .navwrap .brand b{font-size:18px}html body header .navwrap .brand span{font-size:16px}}
+@media(max-width:690px){html body header .navwrap .brand img{width:27px;height:25px;margin-right:7px}html body header .navwrap .brand b{font-size:17px}html body header .navwrap .brand span{font-size:15px}html body header .navwrap .brand span::before{height:13px;margin:1px 8px 0 7px}html[lang^=en] body header .navwrap .brand span{font-size:17px}}
+@media(max-width:490px){html:not([lang^=en]) body header .navwrap .brand span{display:none}}

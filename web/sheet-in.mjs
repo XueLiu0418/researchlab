@@ -1,6 +1,6 @@
-import {t} from './labkit.mjs?v=ec74853b0a8b68'
+import {t} from './labkit.mjs?v=8810d9f55925a3'
 import {unzipSync,strFromU8,Papa} from './vendor/research.mjs'
-import {need} from './bio-parse.mjs?v=ec74853b0a8b68'
+import {need} from './bio-parse.mjs?v=8810d9f55925a3'
 export function xml(s){
  need(typeof s==='string'&&!/<!(?:doctype|entity)/i.test(s),'不支持的 XML。','Unsupported XML.')
  const d=new DOMParser().parseFromString(s,'application/xml')

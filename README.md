@@ -13,14 +13,14 @@
 
 可直接进入 [临床研究](https://xueliu0418.github.io/researchlab/#clinic)、[证据合成](https://xueliu0418.github.io/researchlab/#review)、[蛋白组](https://xueliu0418.github.io/researchlab/#proteome)、[生信图](https://xueliu0418.github.io/researchlab/#biofig)、[数据绘图](https://xueliu0418.github.io/researchlab/#cellfig)、[学术海报](https://xueliu0418.github.io/researchlab/#poster)。部分资源可按需从原作者站点读取，站外检索和下载需要联网。授权软件、受控数据、外部设备、集群计算或指定模型权重仍需在相应环境中使用。请以各页的实际运行方式和结果说明为准。科研用途，不能作为个体诊疗依据。
 
-[学术海报设计室](https://xueliu0418.github.io/researchlab/#poster) 提供公共模板，可在本机提取 PPTX 版式或导入个人素材库。个人原稿和付费设计未随本站分发。只有主动选择“在此浏览器记住”才会为此站点保存模板副本。请在可信个人设备上使用。
+[学术海报设计室](https://xueliu0418.github.io/researchlab/#poster) 内置 6 套共 [24 个版式](https://xueliu0418.github.io/researchlab/#poster/templates)，可切换纸张与方向、导出可编辑的装饰与文本。原稿存放在单独的 GitHub 素材库。也可提取 PPTX 版式或导入个人素材库。只有主动选择“在此浏览器记住”才会为此站点保存模板副本。请在可信个人设备上使用。
 
 ## English
 
-Open the project site in a modern browser. Select EN or [start in English](https://xueliu0418.github.io/researchlab/?lang=en). The site includes all 63 workspace and reporting entries in this build. Computation runs on the device and components are fetched on demand. Use de-identified data only. Save exports before reloading or closing. External searches, optional source downloads and workflows that require licensed engines or separate model weights have their own prerequisites. For research use only. Personal poster libraries are opened on your device. The optional keep setting saves a browser copy of the templates for this site. Do not use that setting on a shared computer.
+Open the project site in a modern browser. Select EN or [start in English](https://xueliu0418.github.io/researchlab/?lang=en). The site includes all 63 workspace and reporting entries in this build. Computation runs on the device and components are fetched on demand. Use de-identified data only. Save exports before reloading or closing. External searches, optional source downloads and workflows that require licensed engines or separate model weights have their own prerequisites. For research use only. The poster studio includes 24 layouts. Original files are in a separate GitHub library. Personal poster libraries are opened on your device. The optional keep setting saves a browser copy of the templates for this site. Do not use that setting on a shared computer.
 
 ## Project Pages
 
 Publish the main branch at its root with the repository name `researchlab`. Keep the entire directory structure and `.nojekyll`. Direct file URLs cannot start Web Workers. The project URL path must be `/researchlab/`.
 
-Build `ec74853b0a8b68`. Third-party software, datasets and article references retain their respective licenses, attribution and terms. See [software notices](./web/vendor/THIRD-PARTY.txt), [method notices](./web/vendor/METHODS-NOTICES.txt), the original package notices and the in-app source lists.
+Build `8810d9f55925a3`. Third-party software, datasets and article references retain their respective licenses, attribution and terms. See [software notices](./web/vendor/THIRD-PARTY.txt), [method notices](./web/vendor/METHODS-NOTICES.txt), the original package notices and the in-app source lists.

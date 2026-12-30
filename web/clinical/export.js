@@ -44,10 +44,18 @@
    }
    x.model=cleanModel(spec.model)
    x.stats=picked(spec.stats||{},['train','test','auc','ap','brier'])
+   if(global.ResearchLayouts){
+     const L=global.ResearchLayouts
+     Object.assign(options,L.metadata(opt),{layout:L.cleanKey(opt.layout),denominator:opt.denominator===1000?1000:100,probe:Number.isInteger(opt.probe)&&x.features[opt.probe]?opt.probe:0})
+     if(opt.panels?.length){
+       const panelList=L.checkPanel(x,opt.panels)
+       options.panels=panelList.map(q=>({...L.metadata(q),spec:packageData(q.spec,{}).spec}))
+     }
+   }
    return {spec:x,options}
  }
  async function makeHTML(data,files){
-   const code=['scoring.js','figure.js','calculator.js'].map(k=>files[k]).join('\n;\n').replace(/\r\n?/g,'\n')
+   const code=['scoring.js','figure.js','views.js','calculator.js'].map(k=>files[k]||'').join('\n;\n').replace(/\r\n?/g,'\n')
    const style=files['calculator.css'].replace(/\r\n?/g,'\n')
    if(!global.crypto?.subtle)throw Error('请通过 HTTPS 或 localhost 导出。 Use HTTPS or localhost.')
    const digest=await crypto.subtle.digest('SHA-256',utf8(code))
@@ -66,9 +74,10 @@
 <script>${code}</script></body></html>`
  }
  async function source(){
-   const names=['scoring.js','figure.js','calculator.js','calculator.css']
+   const names=['scoring.js','figure.js','views.js','calculator.js','calculator.css']
    const pairs=await Promise.all(names.map(async k=>{
-     const r=await fetch(k,{cache:'no-cache'})
+     const path=k.endsWith('.js')?Array.from(document.querySelectorAll('script[src]')).find(a=>new URL(a.src).pathname.endsWith('/'+k))?.src:Array.from(document.querySelectorAll('link[href]')).find(a=>new URL(a.href).pathname.endsWith('/'+k))?.href
+     const r=await fetch(path||k,{cache:'no-cache',mode:'same-origin'})
      if(!r.ok)throw Error('导出文件读取失败。 Export assets unavailable.')
      const s=await r.text()
      if(!s||/^\s*<!doctype/i.test(s))throw Error('Invalid source')
@@ -78,7 +87,7 @@
  }
  const headers='/*\n  X-Content-Type-Options: nosniff\n  X-Frame-Options: DENY\n  Referrer-Policy: no-referrer\n  X-Robots-Tag: noindex, nofollow\n  Permissions-Policy: camera=(), microphone=(), geolocation=()\n  Cache-Control: no-store\n'
  function site(html){
-   return zip({'index.html':html,'_headers':headers,'404.html':'<!doctype html><meta charset="utf-8"><title>404</title><h1>404</h1><a href="/">打开计算器 · Open calculator</a>'})
+   return zip({'index.html':html,'_headers':headers,'404.html':'<!doctype html><meta charset="utf-8"><title>404</title><h1>404</h1><a href="./">打开计算器 · Open calculator</a>'})
  }
  global.ResearchExport={site,zip,packageData,makeHTML,source,headers}
 })(typeof window==='undefined'?globalThis:window)
