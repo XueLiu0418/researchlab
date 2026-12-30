@@ -1,5 +1,5 @@
-import {t,h,save,select,field,styleSheet,listenWhileMounted} from './labkit.mjs?v=4f315cf3fdc053'
-import {label,checkset,answered,amend,journal,protocols,auditFile,loadAudit,current} from './protocol-store.mjs?v=4f315cf3fdc053'
+import {t,h,save,select,field,styleSheet,listenWhileMounted} from './labkit.mjs?v=7fa4ffbeb7ab75'
+import {label,checkset,answered,amend,journal,protocols,auditFile,loadAudit,current} from './protocol-store.mjs?v=7fa4ffbeb7ab75'
 const button=(key,name,primary=false,attrs='')=>`<button type="button" class="lx-button ${primary?'lx-primary':''}" data-pc="${key}" ${attrs}>${h(name)}</button>`
 const refs=(doc,ids)=>ids.map(k=>doc.references[k]).map(v=>`<a target="_blank" rel="noopener noreferrer" href="${h(v[1])}">${h(v[0])} ↗</a>`).join('')
 const linkFor=k=>k==='models'?'#models/validate':['clinical','survival','advanced','stats','rna'].includes(k)?'#open/'+k:'#'+k

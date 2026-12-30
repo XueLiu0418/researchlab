@@ -1,5 +1,5 @@
 // Only audited fixed revisions reach Pyodide. Never accept Python via a text box.
-import {library} from './cf-catalog.mjs?v=4f315cf3fdc053'
+import {library} from './cf-catalog.mjs?v=7fa4ffbeb7ab75'
 const node=typeof process!=='undefined'&&!!process.versions?.node
 let runtime
 async function init(){

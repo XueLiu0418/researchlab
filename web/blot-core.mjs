@@ -1,5 +1,5 @@
 import {decodeTiff,decodePng,encodePng} from './vendor/blot.mjs'
-import {t,sha} from './labkit.mjs?v=4f315cf3fdc053'
+import {t,sha} from './labkit.mjs?v=7fa4ffbeb7ab75'
 const finite=Number.isFinite
 export const clamp=(n,a,b)=>Math.max(a,Math.min(n,b))
 const check=(yes,zh,en)=>{if(!yes)throw Error(t(zh,en))}

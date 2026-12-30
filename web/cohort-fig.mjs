@@ -1,6 +1,6 @@
-import {labels,plate,colors,short,box,seg,ink,muted,glyph,mid,end,trace,tip,light,mark,mix,fmt,white,seq} from './clinical-art.mjs?v=4f315cf3fdc053'
-import {attachNotes} from './analysis-plate.mjs?v=4f315cf3fdc053'
-import {unique,avg,absent} from './cohort-data.mjs?v=4f315cf3fdc053'
+import {labels,plate,colors,short,box,seg,ink,muted,glyph,mid,end,trace,tip,light,mark,mix,fmt,white,seq} from './clinical-art.mjs?v=7fa4ffbeb7ab75'
+import {attachNotes} from './analysis-plate.mjs?v=7fa4ffbeb7ab75'
+import {unique,avg,absent} from './cohort-data.mjs?v=7fa4ffbeb7ab75'
 export const baselineRefs=[['CONSORT 2025','https://www.bmj.com/content/389/bmj-2024-081124'],['STROBE · 14','https://doi.org/10.1371/journal.pmed.0040296'],['gtsummary','https://www.danieldsjoberg.com/gtsummary/reference/tbl_summary.html'],['cobalt','https://ngreifer.github.io/cobalt/articles/faq.html'],['MLHC · modality missingness','https://proceedings.mlr.press/v219/lee23a.html']]
 export const miRefs=[['Maelstrom · IJE','https://pmc.ncbi.nlm.nih.gov/articles/PMC5407152/'],['OHDSI DQD','https://ohdsi.github.io/DataQualityDashboard/articles/CheckTypeDescriptions.html'],['TARMOS','https://pmc.ncbi.nlm.nih.gov/articles/PMC8168830/'],['MICE · PMM','https://amices.org/mice/reference/mice.impute.pmm.html'],['Random forest MI · AJE','https://pubmed.ncbi.nlm.nih.gov/24589914/'],['miceforest','https://github.com/AnotherSamWilson/miceforest'],['Rubin · pooling','https://amices.org/mice/reference/pool.scalar.html'],['Clinical prediction · BMJ','https://www.bmj.com/content/386/bmj-2023-078276']]
 const fixed=(v,d=2)=>Number.isFinite(v)?v.toFixed(d):'—'
@@ -95,7 +95,7 @@ export function chainPlate(d,r,target,v){
   }
   for(const m of seq(M)){
    const a=traceRows.filter(a=>a.m===m+1)
-   s+=tip('m = '+(m+1),trace(a.map(a=>[X(a.iter),Y(a.mean)]),cs[m%4],1.4,m%3===0?'':'5 2','none',.76)+a.map(a=>mark(X(a.iter),Y(a.mean),cs[m%4],m%3,2.8,white,.6)).join(''))
+   s+=tip('m = '+(m+1),trace(a.map(a=>[X(a.iter),Y(a.mean)]),cs[m%cs.length],1.4,['','6 3','2 2','9 3 2 3'][Math.floor(m/3)%4],'none',.76)+a.map(a=>mark(X(a.iter),Y(a.mean),cs[m%cs.length],m%3,2.8,white,.6)).join(''))
   }
   for(let z=1;z<=T;z++)if(z===1||z===T||z%Math.ceil(T/8)===0)s+=mid(X(z),251,z,12,muted)
   return s+mid(271,277,t('迭代轮次','Iteration'),13)

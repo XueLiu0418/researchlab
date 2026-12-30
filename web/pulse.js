@@ -1,4 +1,4 @@
-import {researchPlots} from './plot-reading.mjs?v=4f315cf3fdc053'
+import {researchPlots} from './plot-reading.mjs?v=7fa4ffbeb7ab75'
 // Non-patient-specific, fully developed flow in a uniform rigid tube.
 const fmt=x=>x==null?'—':x===0?'0':Math.abs(x)<1e-4||Math.abs(x)>=1e5?x.toExponential(2):String(+x.toPrecision(5))
 const params=[

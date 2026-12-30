@@ -1,12 +1,12 @@
-import {nav} from './cohort-data.mjs?v=4f315cf3fdc053'
-import {h,t,select,field,table,save,zip,styleSheet,listenWhileMounted,useButtons} from './labkit.mjs?v=4f315cf3fdc053'
-import {control as b,flag,stats,hint,artSection,artPackage,artButtons,optionsChanged,sources} from './analysis-plate.mjs?v=4f315cf3fdc053'
-import {weave,conversions,sourceTable,saveRecipe,loadRecipe,dataBundle} from './fabric-engine.mjs?v=4f315cf3fdc053'
-import {fabricPlate,refs} from './fabric-figure.mjs?v=4f315cf3fdc053'
-import {fabricDemo} from './fabric-demo.mjs?v=4f315cf3fdc053'
-import {makeCohort,setCohort,roles} from './clinical-core.mjs?v=4f315cf3fdc053'
-import {sendTo} from './handoffs.mjs?v=4f315cf3fdc053'
-import {pct} from './figure-reading.mjs?v=4f315cf3fdc053'
+import {nav} from './cohort-data.mjs?v=7fa4ffbeb7ab75'
+import {h,t,select,field,table,save,zip,styleSheet,listenWhileMounted,useButtons} from './labkit.mjs?v=7fa4ffbeb7ab75'
+import {control as b,flag,stats,hint,artSection,artPackage,artButtons,optionsChanged,sources} from './analysis-plate.mjs?v=7fa4ffbeb7ab75'
+import {weave,conversions,sourceTable,saveRecipe,loadRecipe,dataBundle} from './fabric-engine.mjs?v=7fa4ffbeb7ab75'
+import {fabricPlate,refs} from './fabric-figure.mjs?v=7fa4ffbeb7ab75'
+import {fabricDemo} from './fabric-demo.mjs?v=7fa4ffbeb7ab75'
+import {makeCohort,setCohort,roles} from './clinical-core.mjs?v=7fa4ffbeb7ab75'
+import {sendTo} from './handoffs.mjs?v=7fa4ffbeb7ab75'
+import {pct} from './figure-reading.mjs?v=7fa4ffbeb7ab75'
 const empty=t=>[['',t('未指定','Not specified')]]
 const kinds=()=>[['ehr','EHR'],['lis',t('检验','Laboratory')],['edc','EDC'],['omics',t('组学','Omics')],['imaging',t('影像','Imaging')],['path',t('病理','Pathology')],['follow',t('随访','Follow-up')],['other',t('其他','Other')]]
 const resolution=()=>[['unique',t('只接受唯一一行','Unique only')],['agree',t('重复值完全一致才合并','Require agreement')],['last',t('窗内最晚时间','Latest in window')],['first',t('窗内最早时间','Earliest in window')],['mean',t('窗内逐列取均值','Within-window means')]]

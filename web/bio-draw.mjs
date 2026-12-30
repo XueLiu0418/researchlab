@@ -1,7 +1,7 @@
-import {colors,ink,axis,muted,light,white,box,mid,glyph,mix,seq,trace,tip,tick,seg,fmt} from './clinical-art.mjs?v=4f315cf3fdc053'
-import {h} from './labkit.mjs?v=4f315cf3fdc053'
-import {extent} from './bio-parse.mjs?v=4f315cf3fdc053'
-export * from './clinical-art.mjs?v=4f315cf3fdc053'
+import {colors,ink,axis,muted,light,white,box,mid,glyph,mix,seq,trace,tip,tick,seg,fmt} from './clinical-art.mjs?v=7fa4ffbeb7ab75'
+import {h} from './labkit.mjs?v=7fa4ffbeb7ab75'
+import {extent} from './bio-parse.mjs?v=7fa4ffbeb7ab75'
+export * from './clinical-art.mjs?v=7fa4ffbeb7ab75'
 export const cw=1016
 export const cssColor=s=>/^#[0-9a-f]{6}$/i.test(String(s))
 export const pigments=v=>{

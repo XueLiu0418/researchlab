@@ -120,8 +120,8 @@ export async function mount(main,ctx){
    }
    return work('正在去重、筛选并定位候选数值',async()=>{
      if(window.FullResearch&&f.getAll('pdfs').length){
-       const {readPDF}=await import('./study-agent.mjs?v=4f315cf3fdc053')
-       const {sha}=await import('./labkit.mjs?v=4f315cf3fdc053')
+       const {readPDF}=await import('./study-agent.mjs?v=7fa4ffbeb7ab75')
+       const {sha}=await import('./labkit.mjs?v=7fa4ffbeb7ab75')
        const pdfs=f.getAll('pdfs');f.delete('pdfs')
        for(const p of pdfs){
          const bytes=new Uint8Array(await p.arrayBuffer()),pages=await readPDF(bytes)

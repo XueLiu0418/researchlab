@@ -1,5 +1,5 @@
 // Restricted renderer for the application's own journal plates. No imported SVG is interpreted.
-import {t} from './labkit.mjs?v=4f315cf3fdc053'
+import {t} from './labkit.mjs?v=7fa4ffbeb7ab75'
 import {PDFDocument,StandardFonts,rgb,degrees} from './vendor/papers.mjs'
 const pt=72/25.4
 const unsupported=()=>{throw Error(t('该图含当前 PDF 不支持的对象。请导出可编辑 SVG。','This drawing uses an unsupported PDF object. Export editable SVG instead.'))}

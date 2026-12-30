@@ -1,10 +1,10 @@
-import {snapshot} from './publishing-reading.mjs?v=4f315cf3fdc053'
-import {paperRead} from './research-reading.mjs?v=4f315cf3fdc053'
-import {styleSheet,t,h,n,field,select,area,save,zip,table,sha,csv,parseCSV,listenWhileMounted,useButtons,asPNG,palette} from './labkit.mjs?v=4f315cf3fdc053'
-import {refs,methods,workflows,paperDemo,sampleFile,loadText,inspectPaper,collectCode,analysisFigure,analysisNote,contracts,agentFiles,planOf} from './paper-pipeline.mjs?v=4f315cf3fdc053'
-import {agreementDemo,baMeta,pefrDigest,brief,diagnosis,editor,bindReferences,compareActions,reconciliation,initRef,diffView} from './reconcile.mjs?v=4f315cf3fdc053'
-import {manuscript} from './manuscript-reader.mjs?v=4f315cf3fdc053'
-import {packageFigure,sendTo,receive} from './handoffs.mjs?v=4f315cf3fdc053'
+import {snapshot} from './publishing-reading.mjs?v=7fa4ffbeb7ab75'
+import {paperRead} from './research-reading.mjs?v=7fa4ffbeb7ab75'
+import {styleSheet,t,h,n,field,select,area,save,zip,table,sha,csv,parseCSV,listenWhileMounted,useButtons,asPNG,palette} from './labkit.mjs?v=7fa4ffbeb7ab75'
+import {refs,methods,workflows,paperDemo,sampleFile,loadText,inspectPaper,collectCode,analysisFigure,analysisNote,contracts,agentFiles,planOf} from './paper-pipeline.mjs?v=7fa4ffbeb7ab75'
+import {agreementDemo,baMeta,pefrDigest,brief,diagnosis,editor,bindReferences,compareActions,reconciliation,initRef,diffView} from './reconcile.mjs?v=7fa4ffbeb7ab75'
+import {manuscript} from './manuscript-reader.mjs?v=7fa4ffbeb7ab75'
+import {packageFigure,sendTo,receive} from './handoffs.mjs?v=7fa4ffbeb7ab75'
 const initial=()=>({pages:[],name:'',hash:'',sourceText:'',repo:'',revision:'',title:'',doi:'',question:'',method:'',csv:'',code:null,demo:false,reference:null,
   analysis:null,reviewed:[],run:null,check:null,claim:'',caption:'',dataSource:'',units:'',config:null,columns:[],excerpts:false,includeOutput:false,includeData:false,step:0,plot:'auto',confirmed:false,disclosure:'',log:[],acceptanceCSV:'',acceptanceN:null,query:''})
 let memory=null

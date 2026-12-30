@@ -82,7 +82,7 @@ function home(){
  <section class="section"><div class="line"><h2>专题分析</h2><a href="#tools">全部工具</a></div>${toolGrid(true)}</section><section class="section"><div class="line"><h2>公开数据集</h2><small>下载表格可查看所需格式</small></div>${datasetRows()}</section>`;
  bindCollection();
  const quick=main.querySelector('[data-full-shortcuts]')
- import('/researchlab/web/lab-launch.mjs?v=4f315cf3fdc053').then(m=>m.launch(quick,extraRoutes)).catch(()=>{})
+ import('/researchlab/web/lab-launch.mjs?v=7fa4ffbeb7ab75').then(m=>m.launch(quick,extraRoutes)).catch(()=>{})
  listen('#prompt',ev=>prompt=ev.target.value,'input');listen('#prompt',ev=>{if(ev.key==='Enter'&&!ev.isComposing&&!ev.shiftKey){ev.preventDefault();$('#start').click()}},'keydown');
  listen('#agent',ev=>{chosen=ev.target.value},'change');listen('#import',()=>importDialog(chosen));
  listen('#start',()=>{if(!uploads.file&&!prompt.trim()&&chosen==='auto')return warn('请描述研究问题、导入数据，或选择下方智能体。');begin(chosen,prompt.trim()||(!uploads.file&&agents[chosen]?.q)||'',uploads)});
@@ -108,14 +108,14 @@ function importDialog(a,previous){
  })
 }
 async function routeClinic(name,file,question){
- if(file){const {sendTo}=await import('/researchlab/web/handoffs.mjs?v=4f315cf3fdc053');sendTo(name,{file,question})}else go(name)
+ if(file){const {sendTo}=await import('/researchlab/web/handoffs.mjs?v=7fa4ffbeb7ab75');sendTo(name,{file,question})}else go(name)
 }
 async function begin(a,q,files,prior=null){
  if(a==='auto'){
    const wanted=/基线(?:特征|表|资料)|table\s*(?:1|one)\b|baseline (?:table|characteristics)/i.test(q)?'baseline':null;
    const route=extraRoutes.find(x=>wanted?x[0]===wanted:x[3].test(q));
-   if(route?.[0]==='models'){const {sendTo}=await import('/researchlab/web/handoffs.mjs?v=4f315cf3fdc053');sendTo('models',{file:files.file,question:q},false);return go('models/validate')}
-   if(route&&['biofig','cellfig','proteome','baseline','harmonize','roadmap','submission'].includes(route[0])){const {sendTo}=await import('/researchlab/web/handoffs.mjs?v=4f315cf3fdc053');return sendTo(route[0],{file:files.file,question:q})}
+   if(route?.[0]==='models'){const {sendTo}=await import('/researchlab/web/handoffs.mjs?v=7fa4ffbeb7ab75');sendTo('models',{file:files.file,question:q},false);return go('models/validate')}
+   if(route&&['biofig','cellfig','proteome','baseline','harmonize','roadmap','submission'].includes(route[0])){const {sendTo}=await import('/researchlab/web/handoffs.mjs?v=7fa4ffbeb7ab75');return sendTo(route[0],{file:files.file,question:q})}
    if(route){if(['clinic','causal','forest','causalml','trial','benchmark','clpm','growth','trajectory','kmeans'].includes(route[0]))return routeClinic(route[0],files.file,q);go(route[0]);return}
  }
  if(a==='auto'&&files.file&&/表达谱|转录组|基因|rna|火山图/i.test(q)&&!files.meta)return importDialog('rna');
@@ -482,8 +482,8 @@ async function moduleView(name,id){
      main.innerHTML=back()+'<div class="box"><h2>'+e(extraRoutes.find(r=>r[0]===name)[1])+'</h2><p>新窗口打开，原页结果仍可查看。</p><a class="btn main" target="_blank" rel="noopener noreferrer" href="'+e(FullResearch.studio(name).href)+'">进入工具</a></div>';return
  }
  const cssKey=['harmonize','baseline'].includes(name)?'cohort':['forest','causalml','trial'].includes(name)?'causal':['clpm','trajectory','growth','kmeans'].includes(name)?'longitudinal':name
- if(!$('link[href="/researchlab/web/'+cssKey+'.css?v=4f315cf3fdc053"]')){const l=document.createElement('link');l.rel='stylesheet';l.href='/researchlab/web/'+cssKey+'.css?v=4f315cf3fdc053';if(name==='radiomics')l.id='radio-style';document.head.append(l)}
- const mod=await import('/researchlab/web/'+name+'.js?v=4f315cf3fdc053');
+ if(!$('link[href="/researchlab/web/'+cssKey+'.css?v=7fa4ffbeb7ab75"]')){const l=document.createElement('link');l.rel='stylesheet';l.href='/researchlab/web/'+cssKey+'.css?v=7fa4ffbeb7ab75';if(name==='radiomics')l.id='radio-style';document.head.append(l)}
+ const mod=await import('/researchlab/web/'+name+'.js?v=7fa4ffbeb7ab75');
  if(id!==seq)return;
  main.innerHTML='';
  await mod.mount(main,{api,work,warn,e,ic,go,plot:getPlotly,takeEvidence:()=>evidenceQueue.slice(),takeMeta:()=>{const v=metaSeed;metaSeed=null;return v},sendMeta:(file,metric)=>{metaSeed={file,metric};go('meta')},attachEvidence:items=>{evidenceQueue=items.slice(0,20);if(activePlan&&!activePlan.key)warn('已带入证据，使用浏览器返回键回到方案。')},takePoster:()=>{const data=posterSeed;posterSeed=null;return data},table:dataTable,download:downloadBlob,analyze:(a,file,question='',lineage=null)=>{

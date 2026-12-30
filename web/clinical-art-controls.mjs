@@ -1,5 +1,5 @@
-import {plateGuide} from './reading-visual.mjs?v=4f315cf3fdc053'
-import {t,h,select,save,csv,asPNG} from './labkit.mjs?v=4f315cf3fdc053'
+import {plateGuide} from './reading-visual.mjs?v=7fa4ffbeb7ab75'
+import {t,h,select,save,csv,asPNG} from './labkit.mjs?v=7fa4ffbeb7ab75'
 export const figFlag=(key,name,v)=>`<label class="lx-check"><input type="checkbox" name="view_${key}" ${v?'checked':''}>${h(name)}</label>`
 export function chartStyle(f,v={},extra=''){
  const layouts=[['journal',t('期刊组合图','Manuscript plate')],['classic',t('四联诊断图','Four-panel diagnostics')]]
@@ -36,10 +36,10 @@ export function chartActions(ctx,get,name){
  const raster=async format=>ctx.work(t('按印刷尺寸导出图版','Exporting at print size'),async()=>{
     const f=get(),width=f.mm||183
     if(format==='pdf'&&f.style){
-       const {platePDF}=await import('./clinical-vector.mjs?v=4f315cf3fdc053')
+       const {platePDF}=await import('./clinical-vector.mjs?v=7fa4ffbeb7ab75')
        return save(name()+'.pdf',await platePDF(f),'application/pdf')
     }
-    const {renderFile}=await import('./figure-layout.mjs?v=4f315cf3fdc053')
+    const {renderFile}=await import('./figure-layout.mjs?v=7fa4ffbeb7ab75')
     const size=f.svg.match(/viewBox="0 0 ([\d.]+) ([\d.]+)"/)
     const plate={svg:f.svg,physical:{width_mm:width,height_mm:f.height||width*(+size[2])/(+size[1]),dpi:600,pixels:[Math.round(width*600/25.4)]}}
     return save(name()+'.'+format,await renderFile(plate,format))

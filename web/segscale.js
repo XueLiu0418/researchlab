@@ -1,9 +1,9 @@
-import {h,t,field,area,select,table,save,zip,csv,styleSheet,useButtons,listenWhileMounted} from './labkit.mjs?v=4f315cf3fdc053'
-import {control as b,hint,stats,flag,artSection,artButtons,optionsChanged,sources,artPackage} from './analysis-plate.mjs?v=4f315cf3fdc053'
-import {decode,records} from './biomed-art.mjs?v=4f315cf3fdc053'
-import {dec,figureGuide,readNote} from './figure-reading.mjs?v=4f315cf3fdc053'
-import {links,methods,segFigure,batchFigure} from './seg-figure.mjs?v=4f315cf3fdc053'
-import {normalized,jobFiles,rawPrediction,identifier,resultFiles,batchPayload,batchExample,publicBus} from './seg-exchange.mjs?v=4f315cf3fdc053'
+import {h,t,field,area,select,table,save,zip,csv,styleSheet,useButtons,listenWhileMounted} from './labkit.mjs?v=7fa4ffbeb7ab75'
+import {control as b,hint,stats,flag,artSection,artButtons,optionsChanged,sources,artPackage} from './analysis-plate.mjs?v=7fa4ffbeb7ab75'
+import {decode,records} from './biomed-art.mjs?v=7fa4ffbeb7ab75'
+import {dec,figureGuide,readNote} from './figure-reading.mjs?v=7fa4ffbeb7ab75'
+import {links,methods,segFigure,batchFigure} from './seg-figure.mjs?v=7fa4ffbeb7ab75'
+import {normalized,jobFiles,rawPrediction,identifier,resultFiles,batchPayload,batchExample,publicBus} from './seg-exchange.mjs?v=7fa4ffbeb7ab75'
 const grid=(x,n=2)=>`<div class="lx-grid" style="--n:${n}">${x}</div>`
 const buttons=x=>`<div class="lx-controls">${x}</div>`
 const numeric=(name,label,value,a,b,step=1)=>field(name,label,value,`type="number" min="${a}" max="${b}" step="${step}"`)
@@ -141,7 +141,7 @@ export async function mount(main,ctx){
    ${buttons(b('package',t('图版、轮廓与记录','Figure, polygons and log')+' ↓',true)+b('mask','PNG ↓')+b('rings','JSON ↓'))}
    <details data-id="trail"><summary>${t('查看修订记录','Review history')}</summary>
    ${table(['#',t('方法','Method'),'px²','Dice','IoU','SHA-256'],trail.map(z=>[z.run,methods(t)[z.method],z.area,dec(z.dice),dec(z.ious),z.sha.slice(0,14)]))}
-   <p>${t('记录区分自动分割、外部输入、人工修订与参考轮廓还原。','The log distinguishes algorithmic output, external inputs, manual revisions and reference conversions.')}</p></details></section>${artSection(fig,v)}`
+   <p>${t('记录区分自动分割、外部输入、人工修订与参考轮廓还原。','The log distinguishes algorithmic output, external inputs, manual revisions and reference conversions.')}</p></details></section>${artSection(fig,v,out.inset?flag('view_fullField',t('边界与误差显示全视野','Full field for outlines and errors'),!!v.fullField):'')}`
  }
  function cases(){
     if(batch)fig=batchFigure(batch,v)

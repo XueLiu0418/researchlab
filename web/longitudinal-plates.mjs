@@ -1,5 +1,5 @@
-import {semPlate} from './clinical-sem-plates.mjs?v=4f315cf3fdc053'
-import {ink,white,muted,light,rule,wash,axis,valid,seq,avg,sd,fmt,tick,thin,mix,dotsColor,box,ellipse,seg,glyph,mid,end,turns,g,tip,trace,area,mark,arrow,ci,ciV,dash,colors,axisRange,axes,placeLabels,labels,scale,short,plate,numericTitle,tabLine,colorkey,modelReady} from './clinical-art.mjs?v=4f315cf3fdc053'
+import {semPlate} from './clinical-sem-plates.mjs?v=7fa4ffbeb7ab75'
+import {ink,white,muted,light,rule,wash,axis,valid,seq,avg,sd,fmt,tick,thin,mix,dotsColor,box,ellipse,seg,glyph,mid,end,turns,g,tip,trace,area,mark,arrow,ci,ciV,dash,colors,axisRange,axes,placeLabels,labels,scale,short,plate,numericTitle,tabLine,colorkey,modelReady} from './clinical-art.mjs?v=7fa4ffbeb7ab75'
 const gname=i=>'G'+(1+i)
 const share=g=>fmt(100*g.proportion,1)+'%'
 const range=(xs,count=4,pad=.08)=>axisRange(xs,{count,outer:pad})

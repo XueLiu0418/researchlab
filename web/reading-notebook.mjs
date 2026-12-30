@@ -1,10 +1,10 @@
-import {t,h,slug,sha,save,styleSheet,area,field} from './labkit.mjs?v=4f315cf3fdc053'
-import {locale,readingFile} from './figure-reading.mjs?v=4f315cf3fdc053'
-import {snapshot,airway} from './publishing-reading.mjs?v=4f315cf3fdc053'
-import {linked,illustrated,checkTotal,pngInfo,illustration,previewHTML} from './reading-visual.mjs?v=4f315cf3fdc053'
+import {t,h,slug,sha,save,styleSheet,area,field} from './labkit.mjs?v=7fa4ffbeb7ab75'
+import {locale,readingFile} from './figure-reading.mjs?v=7fa4ffbeb7ab75'
+import {snapshot,airway} from './publishing-reading.mjs?v=7fa4ffbeb7ab75'
+import {linked,illustrated,checkTotal,pngInfo,illustration,previewHTML} from './reading-visual.mjs?v=7fa4ffbeb7ab75'
 
-import {inspect,integrityPanel,freezeOriginal,readingHTML} from './reading-integrity.mjs?v=4f315cf3fdc053'
-import {moduleLabels} from './module-labels.mjs?v=4f315cf3fdc053'
+import {inspect,integrityPanel,freezeOriginal,readingHTML} from './reading-integrity.mjs?v=7fa4ffbeb7ab75'
+import {moduleLabels} from './module-labels.mjs?v=7fa4ffbeb7ab75'
 const entries=[],keys=['title','caption','read','conclusion','limit']
 let title='',withEvidence=false,onlyCaptions=false,separate=true
 export const listReadings=()=>entries
@@ -20,7 +20,7 @@ export const topic=()=>{
 const names=()=>[t('图名','Title'),t('图注','Legend'),t('图表解读','Reading'),t('图表结论','Conclusion'),t('适用边界','Limitations')]
 const safe=(a,n)=>typeof a==='string'?a.trim().slice(0,n):''
 export async function saveWord(data,opt={}){
- const {wordFile}=await import('./reading-word.mjs?v=4f315cf3fdc053')
+ const {wordFile}=await import('./reading-word.mjs?v=7fa4ffbeb7ab75')
  const blob=await wordFile(data,opt)
  save('ResearchLab-'+slug(opt.title||(data.length>1?(opt.lang==='en'?'Figure-Readings':'图注集'):data[0]?.title)||'Figure')+'.docx',blob)
 }

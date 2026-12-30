@@ -1,9 +1,9 @@
-import {snapshot} from './publishing-reading.mjs?v=4f315cf3fdc053'
-import {radLocal,after,cohortGuide,perturbGuide} from './research-reading.mjs?v=4f315cf3fdc053'
-import {styleSheet,t,english,h,n,csv,zip,save,asPNG,field,select,table,parseCSV,listenWhileMounted,useButtons,sha,slug} from './labkit.mjs?v=4f315cf3fdc053'
-import {sendTo,packageFigure} from './handoffs.mjs?v=4f315cf3fdc053'
-import {decode,coordinate,mapCSV,makeMap,localNames,mapProfiles,perturbChart,featureTags,heat,scatter,pca} from './radio-charts.mjs?v=4f315cf3fdc053'
-import {short,tick} from './atlas-chart.mjs?v=4f315cf3fdc053'
+import {snapshot} from './publishing-reading.mjs?v=7fa4ffbeb7ab75'
+import {radLocal,after,cohortGuide,perturbGuide} from './research-reading.mjs?v=7fa4ffbeb7ab75'
+import {styleSheet,t,english,h,n,csv,zip,save,asPNG,field,select,table,parseCSV,listenWhileMounted,useButtons,sha,slug} from './labkit.mjs?v=7fa4ffbeb7ab75'
+import {sendTo,packageFigure} from './handoffs.mjs?v=7fa4ffbeb7ab75'
+import {decode,coordinate,mapCSV,makeMap,localNames,mapProfiles,perturbChart,featureTags,heat,scatter,pca} from './radio-charts.mjs?v=7fa4ffbeb7ab75'
+import {short,tick} from './atlas-chart.mjs?v=7fa4ffbeb7ab75'
 const fLink=(url,label)=>`<a target="_blank" rel="noopener noreferrer" href="${url}">${h(label)} ↗</a>`
 const refs=()=>[
  ['https://ibsi.radiomics.hevs.ch/','IBSI'],

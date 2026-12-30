@@ -1,6 +1,6 @@
-import {t,h,n,field,area,select,items,save,styleSheet,listenWhileMounted,useButtons} from './labkit.mjs?v=4f315cf3fdc053'
-import {receive} from './handoffs.mjs?v=4f315cf3fdc053'
-import {activeCohort,setCohort,example,cohorts,readFile,roleKey,dictionaryPanel,dictChange,downloadDict,raiseTransfer} from './clinical-core.mjs?v=4f315cf3fdc053'
+import {t,h,n,field,area,select,items,save,styleSheet,listenWhileMounted,useButtons} from './labkit.mjs?v=7fa4ffbeb7ab75'
+import {receive} from './handoffs.mjs?v=7fa4ffbeb7ab75'
+import {activeCohort,setCohort,example,cohorts,readFile,roleKey,dictionaryPanel,dictChange,downloadDict,raiseTransfer} from './clinical-core.mjs?v=7fa4ffbeb7ab75'
 
 const paths=()=>[
   {k:'prediction',tag:'01   /   PREDICTION',title:t('预测风险','Predict risk'),lead:t('哪些人更可能发生结局？','Who is likely to experience the outcome?'),desc:t('明确预测时点 → 训练与调参 → 校准、区分度及临床净获益。','Set a prediction time, train and tune, then assess calibration, discrimination and net benefit.'),tools:[
@@ -100,5 +100,5 @@ export async function mount(main,ctx){
    if(/\.xlsx$/i.test(seed.file.name))return sendXlsx(seed.file)
    await set(readFile(seed.file));if(c&&seed.question&&!notice){c.question=seed.question;render()}
  }
- function sendXlsx(file){import('./handoffs.mjs?v=4f315cf3fdc053').then(m=>m.sendTo('benchmark',{file}))}
+ function sendXlsx(file){import('./handoffs.mjs?v=7fa4ffbeb7ab75').then(m=>m.sendTo('benchmark',{file}))}
 }

@@ -29,7 +29,7 @@ function progress(p,d){
 const failure=s=>new Response(JSON.stringify({error:s}),{status:503,headers:{'Content-Type':'application/json'}})
 function launch(){
  if(worker)return
- worker=new Worker(new URL('compute.mjs?v=4f315cf3fdc053',root),{type:'module',name:'ResearchLab'})
+ worker=new Worker(new URL('compute.mjs?v=7fa4ffbeb7ab75',root),{type:'module',name:'ResearchLab'})
  worker.onmessage=({data})=>{
    const {id,phase,detail,status,bytes,mime,disposition,error}=data
    if(!pending.has(id))return

@@ -44,7 +44,7 @@ html body .toolcell:focus-within .plate.method-plot{transform:scale(1.05)}
 @media(prefers-reduced-motion:reduce){html body .plate.method-plot{transition:none;transform:none!important}}
 /* Portable interface typefaces */
 @font-face{font-family:ResearchInter;src:url("./vendor/InterLatin.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
-@font-face{font-family:ResearchSC;src:url("./vendor/ResearchSansSC.woff2?v=4f315cf3fdc053") format("woff2");font-weight:100 900;font-style:normal;font-display:swap;unicode-range:U+3000-9FFF,U+FF00-FFEF}
+@font-face{font-family:ResearchSC;src:url("./vendor/ResearchSansSC.woff2?v=7fa4ffbeb7ab75") format("woff2");font-weight:100 900;font-style:normal;font-display:swap;unicode-range:U+3000-9FFF,U+FF00-FFEF}
 :root{--rl-sans:ResearchInter,ResearchSC,"Segoe UI","PingFang SC","Microsoft YaHei UI","Microsoft YaHei","Noto Sans CJK SC",Arial,sans-serif}
 html:root,html body,html body :is(button,select,input,option,textarea,dialog,output,.brand b,.brand span,.lx,.sc,.st){font-family:var(--rl-sans);font-optical-sizing:auto}
 html body :is(input,output,th,td,.lx-stat,.lg-compare,.lg-lags,.ce-estimate,.pa-estimate,.metric,.stat){font-variant-numeric:lining-nums tabular-nums}
@@ -87,4 +87,51 @@ html body .hero h2{font-weight:590;letter-spacing:.005em}
 @media(min-width:701px){html body .hero{grid-template-columns:minmax(0,1.13fr) minmax(0,1fr);gap:clamp(24px,3vw,55px);padding-bottom:23px}}
 @media(min-width:701px) and (max-width:940px){html body .hero{grid-template-columns:minmax(0,1.32fr) minmax(0,1fr);gap:12px}html body .hero h1.rl-title{font-size:clamp(40px,6vw,58px)}html body .hero p{font-size:14px}html body .hero .composer .toolbar{flex-wrap:wrap}}
 @media(max-width:700px){html body .hero{display:flex;flex-flow:column;align-items:stretch;min-height:0;gap:0;padding:0 0 12px}html body .hero .heroleft{display:contents}html body .hero h1.rl-title{order:1;font-size:clamp(32px,10.5vw,52px);margin:0 0 6px}html body .hero h2{order:2;font-size:20px;line-height:1.45;margin:0}html body .hero #wave{order:3;position:static;width:min(92%,314px);height:auto;align-self:center;max-width:none;margin:0;opacity:1;transform:none;flex-shrink:0}html body .hero p{order:4;margin:0 0 8px}html body .hero .composer{order:5;margin-top:6px}html body .hero .localtip{order:6}}
+/* Use the same hand-drawn lettering at both scales. Keep a text fallback in forced-colour mode. */
+@media screen and (forced-colors:none){
+ html body header .navwrap .brand span,html[lang^=en] body header .navwrap .brand span{display:inline-block;position:relative;width:122px;height:22px;color:transparent;line-height:22px;font-size:15px;background:url("./research-wordmark.svg") left center/contain no-repeat}
+ html body header .navwrap .brand span::before{position:absolute;left:-12px;top:3px;margin:0;height:16px}
+ html:not([lang^=en]) body header .navwrap .brand span{margin-left:22px}
+ @media(max-width:1090px){html body header .navwrap .brand span{width:111px}}
+ @media(max-width:500px){html:not([lang^=en]) body header .navwrap .brand span{display:none}}
+ @media(max-width:380px){html[lang^=en] body header .navwrap .brand span{width:96px}}
+}
+html body header .navwrap nav{min-width:0}
+@media(min-width:981px) and (max-width:1250px){
+ html body header .navwrap{gap:2%;width:min(93%,1144px)}
+ html body header .navwrap nav{gap:clamp(12px,1.47vw,19px)}
+ html body header .navwrap nav a{font-size:14px}
+ html body header .navwrap .end{gap:10px}
+ html body header .navwrap .end #status{display:none}
+}
+@media(max-width:980px){
+ html body header .navwrap{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-areas:"brand actions" "tabs tabs";height:auto;min-width:0;gap:0;padding-top:4px}
+ html body header .navwrap .brand{grid-area:brand}
+ html body header .navwrap .end{grid-area:actions;gap:10px;font-size:13px}
+ html body header .navwrap .end a{display:flex}
+ html body header .navwrap .end #status{display:none}
+ html body header .navwrap nav{grid-area:tabs;display:flex;justify-content:space-between;flex-wrap:nowrap;width:100%;min-height:43px;height:auto;gap:9px;overflow:auto;font-size:14px}
+ html body header .navwrap nav a{height:43px;flex:0 0 auto;font-size:14px;justify-content:center}
+}
+@media(max-width:510px){
+ html body header .navwrap nav{gap:6px}
+ html body header .navwrap nav a{font-size:clamp(12px,3.2vw,14px)}
+}
+@media(max-width:560px){
+ html[lang^=en] body header .navwrap nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 8px;padding:3px 0 6px}
+ html[lang^=en] body header .navwrap nav a{height:34px;font-size:13px}
+}
+@media(max-width:364px){
+ html body header .navwrap .end{gap:5px}
+ html body header .navwrap nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 8px;padding:3px 0 6px}
+ html body header .navwrap nav a{height:34px;font-size:13px}
+ html[lang^=en] body header .navwrap nav a{font-size:12px}
+}
+@media(min-width:701px) and (max-width:980px){
+ html body .hero .composer .toolbar{gap:6px;justify-content:space-between;flex-wrap:nowrap}
+ html body .hero .composer .toolbar #agent{min-width:0;max-width:min(28%,142px);padding:5px 1px;font-size:13px}
+ html body .hero .composer .toolbar button{padding:8px 11px;font-size:13px}
+ html body .hero .composer .toolbar #import{max-width:34%}
+}
+
 

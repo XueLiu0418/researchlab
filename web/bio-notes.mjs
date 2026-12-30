@@ -1,8 +1,8 @@
-import {readNote} from './figure-reading.mjs?v=4f315cf3fdc053'
-import {typeName,isORA} from './bio-parse.mjs?v=4f315cf3fdc053'
-import {sourceInfo,sourceName} from './bio-data.mjs?v=4f315cf3fdc053'
-import {count,shortnum,frac,prob,fmt,curveKey,shorten} from './bio-draw.mjs?v=4f315cf3fdc053'
-import {metricTitle} from './bio-assess.mjs?v=4f315cf3fdc053'
+import {readNote} from './figure-reading.mjs?v=7fa4ffbeb7ab75'
+import {typeName,isORA} from './bio-parse.mjs?v=7fa4ffbeb7ab75'
+import {sourceInfo,sourceName} from './bio-data.mjs?v=7fa4ffbeb7ab75'
+import {count,shortnum,frac,prob,fmt,curveKey,shorten} from './bio-draw.mjs?v=7fa4ffbeb7ab75'
+import {metricTitle} from './bio-assess.mjs?v=7fa4ffbeb7ab75'
 
 const db={
  volcano:[['EnhancedVolcano','https://bioconductor.org/packages/release/bioc/html/EnhancedVolcano.html']],

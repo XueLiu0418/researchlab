@@ -1,7 +1,7 @@
-import {runTemplate} from './r-runtime.mjs?v=4f315cf3fdc053'
-import {parseCSV,t} from './labkit.mjs?v=4f315cf3fdc053'
-import {check} from './clinical-core.mjs?v=4f315cf3fdc053'
-import {numberInRange as bound} from './causal-data.mjs?v=4f315cf3fdc053'
+import {runTemplate} from './r-runtime.mjs?v=7fa4ffbeb7ab75'
+import {parseCSV,t} from './labkit.mjs?v=7fa4ffbeb7ab75'
+import {check} from './clinical-core.mjs?v=7fa4ffbeb7ab75'
+import {numberInRange as bound} from './causal-data.mjs?v=7fa4ffbeb7ab75'
 const pick=(x,values)=>{if(!values.includes(x))throw Error('Invalid model option');return x}
 const names=(n,prefix)=>Array.from({length:n},(_,i)=>prefix+(i+1))
 export function panelSyntax(waves,ri,equal=true){

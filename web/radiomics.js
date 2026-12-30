@@ -1,5 +1,5 @@
-import {caseRead} from './research-reading.mjs?v=4f315cf3fdc053'
-import {mountVisual} from './radio-studio.mjs?v=4f315cf3fdc053'
+import {caseRead} from './research-reading.mjs?v=7fa4ffbeb7ab75'
+import {mountVisual} from './radio-studio.mjs?v=7fa4ffbeb7ab75'
 // One browser-local workspace. Images and measurements are not stored in browser storage.
 let incoming=null;
 export function receive(pair){
@@ -9,7 +9,7 @@ export function receive(pair){
 export async function mount(main,ctx){
  const {api,work,warn,ic,e}=ctx;
  if(!document.getElementById('radio-style')){
-  let css=document.createElement('link'); css.id='radio-style';css.rel='stylesheet';css.href='/researchlab/web/radiomics.css?v=4f315cf3fdc053';document.head.append(css);
+  let css=document.createElement('link'); css.id='radio-style';css.rel='stylesheet';css.href='/researchlab/web/radiomics.css?v=7fa4ffbeb7ab75';document.head.append(css);
  }
  const dom=document.createElement('div');dom.className='radLab';main.replaceChildren(dom);
  const $=s=>dom.querySelector(s);

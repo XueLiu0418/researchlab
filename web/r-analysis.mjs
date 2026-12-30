@@ -1,4 +1,4 @@
-import {t,parseCSV} from './labkit.mjs?v=4f315cf3fdc053'
+import {t,parseCSV} from './labkit.mjs?v=7fa4ffbeb7ab75'
 export function methods(){
  const x=t('变量 X','Variable X'),y=t('变量 Y','Variable Y'),pair=[x,y],group=[t('分组（0 或 1）','Group (0 or 1)'),y]
  const head=t('自变量 X','Predictor X')

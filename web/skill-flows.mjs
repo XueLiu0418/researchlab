@@ -1,6 +1,6 @@
-import {t,h,svgFrame} from './labkit.mjs?v=4f315cf3fdc053'
-import {box,seg,mid,glyph,ink,muted,arrow,short,tip,colors,white,light} from './clinical-art.mjs?v=4f315cf3fdc053'
-import {readNote,figureGuide} from './figure-reading.mjs?v=4f315cf3fdc053'
+import {t,h,svgFrame} from './labkit.mjs?v=7fa4ffbeb7ab75'
+import {box,seg,mid,glyph,ink,muted,arrow,short,tip,colors,white,light} from './clinical-art.mjs?v=7fa4ffbeb7ab75'
+import {readNote,figureGuide} from './figure-reading.mjs?v=7fa4ffbeb7ab75'
 const specs=()=>({
  'scibox-diagram':{title:t('数据处理流程','Study workflow'),labels:t(['研究队列','影像或组学','编码与核对','按研究键对齐','分析与复核'],['Cohort','Imaging or omics','Coding & audit','Link study keys','Analysis & review']),nodes:[[107,72],[107,220],[378,72],[642,150],[916,150]],edges:[[0,2],[2,3],[1,3],[3,4]],note:t('箭头为数据处理顺序，连接键与冲突处理须另附日志。','Arrows represent data processing. Provide linkage keys and conflict resolution in the study record.')},
  'paper-figure-archi':{title:t('多模态研究架构','Multimodal study architecture'),labels:t(['临床变量','影像特征','折内预处理','模态融合','独立测试'],['Clinical features','Imaging features','Within-fold prep','Fusion model','Held-out test']),nodes:[[107,72],[107,220],[378,146],[642,146],[916,146]],edges:[[0,2],[1,2],[2,3],[3,4]],note:t('示意为折内拟合的多模态模型。测试记录不得进入特征学习或调参。','The diagram assumes within-fold fitting. Test records must be excluded from feature learning and tuning.')},

@@ -1,13 +1,13 @@
-import {surfaceReading,sliceReading} from './view-readings.mjs?v=4f315cf3fdc053'
-import {figureGuide} from './figure-reading.mjs?v=4f315cf3fdc053'
-import {snapshot} from './publishing-reading.mjs?v=4f315cf3fdc053'
-import {meshRead,after} from './research-reading.mjs?v=4f315cf3fdc053'
-import {t,h,english,n,select,field,items,styleSheet,save,csv,zip,sha,asPNG,table,useButtons,listenWhileMounted} from './labkit.mjs?v=4f315cf3fdc053'
-import {viewer,presets,readMesh,readLayers} from './mesh-view.mjs?v=4f315cf3fdc053'
-import {angle,dist,unit,coord,anatomy,casePalette,planes,resource,anatomyDemo,demoFiles,mprDemo,asObj,profileCSV,geometryCSV,compareCSV} from './mesh-data.mjs?v=4f315cf3fdc053'
-import {anatomyPlate,comparePlot,profilePlot} from './mesh-figures.mjs?v=4f315cf3fdc053'
-import {sendTo,packageFigure} from './handoffs.mjs?v=4f315cf3fdc053'
-import {tick} from './atlas-chart.mjs?v=4f315cf3fdc053'
+import {surfaceReading,sliceReading} from './view-readings.mjs?v=7fa4ffbeb7ab75'
+import {figureGuide} from './figure-reading.mjs?v=7fa4ffbeb7ab75'
+import {snapshot} from './publishing-reading.mjs?v=7fa4ffbeb7ab75'
+import {meshRead,after} from './research-reading.mjs?v=7fa4ffbeb7ab75'
+import {t,h,english,n,select,field,items,styleSheet,save,csv,zip,sha,asPNG,table,useButtons,listenWhileMounted} from './labkit.mjs?v=7fa4ffbeb7ab75'
+import {viewer,presets,readMesh,readLayers} from './mesh-view.mjs?v=7fa4ffbeb7ab75'
+import {angle,dist,unit,coord,anatomy,casePalette,planes,resource,anatomyDemo,demoFiles,mprDemo,asObj,profileCSV,geometryCSV,compareCSV} from './mesh-data.mjs?v=7fa4ffbeb7ab75'
+import {anatomyPlate,comparePlot,profilePlot} from './mesh-figures.mjs?v=7fa4ffbeb7ab75'
+import {sendTo,packageFigure} from './handoffs.mjs?v=7fa4ffbeb7ab75'
+import {tick} from './atlas-chart.mjs?v=7fa4ffbeb7ab75'
 const B=(id,name,pri=false,more='')=>`<button data-act="${id}" class="${pri?'lx-primary':''}" type="button" ${more}>${h(name)}</button>`
 const ref=(url,txt)=>`<a href="${h(url)}" target="_blank" rel="noopener noreferrer">${h(txt)} ↗</a>`
 const check=(k,label,on=false,more='')=>`<label class="lx-check"><input type="checkbox" name="${k}" ${on?'checked':''} ${more}>${h(label)}</label>`
@@ -504,7 +504,7 @@ export async function mountMesh(main,ctx,classic){
    if(kind==='radiomics'){
       const image=await fetchPart('image'),mask=await fetchPart('mask')
       guard(image.size+mask.size<=50*1024**2,'文件超过 50 MB，请保存掩膜并配合原始影像导入。','Over 50 MB. Save the mask and use the original compressed volume.')
-      const r=await import('./radiomics.js?v=4f315cf3fdc053')
+      const r=await import('./radiomics.js?v=7fa4ffbeb7ab75')
       r.receive([asFile(image,'case_image.nii.gz'),asFile(mask,'case_mask.nii.gz')]);ctx.go('radiomics');return
    }
    const data=await fetchPart(kind);save({slicer:'Slicer_ROI.zip',mask:'case_mask.nii.gz',stl:'surface_RAS.stl'}[kind],data)

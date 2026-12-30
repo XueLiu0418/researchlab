@@ -1,6 +1,6 @@
 // All geometry uses two drawing units per typographical point, including the panel labels.
-import {h,english,palette} from './labkit.mjs?v=4f315cf3fdc053'
-import {scale,nice,domain,short} from './atlas-chart.mjs?v=4f315cf3fdc053'
+import {h,english,palette} from './labkit.mjs?v=7fa4ffbeb7ab75'
+import {scale,nice,domain,short} from './atlas-chart.mjs?v=7fa4ffbeb7ab75'
 export {scale,short}
 export const ink='#1b2639',muted='#536277',light='#d1d9e3',rule='#9aa8bb',white='#ffffff',wash='#f4f6fa',axis='#344153'
 export const valid=Number.isFinite
@@ -87,7 +87,21 @@ export function axes({L=68,R,T=55,B,x,y,xname='',yname='',grid=false,xzero=false
  }
  return {X,Y,bg,fg,L,R,T,B}
 }
-export const heading=(title,idx,suffix='',w=500)=>glyph(4,19,idx==null?'':String.fromCharCode(97+idx),20,'start',ink,700)+glyph(idx==null?5:29,19,title,16,'start',ink,700)+(suffix?end(w-6,19,suffix,13.2,muted):'')
+// 1036 drawing units at 183 mm. A 16-unit label prints at 8 pt.
+const advance=(s,sz)=>Array.from(String(s||'')).reduce((n,k)=>n+sz*(/[^\u0000-\u024f]/.test(k)?1.02:/[MW%@Q]/.test(k)?.92:/[. ,|ijl:'’]/.test(k)?.31:/[A-Z0-9]/.test(k)?.65:.56),0)
+const squeeze=(s,width,size)=>{
+ const raw=String(s??'')
+ if(advance(raw,size)<=width)return raw
+ let v=''
+ for(const k of raw){if(advance(v+k+'…',size)>width)break;v+=k}
+ return v+'…'
+}
+export function heading(title,idx,suffix='',w=500){
+ const x=idx==null?5:25,a=String(title||''),note=String(suffix||''),right=note?Math.min(w*.43,advance(note,12.3)+6):0,budget=w-x-right-(note?17:8)
+ const size=advance(a,14.6)>budget?13.6:14.6
+ const h=(idx==null?'':glyph(4,18,String.fromCharCode(97+idx),16,'start',ink,700))+glyph(x,18,squeeze(a,budget,size),size,'start',ink,600)+(note?end(w-5,18,squeeze(note,right,12.3),12.3,muted):'')
+ return tip([a,note].filter(Boolean).join(' · '),h)
+}
 export function placeLabels(items,a,b,delta=22){
  const ranked=items.map((y,i)=>({i,y})).sort((x,z)=>x.y-z.y)
  const v=[],gap=Math.min(delta,(b-a)/Math.max(1,items.length-1))
@@ -101,10 +115,11 @@ export function labels(v={}){
 }
 export function plate({v,title,subtitle='',caption='',refs=[],rows,sim=false,details=[],notes=[]}){
  const t=labels(v),W=1036,pad=10,gap=28
+ subtitle=String(subtitle||'').replace(/(?:^|\s*[·|]\s*| {3,})ResearchLab(?: Full)?\s*$/i,'').trim()
  const fullTitle=(sim?t('模拟数据 · ','Simulation · '):'')+title
  const panels=[],all=[],heights=[]
  function wrap(w,height,mm,label,svg,desc=''){
-   return `<svg xmlns="http://www.w3.org/2000/svg" width="${mm}mm" height="${rd(mm*height/w)}mm" viewBox="0 0 ${w} ${height}" fill="${ink}" role="img" aria-label="${h(label)}" font-family="Arial,Helvetica,Microsoft YaHei,Noto Sans CJK SC,sans-serif"><title>${h(label)}</title><desc>${h(desc)}</desc>${box(0,0,w,height)}${svg}</svg>`
+   return `<svg xmlns="http://www.w3.org/2000/svg" width="${mm}mm" height="${rd(mm*height/w)}mm" viewBox="0 0 ${w} ${height}" fill="${ink}" role="img" aria-label="${h(label)}" font-family="Arial,Helvetica,Microsoft YaHei,Noto Sans CJK SC,sans-serif" style="font-variant-numeric:tabular-nums"><title>${h(label)}</title><desc>${h(desc)}</desc>${box(0,0,w,height)}${svg}</svg>`
  }
  let y=8
  for(const row of rows){
@@ -127,7 +142,7 @@ export function plate({v,title,subtitle='',caption='',refs=[],rows,sim=false,det
  y-=19
  if(subtitle||sim){
    all.push(seg(pad+3,y,W-pad-3,y,light,1))
-   all.push(glyph(pad+4,y+21,short(subtitle.replace(/ {3,}/g,'   ·   '),sim?110:124),12.7,'start',muted))
+   all.push(glyph(pad+4,y+21,squeeze(subtitle.replace(/ {3,}/g,'   ·   '),sim?894:998,12.7),12.7,'start',muted))
    if(sim)all.push(end(W-pad-4,y+21,t('模拟数据','Simulation'),12.7,ink,700))
    y+=32
  }
