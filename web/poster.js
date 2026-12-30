@@ -1,8 +1,8 @@
-import {publishGuide} from './publishing-reading.mjs?v=c77bdc12ec2592'
+import {publishGuide} from './publishing-reading.mjs?v=4f315cf3fdc053'
 const fields={title:['题名',48],authors:['作者',72],affiliation:['单位',96],question:['研究问题',120],methods:['方法',240],results:['主要结果',200],conclusion:['结论与局限',150],caption:['图注',110],sources:['数据与文献来源',220]};
 const names=Object.keys(fields);
 export async function mount(main,ctx){
- if(location.hash!=='#poster/classic')return (await import('./poster-designer.mjs?v=c77bdc12ec2592')).mount(main,ctx)
+ if(location.hash!=='#poster/classic')return (await import('./poster-designer.mjs?v=4f315cf3fdc053')).mount(main,ctx)
  const {api,e,ic,work,warn,download}=ctx,seed=ctx.takePoster(),$=s=>main.querySelector(s);
  const records=await api('history');
  if(location.hash!=='#poster/classic')return;

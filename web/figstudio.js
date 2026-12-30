@@ -1,8 +1,8 @@
-import {t,h,n,styleSheet,listenWhileMounted,field,area,select,save,useButtons,slug,table,palette} from './labkit.mjs?v=c77bdc12ec2592'
+import {t,h,n,styleSheet,listenWhileMounted,field,area,select,save,useButtons,slug,table,palette} from './labkit.mjs?v=4f315cf3fdc053'
 import {strFromU8,unzipSync} from './vendor/research.mjs'
-import {loadPanel} from './figure-files.mjs?v=c77bdc12ec2592'
-import {receive,sendTo,packageFigure} from './handoffs.mjs?v=c77bdc12ec2592'
-import {figurePresets,designs,blank,clone,preset,letterAt,panelRows,definePanel,compose,editPack,readFigure,renderFile} from './figure-layout.mjs?v=c77bdc12ec2592'
+import {loadPanel} from './figure-files.mjs?v=4f315cf3fdc053'
+import {receive,sendTo,packageFigure} from './handoffs.mjs?v=4f315cf3fdc053'
+import {figurePresets,designs,blank,clone,preset,letterAt,panelRows,definePanel,compose,editPack,readFigure,renderFile} from './figure-layout.mjs?v=4f315cf3fdc053'
 let memory=null,edited=false
 const B=(act,label,cls='',v='',ext='')=>`<button type="button" class="${cls}" data-act="${act}" data-v="${h(v)}" ${ext}>${h(label)}</button>`
 const pick=(k,label,ext,multi=false)=>`<label class="lx-button fs-in">${h(label)}<input aria-label="${h(label)}" type="file" data-file="${k}" accept="${ext}" ${multi?'multiple':''}></label>`
@@ -48,7 +48,7 @@ export async function demoFigure(){
  p.demo=true;p.layout='wide'
  return p
 }
-import {publishGuide,airway,describeBoard,safeReading} from './publishing-reading.mjs?v=c77bdc12ec2592'
+import {publishGuide,airway,describeBoard,safeReading} from './publishing-reading.mjs?v=4f315cf3fdc053'
 export async function mount(main,ctx){
  styleSheet();styleSheet('figstudio')
  main.innerHTML=`<section class="lx fs" translate="no"><div class="lx-info">${t('加载图版…','Preparing figure…')}</div></section>`

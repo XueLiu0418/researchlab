@@ -1,11 +1,11 @@
-import {withFigures} from './reading-visual.mjs?v=c77bdc12ec2592'
-import {snapshot} from './publishing-reading.mjs?v=c77bdc12ec2592'
-import {sendTo,packageFigure} from './handoffs.mjs?v=c77bdc12ec2592'
-import {t,h,n,items,select,field,area,table,utf8,zip,parseCSV,save,csv,sha,asPNG,styleSheet,listenWhileMounted,useButtons} from './labkit.mjs?v=c77bdc12ec2592'
-import {study,keys,fields,critic,policy,propose,initialScreen,str,clean,uuid,schema,importSource,duplicate,readPDF} from './study-agent.mjs?v=c77bdc12ec2592'
-import {analyze,measures,ratios,original,effect} from './review-core.mjs?v=c77bdc12ec2592'
-import {interval,forest,funnel,flow,bias,counts} from './review-figures.mjs?v=c77bdc12ec2592'
-import {evidenceGuide,evidenceText} from './evidence-reading.mjs?v=c77bdc12ec2592'
+import {withFigures} from './reading-visual.mjs?v=4f315cf3fdc053'
+import {snapshot} from './publishing-reading.mjs?v=4f315cf3fdc053'
+import {sendTo,packageFigure} from './handoffs.mjs?v=4f315cf3fdc053'
+import {t,h,n,items,select,field,area,table,utf8,zip,parseCSV,save,csv,sha,asPNG,styleSheet,listenWhileMounted,useButtons} from './labkit.mjs?v=4f315cf3fdc053'
+import {study,keys,fields,critic,policy,propose,initialScreen,str,clean,uuid,schema,importSource,duplicate,readPDF} from './study-agent.mjs?v=4f315cf3fdc053'
+import {analyze,measures,ratios,original,effect} from './review-core.mjs?v=4f315cf3fdc053'
+import {interval,forest,funnel,flow,bias,counts} from './review-figures.mjs?v=4f315cf3fdc053'
+import {evidenceGuide,evidenceText} from './evidence-reading.mjs?v=4f315cf3fdc053'
 const domains=['selection','deviation','missing','measurement','reporting']
 const labels=()=>({
  population:t('P · 人群','P · Population'),intervention:t('I · 干预或暴露','I · Intervention or exposure'),comparator:t('C · 对照','C · Comparator'),outcome:t('O · 结局','O · Outcome'),design:t('S · 研究设计','S · Study design'),time:t('随访时点','Follow-up'),

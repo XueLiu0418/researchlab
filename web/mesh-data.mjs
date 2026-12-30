@@ -1,6 +1,6 @@
 import {unzipSync,strFromU8} from './vendor/research.mjs'
-import {sha,t,h,csv,zip} from './labkit.mjs?v=c77bdc12ec2592'
-import {readLayers,readMesh} from './mesh-view.mjs?v=c77bdc12ec2592'
+import {sha,t,h,csv,zip} from './labkit.mjs?v=4f315cf3fdc053'
+import {readLayers,readMesh} from './mesh-view.mjs?v=4f315cf3fdc053'
 export const anatomy=()=>({1:t('主动脉','Aorta'),2:t('左心房','Left atrium'),3:t('右心房','Right atrium'),4:t('心肌','Myocardium'),5:t('左心室','Left ventricle'),6:t('右心室','Right ventricle'),13:t('肺动脉','Pulmonary artery')})
 export const casePalette=['#D76959','#9875B3','#5B89CB','#E6A99F','#CD4D62','#5261B2','#7EBCD9','#BB883F','#8F719A','#638CC2','#CEA271','#966A55']
 export const unit=i=>({unknown:t('坐标单位','u'),meter:'m',micron:'µm',mm:'mm'}[i.unit]||i.unit)

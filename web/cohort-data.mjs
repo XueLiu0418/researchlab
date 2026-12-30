@@ -1,7 +1,7 @@
 // Shared in-memory exchange. Row identity is local to a source; fields retain provenance.
-import {t,sha,h} from './labkit.mjs?v=c77bdc12ec2592'
-import {sourceTable,cleanCSV} from './fabric-engine.mjs?v=c77bdc12ec2592'
-import {openTable} from './sheet-in.mjs?v=c77bdc12ec2592'
+import {t,sha} from './labkit.mjs?v=4f315cf3fdc053'
+import {sourceTable,cleanCSV} from './fabric-engine.mjs?v=4f315cf3fdc053'
+import {openTable} from './sheet-in.mjs?v=4f315cf3fdc053'
 import {Papa,unzipSync,strFromU8} from './vendor/research.mjs'
 export const ok=(x,cn,en)=>{if(!x)throw Error(t(cn,en))}
 export const absent=v=>v==null||/^(?:|na|n\/a|nan|null|\?|\.|#n\/a)$/i.test(String(v).trim())
@@ -33,7 +33,7 @@ export async function tabFile(file,i=0,sheet){
  const {text,label,formula,sheets,sheet:selected}=await openTable(file,sheet)
  ok(!formula,'存在公式，请先核对计算结果并另存为纯值表格。','Check any spreadsheet formulas and save a values-only copy first.')
  const table=await sourceTable(text,i,{name:label.slice(0,70)})
- return {...table,workbook:sheets?.length>1?{file,sheets,sheet:selected}:null}
+ return {...table,originalText:text,workbook:sheets?.length>1?{file,sheets,sheet:selected}:null}
 }
 export function nav(active){
  return '<nav class="ch-nav" aria-label="'+t('数据编织','Data fabric')+'">'+[
@@ -61,7 +61,7 @@ export async function heartTables(bytes){
  }
  ok(await sha(bytes)==='49406d99e50edc149d7b86e033fea4208529ebf09222bb04bc479b80f9c89bb3','请检查公开示例文件版本。','Check public sample version.')
  const files=unzipSync(bytes)
- return Promise.all(siteList.map(([file,name,country],i)=>sourceTable(strFromU8(files[file+'.csv']),i,{name,country,version:'UCI · processed',reference:'10.24432/C52P4X'})))
+ return Promise.all(siteList.map(([file,name,country],i)=>sourceTable(strFromU8(files[file+'.csv']),i,{name,country,version:'UCI · processed',reference:'10.24432/C52P4X'}).then(s=>({...s,originalText:strFromU8(files[file+'.csv'])}))))
 }
 export function seedRandom(seed){
  let a=seed>>>0
@@ -73,7 +73,7 @@ export async function multinational(){
  const u=seedRandom(40791),norm=()=>Math.sqrt(-2*Math.log(1-u()))*Math.cos(2*Math.PI*u())
  const headers=[['编号','天数','年龄','性别','体重_kg','血压','marker','arm','outcome','iptw'],['subject_id','visit_day','age_months','sex','weight_lb','sbp','assay','trt','endpoint','ipw'],['id','day','age_yr','gender','weight_kg','SBP','group','event','psw']]
  const sites=[['Shanghai','CN'],['Boston','US'],['Lyon','FR']]
- return Promise.all(sites.map(([name,country],i)=>{
+ return Promise.all(sites.map(async([name,country],i)=>{
   const data=[headers[i]]
   for(let j=1;j<=120;j++){
    const id=String(j).padStart(4,'0'),age=Math.max(21,Math.min(86,Math.round(52+5*i+11*norm()))),male=u()<.43+.08*i
@@ -90,7 +90,7 @@ export async function multinational(){
     data.push([id,day,i===1?age*12:age,sex,m,pressure,...(i===2?[]:[lab]),i===1?['C','T'][arm]:arm,end,wt])
    }
   }
-  return sourceTable(Papa.unparse(data),i,{name,country,version:'SIM-1',reference:'Simulation · 40791'})
+  const originalText=Papa.unparse(data);return {...await sourceTable(originalText,i,{name,country,version:'SIM-1',reference:'Simulation · 40791'}),originalText}
  }))
 }
 export async function fromText(text,name,roles={},extra={}){

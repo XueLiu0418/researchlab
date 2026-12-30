@@ -1,7 +1,7 @@
-import {runTemplate} from './r-runtime.mjs?v=c77bdc12ec2592'
-import {t,parseCSV} from './labkit.mjs?v=c77bdc12ec2592'
-import {numberInRange as bound} from './causal-data.mjs?v=c77bdc12ec2592'
-import {check} from './clinical-core.mjs?v=c77bdc12ec2592'
+import {runTemplate} from './r-runtime.mjs?v=4f315cf3fdc053'
+import {t,parseCSV} from './labkit.mjs?v=4f315cf3fdc053'
+import {numberInRange as bound} from './causal-data.mjs?v=4f315cf3fdc053'
+import {check} from './clinical-core.mjs?v=4f315cf3fdc053'
 
 const choice=(v,list)=>{if(!list.includes(v))throw Error('Invalid model configuration');return v}
 const prologue=o=>`options(digits=15, width=120)

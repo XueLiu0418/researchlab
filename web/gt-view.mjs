@@ -1,10 +1,10 @@
-import {t,h,table,field,select,zip,save} from './labkit.mjs?v=c77bdc12ec2592'
-import {control as b,flag,sources,hint} from './analysis-plate.mjs?v=c77bdc12ec2592'
-import {chartView,chartStyle,artExtras} from './clinical-art-controls.mjs?v=c77bdc12ec2592'
-import {figureGuide} from './figure-reading.mjs?v=c77bdc12ec2592'
-import {modes,tissues,tissueName,sourceFiles,title,srcURL,studyRefs,tang,portal} from './gt-core.mjs?v=c77bdc12ec2592'
-import {fmt,count,prob} from './bio-draw.mjs?v=c77bdc12ec2592'
-import {toCSV} from './bio-parse.mjs?v=c77bdc12ec2592'
+import {t,h,table,field,select,zip,save} from './labkit.mjs?v=4f315cf3fdc053'
+import {control as b,flag,sources,hint} from './analysis-plate.mjs?v=4f315cf3fdc053'
+import {chartView,chartStyle,artExtras} from './clinical-art-controls.mjs?v=4f315cf3fdc053'
+import {figureGuide} from './figure-reading.mjs?v=4f315cf3fdc053'
+import {modes,tissues,tissueName,sourceFiles,title,srcURL,studyRefs,tang,portal} from './gt-core.mjs?v=4f315cf3fdc053'
+import {fmt,count,prob} from './bio-draw.mjs?v=4f315cf3fdc053'
+import {toCSV} from './bio-parse.mjs?v=4f315cf3fdc053'
 const btn=(k,txt,attr='',main=false)=>b(k,txt,main,attr)
 export const tk=(mode)=>['atlas','iso'].includes(mode)
 export const selTissues=()=>tissues.map(x=>[x,tissueName(x)])

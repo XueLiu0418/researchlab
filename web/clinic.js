@@ -1,6 +1,6 @@
-import {t,h,n,field,area,select,items,save,styleSheet,listenWhileMounted,useButtons} from './labkit.mjs?v=c77bdc12ec2592'
-import {receive} from './handoffs.mjs?v=c77bdc12ec2592'
-import {activeCohort,setCohort,example,cohorts,readFile,roleKey,dictionaryPanel,dictChange,downloadDict,raiseTransfer} from './clinical-core.mjs?v=c77bdc12ec2592'
+import {t,h,n,field,area,select,items,save,styleSheet,listenWhileMounted,useButtons} from './labkit.mjs?v=4f315cf3fdc053'
+import {receive} from './handoffs.mjs?v=4f315cf3fdc053'
+import {activeCohort,setCohort,example,cohorts,readFile,roleKey,dictionaryPanel,dictChange,downloadDict,raiseTransfer} from './clinical-core.mjs?v=4f315cf3fdc053'
 
 const paths=()=>[
   {k:'prediction',tag:'01   /   PREDICTION',title:t('预测风险','Predict risk'),lead:t('哪些人更可能发生结局？','Who is likely to experience the outcome?'),desc:t('明确预测时点 → 训练与调参 → 校准、区分度及临床净获益。','Set a prediction time, train and tune, then assess calibration, discrimination and net benefit.'),tools:[
@@ -58,7 +58,7 @@ export async function mount(main,ctx){
  function render(){
  const routes=paths(),samples=cohorts()
  const shared=key=>c&&['causal','causalml','forest','mediation','trial','clpm','growth','trajectory','kmeans','benchmark','adjust','open/clinical','stack','deep','tuning','moe','open/advanced','open/stats','open/survival'].includes(key)
- root.innerHTML=`<div class="lx-head"><div><div class="lx-kicker">RESEARCHLAB　/　CLINICAL STUDIES</div><h1>${t('临床研究','Clinical studies')}</h1><p>${t('从研究问题出发，同一队列可用于不同分析。','Choose a question. Reuse the cohort and review roles for each analysis.')}</p></div><div class="lx-controls"><a href="#fabric" class="lx-button">${t('多源数据编织','Link data sources')} →</a><a href="#models/validate" class="lx-button">${t('独立验证','Validate models')}</a><a href="#registry" class="lx-button">${t('模型库','Model library')}</a><a href="#trained" class="lx-button">${t('训练记录','Training history')}</a><a href="#history" class="lx-button">${t('分析记录','History')}</a></div></div>
+ root.innerHTML=`<div class="lx-head"><div><div class="lx-kicker">RESEARCHLAB　/　CLINICAL STUDIES</div><h1>${t('临床研究','Clinical studies')}</h1><p>${t('从研究问题出发，同一队列可用于不同分析。','Choose a question. Reuse the cohort and review roles for each analysis.')}</p></div><div class="lx-controls"><a href="#harmonize" class="lx-button">${t('多中心预处理','Preprocessing')} →</a><a href="#baseline" class="lx-button">${t('基线特征表','Table 1')} →</a><a href="#fabric" class="lx-button">${t('多源数据编织','Link data sources')} →</a><a href="#models/validate" class="lx-button">${t('独立验证','Validate models')}</a><a href="#registry" class="lx-button">${t('模型库','Model library')}</a><a href="#trained" class="lx-button">${t('训练记录','Training history')}</a><a href="#history" class="lx-button">${t('分析记录','History')}</a></div></div>
  <section class="cl-cohort"><div class="cl-dataset"><div class="cl-data-icon"><svg viewBox="0 0 32 32" width="28" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="4" y="5" width="24" height="22" rx="3"/><path d="M4 12h24M4 19h24M12 12v15M21 12v15"/></svg></div><div><b>${c?h(samples[c.source]?.label||c.name):t('共享研究队列','Shared study cohort')}</b><small>${c?`${c.rows.length} ${t('行','rows')} · ${c.fields.length} ${t('列','fields')}　${c.hash.slice(0,8)}`:t('可直接选择下方工具试用，也可先导入数据。','Start with an example in any tool, or import a table.')}</small></div></div>
  <div class="lx-controls"><button data-act="show" aria-expanded="${show}">${c?t('检查变量','Review fields'):t('选择示例','Choose example')} ${show?'−':'＋'}</button><button class="lx-primary" data-act="import">${t('导入队列','Import cohort')} ↑</button><input type="file" accept=".csv,.txt,.tsv" hidden id="cl-open"/>${c?`<button data-act="clear">${t('清除队列','Clear cohort')}</button>`:''}</div></section>
  ${c?.lineage?`<div class="lx-info">${t('多源队列','Linked cohort')} · ${c.lineage.sources.length} ${t('个来源','sources')}　/　SHA-256　${h(c.lineage.csv_sha256.slice(0,14))}　<button type="button" data-act="lineage">${t('来源与映射','Source mapping')} ↓</button></div>`:''}
@@ -100,5 +100,5 @@ export async function mount(main,ctx){
    if(/\.xlsx$/i.test(seed.file.name))return sendXlsx(seed.file)
    await set(readFile(seed.file));if(c&&seed.question&&!notice){c.question=seed.question;render()}
  }
- function sendXlsx(file){import('./handoffs.mjs?v=c77bdc12ec2592').then(m=>m.sendTo('benchmark',{file}))}
+ function sendXlsx(file){import('./handoffs.mjs?v=4f315cf3fdc053').then(m=>m.sendTo('benchmark',{file}))}
 }

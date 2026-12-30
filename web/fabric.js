@@ -1,11 +1,12 @@
-import {h,t,select,field,table,save,zip,styleSheet,listenWhileMounted,useButtons} from './labkit.mjs?v=c77bdc12ec2592'
-import {control as b,flag,stats,hint,artSection,artPackage,artButtons,optionsChanged,sources} from './analysis-plate.mjs?v=c77bdc12ec2592'
-import {weave,conversions,sourceTable,saveRecipe,loadRecipe,dataBundle} from './fabric-engine.mjs?v=c77bdc12ec2592'
-import {fabricPlate,refs} from './fabric-figure.mjs?v=c77bdc12ec2592'
-import {fabricDemo} from './fabric-demo.mjs?v=c77bdc12ec2592'
-import {makeCohort,setCohort,roles} from './clinical-core.mjs?v=c77bdc12ec2592'
-import {sendTo} from './handoffs.mjs?v=c77bdc12ec2592'
-import {pct} from './figure-reading.mjs?v=c77bdc12ec2592'
+import {nav} from './cohort-data.mjs?v=4f315cf3fdc053'
+import {h,t,select,field,table,save,zip,styleSheet,listenWhileMounted,useButtons} from './labkit.mjs?v=4f315cf3fdc053'
+import {control as b,flag,stats,hint,artSection,artPackage,artButtons,optionsChanged,sources} from './analysis-plate.mjs?v=4f315cf3fdc053'
+import {weave,conversions,sourceTable,saveRecipe,loadRecipe,dataBundle} from './fabric-engine.mjs?v=4f315cf3fdc053'
+import {fabricPlate,refs} from './fabric-figure.mjs?v=4f315cf3fdc053'
+import {fabricDemo} from './fabric-demo.mjs?v=4f315cf3fdc053'
+import {makeCohort,setCohort,roles} from './clinical-core.mjs?v=4f315cf3fdc053'
+import {sendTo} from './handoffs.mjs?v=4f315cf3fdc053'
+import {pct} from './figure-reading.mjs?v=4f315cf3fdc053'
 const empty=t=>[['',t('未指定','Not specified')]]
 const kinds=()=>[['ehr','EHR'],['lis',t('检验','Laboratory')],['edc','EDC'],['omics',t('组学','Omics')],['imaging',t('影像','Imaging')],['path',t('病理','Pathology')],['follow',t('随访','Follow-up')],['other',t('其他','Other')]]
 const resolution=()=>[['unique',t('只接受唯一一行','Unique only')],['agree',t('重复值完全一致才合并','Require agreement')],['last',t('窗内最晚时间','Latest in window')],['first',t('窗内最早时间','Earliest in window')],['mean',t('窗内逐列取均值','Within-window means')]]
@@ -81,7 +82,7 @@ function qc(r,filter){
 }
 
 export async function mount(main,ctx){
- styleSheet();styleSheet('clinical-art')
+ styleSheet();styleSheet('clinical-art');styleSheet('cohort')
  const root=document.createElement('div')
  root.className='lx fg-lab';root.setAttribute('translate','no');main.replaceChildren(root)
  const $=s=>root.querySelector(s)
@@ -97,8 +98,9 @@ export async function mount(main,ctx){
  }
  function render(){
    const ok=tables.length>0,table=selected()
-   root.innerHTML=`<div class="lx-head"><div><div class="lx-kicker">RESEARCHLAB　 /　 DATA FABRIC</div><h1>${t('数据编织与血缘','Data fabric & lineage')}</h1><p>${t('从一张主表开始，把不同来源的测量按研究单位、时点和字段定义对齐。','Anchor the cohort, then align measurements by study key, time and field definition.')}</p></div>
+   root.innerHTML=`${nav('fabric')}<div class="lx-head"><div><div class="lx-kicker">RESEARCHLAB　 /　 DATA FABRIC</div><h1>${t('数据编织与血缘','Data fabric & lineage')}</h1><p>${t('从一张主表开始，把不同来源的测量按研究单位、时点和字段定义对齐。','Anchor the cohort, then align measurements by study key, time and field definition.')}</p></div>
     <div class="lx-controls"><a href="#prep">${t('单表整理','Data preparation')} →</a><a href="#clinic">${t('临床研究','Clinical studies')} →</a></div></div>
+   <div class="lx-panel ch-work"><div class="lx-between"><div><h2>${t('数据预处理','Cohort preprocessing')}</h2><p>${t('将不同中心或国家的同类队列纵向追加，统一变量、单位与时点，检查缺失，完成多重插补和基线表。','Append cohorts across sites and countries. Harmonise definitions, units and time, then impute and report baseline characteristics.')}</p></div><div class="lx-controls"><a class="lx-button lx-primary" href="#harmonize">${t('多中心对齐与插补','Harmonise and impute')} →</a><a class="lx-button" href="#baseline">${t('基线特征表','Table 1')} →</a></div></div></div>
    <section class="lx-panel fg-intake">
     <div class="lx-between"><h2>01　${t('数据来源','Data sources')}</h2>
     <div class="lx-controls">${b('add',ok&&!mode?t('追加表格','Add source'):t('导入表格','Import sources'),true)}${b('public',t('公开示例 · UCI','UCI example'))}${b('simulate',t('四表模拟','Four-table demo'))}</div></div>
@@ -133,7 +135,7 @@ export async function mount(main,ctx){
      <p>${t('核查包包含映射、源表与结果指纹、行号去向、字段异常、PROV-O 来源记录和图版。默认不放入数据表。来源备注与行号仍须妥善保存。','The audit package includes mappings, checksums, row dispositions, field flags, PROV-O lineage and figures. Tables are excluded by default. Keep row references and provenance notes private.')}</p>
      <div class="lx-controls">${b('audit',t('下载核查包','Audit ZIP'),true)}${b('jsonld','PROV-O ↓')}</div>
      <div class="fg-review">${flag('review',t('我已核对去标识、研究单位、时间窗、字段定义与冲突处理。','I checked de-identification, units of analysis, timing, field definitions and unresolved conflicts.'),review)}</div>
-     <div class="lx-controls" data-handoff>${b('cohort',t('送入临床研究','Use in clinical studies')+' →',true,disabled)}${b('stats',t('常规统计','Statistics')+' →',false,disabled)}${b('csv',t('导出结果 CSV','Linked CSV'),false,disabled)}${b('bundle',t('含结果表的完整包','Audit + data ZIP'),false,disabled)}</div></section>`
+     <div class="lx-controls" data-handoff>${b('prepData',t('预处理与插补','Preprocessing')+' →',false,disabled)}${b('describe',t('基线表','Table 1')+' →',false,disabled)}${b('cohort',t('送入临床研究','Use in clinical studies')+' →',true,disabled)}${b('stats',t('常规统计','Statistics')+' →',false,disabled)}${b('csv',t('导出结果 CSV','Linked CSV'),false,disabled)}${b('bundle',t('含结果表的完整包','Audit + data ZIP'),false,disabled)}</div></section>`
    paint()
  }
  async function run(){
@@ -238,6 +240,8 @@ export async function mount(main,ctx){
   config:async()=>save('ResearchLab-mapping.json',await saveRecipe(tables,options),'application/json'),
   demoCSV:()=>save('ResearchLab-linkage-sources.zip',zip(Object.fromEntries([...tables.map(s=>[s.label+'.csv',s.demoCSV]),['SOURCES.txt',desc()+'\n'+tables[0].config.origin+'\n'+tables[0].config.rights]])),'application/zip'),
   audit:()=>packaged(false),bundle:()=>packaged(true),jsonld:()=>save(name()+'.jsonld',JSON.stringify(result.graph,null,2),'application/ld+json'),
+  prepData:async()=>sendTo('harmonize',{text:(await authData()).str,name:readyName(),roles:Object.fromEntries(result.mapping.map(x=>[x.alias,x.role])),linked:true}),
+  describe:async()=>sendTo('baseline',{text:(await authData()).str,name:readyName(),roles:Object.fromEntries(result.mapping.map(x=>[x.alias,x.role]))}),
   csv:async()=>save(readyName(),(await authData()).str,'text/csv;charset=utf-8'),stats:toStats,cohort:toClinical
  })
  listenWhileMounted(root,render);listenWhileMounted(root,paint,'lab-palette')

@@ -1,7 +1,7 @@
-import {t,h,n,sha} from './labkit.mjs?v=c77bdc12ec2592'
-import {check,isnum,missing,roleKey,allKeys,makeCohort,requireReviewed} from './clinical-core.mjs?v=c77bdc12ec2592'
-import {mean,sum,variance,numberInRange as limit} from './causal-data.mjs?v=c77bdc12ec2592'
-import {runLongR} from './longitudinal-r.mjs?v=c77bdc12ec2592'
+import {t,h,n,sha} from './labkit.mjs?v=4f315cf3fdc053'
+import {check,isnum,missing,roleKey,allKeys,makeCohort,requireReviewed} from './clinical-core.mjs?v=4f315cf3fdc053'
+import {mean,sum,variance,numberInRange as limit} from './causal-data.mjs?v=4f315cf3fdc053'
+import {runLongR} from './longitudinal-r.mjs?v=4f315cf3fdc053'
 
 export const longMethods=()=>({
  clpm:[t('交叉滞后面板模型','Cross-lagged panels'),'CLPM · RI-CLPM',t('比较两个过程的双向滞后关联，拆分个体间差异和个体内波动。','Check reciprocal lags and separate between-person differences from within-person changes.')],

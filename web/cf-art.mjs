@@ -1,9 +1,9 @@
-import {axes,axisRange,box,ci,ciV,seq,trace,area,mark,seg,glyph,label,mid,end,muted,ink,mix,tip,tick,white,axis,light,cw,fmt,width,pigments,labels,lin,dotsColor,turns,shorten,placeLabels,ramp,frac,dash,shortnum,count} from './bio-draw.mjs?v=c77bdc12ec2592'
-import {singlePlate,figureKey,markLayer} from './paper-frame.mjs?v=c77bdc12ec2592'
-import {title,isDensity,isDistribution} from './cf-stats.mjs?v=c77bdc12ec2592'
-import {readNote} from './figure-reading.mjs?v=c77bdc12ec2592'
-import {extent} from './bio-parse.mjs?v=c77bdc12ec2592'
-import {cfURL,sourceCode} from './cf-adapter.mjs?v=c77bdc12ec2592'
+import {axes,axisRange,box,ci,ciV,seq,trace,area,mark,seg,glyph,label,mid,end,muted,ink,mix,tip,tick,white,axis,light,cw,fmt,width,pigments,labels,lin,dotsColor,turns,shorten,placeLabels,ramp,frac,dash,shortnum,count} from './bio-draw.mjs?v=4f315cf3fdc053'
+import {singlePlate,figureKey,markLayer} from './paper-frame.mjs?v=4f315cf3fdc053'
+import {title,isDensity,isDistribution} from './cf-stats.mjs?v=4f315cf3fdc053'
+import {readNote} from './figure-reading.mjs?v=4f315cf3fdc053'
+import {extent} from './bio-parse.mjs?v=4f315cf3fdc053'
+import {cfURL,sourceCode} from './cf-adapter.mjs?v=4f315cf3fdc053'
 const errName=(v,L)=>({none:L('仅均值','Mean only'),sd:'± SD',sem:'± SEM',ci:L('95% t 置信区间','95% t CI')})[v.error]
 export const lightFill=c=>mix(c,white,.73)
 const visible=(a,n)=>a.length<=n?a:seq(n).map(i=>a[Math.round(i*(a.length-1)/(n-1))])
@@ -219,7 +219,7 @@ function interpretation(s,L){
  const note=readNote(name,src+' · '+caption.replace(/。$/g,L('。','.')),read,conclusion,[limit,...alerts].join(' '))
  return {title:name,note,metrics,suffix,alerts,refs,sim:!!input.sim}
 }
-import {sample as publicSample} from './cf-stats.mjs?v=c77bdc12ec2592'
+import {sample as publicSample} from './cf-stats.mjs?v=4f315cf3fdc053'
 const sampleRef=k=>publicSample(k).ref
 export function cellFigure(s){
  const {kind:k,v,model:r}=s,C=pigments(v),L=labels(v)

@@ -1,10 +1,10 @@
-import {h,t,styleSheet,listenWhileMounted,useButtons,save,zip,slug} from './labkit.mjs?v=c77bdc12ec2592'
-import {control as b,artButtons,optionsChanged} from './analysis-plate.mjs?v=c77bdc12ec2592'
-import {modes,inputs,defaultOptions,queryNames,nameKey,analyze,goJob,overlapJob,heatJob,sourceFiles,tissues} from './gt-core.mjs?v=c77bdc12ec2592'
-import {top,canvas,sourcePane,localForm,form,browse,viewRows,csvOut,downloadResults,simulation,tk} from './gt-view.mjs?v=c77bdc12ec2592'
-import {gtFigure} from './gt-art.mjs?v=c77bdc12ec2592'
-import {receive,sendTo} from './handoffs.mjs?v=c77bdc12ec2592'
-import {toCSV,need} from './bio-parse.mjs?v=c77bdc12ec2592'
+import {h,t,styleSheet,listenWhileMounted,useButtons,save,zip,slug} from './labkit.mjs?v=4f315cf3fdc053'
+import {control as b,artButtons,optionsChanged} from './analysis-plate.mjs?v=4f315cf3fdc053'
+import {modes,inputs,defaultOptions,queryNames,nameKey,analyze,goJob,overlapJob,heatJob,sourceFiles,tissues} from './gt-core.mjs?v=4f315cf3fdc053'
+import {top,canvas,sourcePane,localForm,form,browse,viewRows,csvOut,downloadResults,simulation,tk} from './gt-view.mjs?v=4f315cf3fdc053'
+import {gtFigure} from './gt-art.mjs?v=4f315cf3fdc053'
+import {receive,sendTo} from './handoffs.mjs?v=4f315cf3fdc053'
+import {toCSV,need} from './bio-parse.mjs?v=4f315cf3fdc053'
 const lang=()=>t('zh','en')
 const saved=new Map()
 const initial=q=>/pQTL|顺式|变异/i.test(q)?'cis':/异构体|isoform|ENST\d/i.test(q)?'iso':/32|RNA|组织特异|表达图谱/i.test(q)?'atlas':'effect'
@@ -113,7 +113,7 @@ export async function mount(main,ctx){
    const id=++token
    stop();error('')
    progress(remote?t('正在核验公开矩阵…','Checking public matrices…'):t('对齐样本并拟合…','Aligning and fitting…'))
-   w=new Worker(new URL('./gt-fit.mjs?v=c77bdc12ec2592',import.meta.url),{type:'module'})
+   w=new Worker(new URL('./gt-fit.mjs?v=4f315cf3fdc053',import.meta.url),{type:'module'})
    const fail=msg=>{if(!active(id))return;stop();error(msg);progress(t('本次计算未成功，已有结果保持原样。','Refit failed. Any prior result is unchanged.'))}
    w.onerror=e=>fail(e.message||t('计算组件载入失败。','Worker could not load.'))
    w.onmessage=e=>{

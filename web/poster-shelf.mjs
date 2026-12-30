@@ -1,6 +1,6 @@
-import {t,h,save} from './labkit.mjs?v=c77bdc12ec2592'
-import {sourceURL} from './poster-editions.mjs?v=c77bdc12ec2592'
-import {siteCollection,deviceCollection,unpackCollection,onDevice,collectionLabel,collectionTitle,collectionName,collectionSize,variantOf,useFrame} from './poster-collection.mjs?v=c77bdc12ec2592'
+import {t,h,save} from './labkit.mjs?v=4f315cf3fdc053'
+import {sourceURL} from './poster-editions.mjs?v=4f315cf3fdc053'
+import {siteCollection,deviceCollection,unpackCollection,onDevice,collectionLabel,collectionTitle,collectionName,collectionSize,variantOf,useFrame} from './poster-collection.mjs?v=4f315cf3fdc053'
 let session=null
 const mime='application/vnd.openxmlformats-officedocument.presentationml.presentation'
 export function posterShelf({el,ctx,current,action,drop,activate,render,close,activeTab}){

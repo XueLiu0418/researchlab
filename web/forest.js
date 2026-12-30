@@ -1,2 +1,2 @@
-import {mount as clinic} from './causal.js?v=c77bdc12ec2592'
+import {mount as clinic} from './causal.js?v=4f315cf3fdc053'
 export async function mount(main,ctx){return clinic(main,ctx,'forest')}
