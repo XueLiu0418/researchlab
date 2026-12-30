@@ -1,8 +1,8 @@
-import {t,zip,save,utf8,csv,parseCSV,sha} from './labkit.mjs?v=70f782790b3a66'
-import {records,fileURL} from './biomed-art.mjs?v=70f782790b3a66'
-import {artPackage} from './analysis-plate.mjs?v=70f782790b3a66'
-import {sendTo} from './handoffs.mjs?v=70f782790b3a66'
-import {references} from './cell-plates.mjs?v=70f782790b3a66'
+import {t,zip,save,utf8,csv,parseCSV,sha} from './labkit.mjs?v=c77bdc12ec2592'
+import {records,fileURL} from './biomed-art.mjs?v=c77bdc12ec2592'
+import {artPackage} from './analysis-plate.mjs?v=c77bdc12ec2592'
+import {sendTo} from './handoffs.mjs?v=c77bdc12ec2592'
+import {references} from './cell-plates.mjs?v=c77bdc12ec2592'
 export const resource=n=>new URL('./samples/cells/'+n,import.meta.url)
 const local=async url=>{
  const req=await fetch(url)
@@ -61,7 +61,7 @@ export async function loadMatrix(ctx,files,initial){
  return {token,info,params,files,...pic}
 }
 const runGraph=(pca,options,report,onlyGraph=false)=>new Promise((resolve,reject)=>{
- const worker=new Worker(new URL('./cell-graph.mjs?v=70f782790b3a66',import.meta.url),{type:'module'})
+ const worker=new Worker(new URL('./cell-graph.mjs?v=c77bdc12ec2592',import.meta.url),{type:'module'})
  const close=()=>{window.removeEventListener('hashchange',stop);worker.terminate()}
  const stop=()=>{close();reject(Error(t('分群已中止。','Clustering cancelled.')))}
  window.addEventListener('hashchange',stop,{once:true})
@@ -123,7 +123,7 @@ export function exampleLayout(sp){
 }
 export async function replayFiles(ctx,r,fig,include,full){
  const q=await ctx.api('cells/files',{...baseRequest(r),full})
- const graphSource=await (await local(new URL('./cell-graph.mjs?v=70f782790b3a66',import.meta.url))).text()
+ const graphSource=await (await local(new URL('./cell-graph.mjs?v=c77bdc12ec2592',import.meta.url))).text()
  const config={params:r.params,ix:r.pca.ix,cluster:r.graph.labels,hashes:r.info.hashes,feature:r.feature,panels:r.panels,versions:r.table.versions,reviewed:r.reviewed,image_hash:r.image_digest||null,reference:r.projected?r.ref:null}
  const files={...artPackage(fig),'run.json':JSON.stringify(config),'cell_stats.py':q.code,'cell-graph.mjs':graphSource,
     'summary.json':JSON.stringify({info:r.info,groups:r.table.groups,signatures:r.table.matched,features:r.signal.features,spatial:r.signal.spatial,projection:r.projected?{condition:r.projected.condition,mean:r.projected.mean,n:r.projected.n,genes:r.projected.genes}:null},null,2),
@@ -134,7 +134,7 @@ export async function replayFiles(ctx,r,fig,include,full){
     'graph-result.json':JSON.stringify(r.graph),
     'vendor/cells.mjs':new Uint8Array(await (await local(new URL('./vendor/cells.mjs',import.meta.url))).arrayBuffer()),
     'vendor/NOTICES.txt':await (await local(new URL('./vendor/METHODS-NOTICES.txt',import.meta.url))).text(),
-    'replay.mjs':"import fs from 'node:fs';import {embed} from './cell-graph.mjs?v=70f782790b3a66';const read=n=>JSON.parse(fs.readFileSync(n,'utf8'));const graph=embed(read('graph-input.json'),read('run.json').params);fs.writeFileSync('replayed-graph.json',JSON.stringify(graph));console.log('Same group IDs',JSON.stringify(graph.labels)===JSON.stringify(read('graph-result.json').labels))",
+    'replay.mjs':"import fs from 'node:fs';import {embed} from './cell-graph.mjs?v=c77bdc12ec2592';const read=n=>JSON.parse(fs.readFileSync(n,'utf8'));const graph=embed(read('graph-input.json'),read('run.json').params);fs.writeFileSync('replayed-graph.json',JSON.stringify(graph));console.log('Same group IDs',JSON.stringify(graph.labels)===JSON.stringify(read('graph-result.json').labels))",
     'README.txt':t('本包含条码、逐点结果及可能的组织图像。分享前请去标识化。若未附输入，请按 run.json 中的 SHA-256 补齐 sources/matrix.bin、可选的 meta.bin 和 positions.bin。Python 用原分群复算标记与空间统计。Node 使用保存的邻接矩阵复算分群和嵌入。跨平台浮点与并列次序可能改变嵌入。','Includes barcodes, individual results and potentially tissue images. De-identify before sharing. If inputs are absent, restore sources/matrix.bin and optional meta.bin and positions.bin, checking run.json hashes. Python reruns tests given the recorded labels. Node recomputes partition and embedding from the saved neighbours. Floating-point and tie ordering can affect cross-platform embedding.')+
       '\n\npython cell_stats.py sources/matrix.bin run.json replay.json --directory sources\nnode replay.mjs\n\nCluster C1 = 0 in run.json. Log expression = log1p(10000 × raw count / full library). Top positive markers require detection ≥ 10%, z > 0 and positive log2 ratio of mean CP10K + 0.1. Two-sided, tie-corrected rank-sum tests, BH across all tested genes and clusters. Observation-level exploration only. Single-cell reference weights are not cell proportions. Library versions '+JSON.stringify(r.table.versions)+'\n'+references.map(d=>d.join(' ')).join('\n')}
  if(q.tests)files['all-tests.csv']=q.tests

@@ -177,5 +177,9 @@
   "独立队列验证": "Independent cohort validation",
   "固定模型、配对重抽样、分组校准与决策曲线": "Frozen models, paired bootstrap, calibration and net benefit",
   "临床网页计算器模板": "Clinical calculator templates",
-  "列线图、自然频数、情景对比、多结局、分步问答与 SHAP 解释": "Nomograms, natural frequencies, scenarios, endpoints, questionnaires and SHAP"
+  "列线图、自然频数、情景对比、多结局、分步问答与 SHAP 解释": "Nomograms, natural frequencies, scenarios, endpoints, questionnaires and SHAP",
+  "临床队列与基础研究": "Clinical cohorts & basic science",
+  "从人群随访到基因表达，选择适合研究问题的分析方法。": "Explore patient follow-up, gene expression and more.",
+  "导入数据或使用公开示例，生成图表与研究报告。": "Use your data or a public example to create figures and reports.",
+  "例如，比较不同中心的基线特征，或绘制差异基因火山图…": "Compare baseline characteristics by site, or plot differential gene expression…"
 }

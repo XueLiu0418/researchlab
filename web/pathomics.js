@@ -1,8 +1,8 @@
-import {h,t,n,field,select,table,zip,csv,save,slug,styleSheet,useButtons,listenWhileMounted} from './labkit.mjs?v=70f782790b3a66'
-import {control as b,flag,stats,hint,sources,artSection,artPackage,artButtons,optionsChanged} from './analysis-plate.mjs?v=70f782790b3a66'
-import {tissueFigure,pathSources} from './tissue-figure.mjs?v=70f782790b3a66'
-import {pct,dec,figureGuide,readNote} from './figure-reading.mjs?v=70f782790b3a66'
-import {decode,records} from './biomed-art.mjs?v=70f782790b3a66'
+import {h,t,n,field,select,table,zip,csv,save,slug,styleSheet,useButtons,listenWhileMounted} from './labkit.mjs?v=c77bdc12ec2592'
+import {control as b,flag,stats,hint,sources,artSection,artPackage,artButtons,optionsChanged} from './analysis-plate.mjs?v=c77bdc12ec2592'
+import {tissueFigure,pathSources} from './tissue-figure.mjs?v=c77bdc12ec2592'
+import {pct,dec,figureGuide,readNote} from './figure-reading.mjs?v=c77bdc12ec2592'
+import {decode,records} from './biomed-art.mjs?v=c77bdc12ec2592'
 
 const src=name=>new URL('./samples/path/'+name,import.meta.url).href
 const dataFiles=(tag)=>tag==='ihc'?{image:'ihc.png'}:{image:'bladder_he'+tag+'.png',reference:'bladder_inst'+tag+'.tif',exclude:'bladder_vague'+tag+'.png'}

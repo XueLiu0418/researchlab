@@ -1,5 +1,5 @@
-import {poseRead} from './research-reading.mjs?v=70f782790b3a66'
-import {researchPlots} from './plot-reading.mjs?v=70f782790b3a66'
+import {poseRead} from './research-reading.mjs?v=c77bdc12ec2592'
+import {researchPlots} from './plot-reading.mjs?v=c77bdc12ec2592'
 let libPromise
 function load3D(){
  if(!libPromise)libPromise=new Promise((resolve,reject)=>{

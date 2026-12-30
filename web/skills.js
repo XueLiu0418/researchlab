@@ -1,10 +1,10 @@
-import {h,t,english,field,area,parseCSV,save,table,styleSheet,listenWhileMounted,useButtons} from './labkit.mjs?v=70f782790b3a66'
-import {control as b,hint,sources} from './analysis-plate.mjs?v=70f782790b3a66'
-import {protocols} from './protocol-store.mjs?v=70f782790b3a66'
-import {withFigures} from './reading-visual.mjs?v=70f782790b3a66'
-import {makeWorkflow,compareRecords} from './skill-flows.mjs?v=70f782790b3a66'
-import {sendTo,packageFigure} from './handoffs.mjs?v=70f782790b3a66'
-import {dec} from './figure-reading.mjs?v=70f782790b3a66'
+import {h,t,english,field,area,parseCSV,save,table,styleSheet,listenWhileMounted,useButtons} from './labkit.mjs?v=c77bdc12ec2592'
+import {control as b,hint,sources} from './analysis-plate.mjs?v=c77bdc12ec2592'
+import {protocols} from './protocol-store.mjs?v=c77bdc12ec2592'
+import {withFigures} from './reading-visual.mjs?v=c77bdc12ec2592'
+import {makeWorkflow,compareRecords} from './skill-flows.mjs?v=c77bdc12ec2592'
+import {sendTo,packageFigure} from './handoffs.mjs?v=c77bdc12ec2592'
+import {dec} from './figure-reading.mjs?v=c77bdc12ec2592'
 const zipURL=new URL('./vendor/ResearchLab-Figure-Tools.zip',import.meta.url).href
 const example='key,source,reported\nGroup A / n,325,325\nGroup B / n,288,288\nEstimate,-0.1521,0.152\nLower,-0.2641,-0.264\nUpper,-0.0401,-0.04'
 export async function mount(main,ctx){
@@ -110,7 +110,7 @@ python review-check.py</pre>
    svg:()=>save(talk().key+'.svg',diagram.svg,'image/svg+xml'),
    pdf:async()=>{
       const f=diagram,key=talk().key
-      const {platePDF}=await import('./clinical-vector.mjs?v=70f782790b3a66')
+      const {platePDF}=await import('./clinical-vector.mjs?v=c77bdc12ec2592')
       save(key+'.pdf',await platePDF({title:f.title,svg:f.svg,caption:f.summary.caption,mm:183,height:183*263/1036,style:'journal'}),'application/pdf')
    },
    defaults:()=>{delete state.custom[customKey()];render()},

@@ -1,6 +1,6 @@
-import {t,h,save} from './labkit.mjs?v=70f782790b3a66'
-import {sourceURL} from './poster-editions.mjs?v=70f782790b3a66'
-import {siteCollection,deviceCollection,unpackCollection,onDevice,collectionLabel,collectionTitle,collectionSize,variantOf,useFrame} from './poster-collection.mjs?v=70f782790b3a66'
+import {t,h,save} from './labkit.mjs?v=c77bdc12ec2592'
+import {sourceURL} from './poster-editions.mjs?v=c77bdc12ec2592'
+import {siteCollection,deviceCollection,unpackCollection,onDevice,collectionLabel,collectionTitle,collectionName,collectionSize,variantOf,useFrame} from './poster-collection.mjs?v=c77bdc12ec2592'
 let session=null
 const mime='application/vnd.openxmlformats-officedocument.presentationml.presentation'
 export function posterShelf({el,ctx,current,action,drop,activate,render,close,activeTab}){
@@ -24,7 +24,7 @@ export function posterShelf({el,ctx,current,action,drop,activate,render,close,ac
       return `<div class="pd-card">
        <button type="button" data-act="useCanvas" data-v="${code}" title="${h(label)}" aria-label="${h(t('套用 ','Apply ')+label)}" aria-pressed="${used}">
         <span class="pd-card-preview"><img data-private-image="${code}" alt="${h(title)}"></span>
-        <span class="pd-card-name"><strong>${code.slice(0,2)}</strong><b>${h(t(item.zh,item.en))}</b></span>
+        <span class="pd-card-name"><strong>${code.slice(0,2)}</strong><b>${h(collectionName(item))}</b></span>
         ${big?`<small>${item.width} × ${item.height} mm · ${item.columns} ${t('栏','columns')}</small>`:''}
         ${used?'<span class="pd-card-current">✓</span>':''}
        </button>

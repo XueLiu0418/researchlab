@@ -1,5 +1,5 @@
-import {t,h,english,styleSheet,listenWhileMounted} from './labkit.mjs?v=70f782790b3a66'
-import {models,demo,liveLink,buildLink} from './calculators/samples.mjs?v=70f782790b3a66'
+import {t,h,english,styleSheet,listenWhileMounted} from './labkit.mjs?v=c77bdc12ec2592'
+import {models,demo,liveLink,buildLink} from './calculators/samples.mjs?v=c77bdc12ec2592'
 const topics=()=>[
  [t('列线图','Nomogram'),t('核对各项分数与总分，比较积分换算和模型直接预测。','Check points, total and agreement with direct prediction.'),'BMJ · TRIPOD+AI','https://www.bmj.com/content/385/bmj-2023-078378'],
  [t('概率简报','Probability report'),t('同页展示个体概率、预设阈值、开发样本范围和留出校准。','Review a single estimate, cut-off, input bounds and held-out calibration.'),'Circulation · PREVENT','https://professional.heart.org/en/guidelines-and-statements/prevent-calculator'],
@@ -27,13 +27,13 @@ export async function mount(main,ctx){
  styleSheet();styleSheet('calculators')
  main.innerHTML='<div class="lx rc-catalog" translate="no"></div>'
  const root=main.firstChild
- await import('./clinical/scoring.js?v=70f782790b3a66');await import('./clinical/figure.js?v=70f782790b3a66');await import('./clinical/attribution.js?v=70f782790b3a66');await import('./clinical/views.js?v=70f782790b3a66')
+ await import('./clinical/scoring.js?v=c77bdc12ec2592');await import('./clinical/figure.js?v=c77bdc12ec2592');await import('./clinical/attribution.js?v=c77bdc12ec2592');await import('./clinical/views.js?v=c77bdc12ec2592')
  let run=0
  async function render(){
    const id=++run,lang=english()
    const keys=Object.keys(models),data=topics()
    root.innerHTML=`<div class="rc-crumb"><a href="#clinic">${t('临床研究','Clinical research')}</a><span>/</span><a href="#nomogram">${t('计算器工作台','Calculator studio')}</a></div>
-    <div class="rc-intro"><div><h1>${t('临床网页计算器','Clinical calculator templates')}</h1><p>${t('选择一种呈现方式，先用示例试算，再换成自己的模型。','Explore a working example, then choose a fitted model of your own.')}</p></div><a class="rc-main" href="#nomogram">${t('制作计算器','Build a calculator')} →</a></div>
+    <div class="rc-intro"><div><h1>${t('临床网页计算器','Clinical calculator templates')}</h1><p>${t('选择一种呈现方式，先用示例试算，再换成自己的模型。','Explore a working example, then choose a fitted model of your own.')}</p></div><a class="rc-main" href="#nomogram">${t('制作计算器','Build a calculator')} <span aria-hidden="true">→</span></a></div>
     <div class="rc-guide">${t('七个示例基于 UCI Cleveland 的同期疾病标签。多结局示例使用模拟队列。文献链接说明设计参考，示例均不复刻原研究的风险方程。','Seven examples use a contemporaneous Cleveland label. The multi-endpoint example is simulated. References inform presentation. The original risk equations are not reproduced.')}</div>
     <div class="rc-shelf">${keys.map((k,j)=>{
       const [title,desc,src,url]=data[j]

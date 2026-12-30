@@ -1,4 +1,4 @@
-import {researchPlots} from './plot-reading.mjs?v=70f782790b3a66'
+import {researchPlots} from './plot-reading.mjs?v=c77bdc12ec2592'
 const fmt=v=>v==null?'—':v===0?'0':Math.abs(v)<1e-4||Math.abs(v)>1e5?v.toExponential(2):String(+v.toPrecision(5))
 const blue='#296b9d',rust='#b95032',green='#138373'
 const line=(x,y,name,color,dash='solid')=>({x,y,type:'scatter',mode:'lines',name,line:{color,width:2,dash}})

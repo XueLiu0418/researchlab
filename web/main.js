@@ -72,22 +72,17 @@ function datasetRows(){
  return `<div class="sheet">${Object.entries(agents).filter(([a])=>a!=='advanced').map(([a,d])=>`<div class="dataset row"><div class="dicon">${plate("database")}</div><div class="name"><strong>${d.sample}</strong><small>${d.label}</small></div><div class="count">${d.size}</div><div class="actions"><a href="${d.source}" target="_blank" rel="noreferrer">来源 ${ic('diag')}</a>${a==='rna'?'<a href="/api/sample/rna_meta.csv" download>分组表</a>':''}<a href="/api/sample/${a}.csv" download>${ic('down')} ${a==='rna'?'表达矩阵':'下载 CSV'}</a><button class="text" data-demo="${a}">使用示例</button></div></div>`).join('')}</div>`;
 }
 function home(){
- main.innerHTML=`<section class="hero"><div class="heroleft"><h1>ResearchLab</h1><h2>科研数据分析工作台</h2><p>输入研究问题，智能体会根据数据推荐分析方案。<br>核对参数后，即可生成图表与研究报告。</p>
- <div class="composer"><textarea id="prompt" maxlength="600" aria-label="研究问题" placeholder="例如，比较不同物种的体重差异，并画出各组的分布…">${e(prompt)}</textarea>
+ main.innerHTML=`<section class="hero"><div class="heroleft"><h1 class="rl-title" translate="no" aria-label="ResearchLab"><img src="/researchlab/web/research-wordmark.svg" alt="ResearchLab" width="691" height="104" decoding="sync"></h1><h2>临床队列与基础研究</h2><p>从人群随访到基因表达，选择适合研究问题的分析方法。<br>导入数据或使用公开示例，生成图表与研究报告。</p>
+ <div class="composer"><textarea id="prompt" maxlength="600" aria-label="研究问题" placeholder="例如，比较不同中心的基线特征，或绘制差异基因火山图…">${e(prompt)}</textarea>
  <div class="toolbar"><button id="import">${ic('upload')} <span class="truncate">${e(uploads.file?.name||'导入数据')}</span></button><select id="agent" aria-label="匹配智能体">${agentOptions(chosen)}</select>
- <button class="main" id="start">生成方案 ${ic('right')}</button></div></div><small class="localtip">未导入文件时，使用下方公开示例数据。</small></div><canvas id="wave" aria-hidden="true"></canvas></section>
+ <button class="main" id="start">生成方案 ${ic('right')}</button></div></div><small class="localtip">未导入文件时，使用下方公开示例数据。</small></div><picture id="wave" aria-hidden="true"><img src="/researchlab/web/cohort-helix.webp" alt="" width="1448" height="1086" decoding="async" fetchpriority="high"></picture></section>
  <div data-full-shortcuts></div><aside class="lab-callout"><svg viewBox="0 0 32 32" fill="none" width="29" height="29" stroke="currentColor" stroke-width="1.55"><rect x="3" y="5" width="26" height="19" rx="3"/><path d="M8 28h16M16 24v4M5 10h23m-17 7 3 3 7-7"/></svg><div><strong>在浏览器中分析</strong><span>关闭或刷新页面会释放本页数据，离开前请导出结果。</span></div><a href="#help">算法与运行说明</a></aside>
  <section class="section"><div class="line"><h2>分析智能体</h2><small>选择智能体，从公开示例开始</small></div>
  <div class="cards">${Object.entries(agents).slice(0,3).map(([a,d])=>`<button class="card ${a}" data-agent="${a}"><div class="cardvis">${plate(a)}${art(a)}</div><h2>${a==='clinical'?'临床研究':d.title}</h2><p>${a==='clinical'?'风险预测、关联分析、因果推断与目标试验模拟':d.summary}</p><span>${uploads.file?'使用导入数据':a==='clinical'?'选择研究路径':'打开示例方案'}</span><div class="go">${ic('right')}</div></button>`).join('')}</div></section>
  <section class="section"><div class="line"><h2>专题分析</h2><a href="#tools">全部工具</a></div>${toolGrid(true)}</section><section class="section"><div class="line"><h2>公开数据集</h2><small>下载表格可查看所需格式</small></div>${datasetRows()}</section>`;
- helix();bindCollection();
+ bindCollection();
  const quick=main.querySelector('[data-full-shortcuts]')
- import('/researchlab/web/lab-launch.mjs?v=70f782790b3a66').then(m=>m.launch(quick,extraRoutes)).catch(()=>{})
- const section=$('.hero');
- if(matchMedia('(hover:hover) and (prefers-reduced-motion:no-preference)').matches){
-   section.onpointermove=ev=>{const r=section.getBoundingClientRect();$('#wave').style.transform=`translate(${((ev.clientX-r.left)/r.width-.5)*12}px,${((ev.clientY-r.top)/r.height-.5)*10}px)`};
-   section.onpointerleave=()=>$('#wave').style.transform=''
- }
+ import('/researchlab/web/lab-launch.mjs?v=c77bdc12ec2592').then(m=>m.launch(quick,extraRoutes)).catch(()=>{})
  listen('#prompt',ev=>prompt=ev.target.value,'input');listen('#prompt',ev=>{if(ev.key==='Enter'&&!ev.isComposing&&!ev.shiftKey){ev.preventDefault();$('#start').click()}},'keydown');
  listen('#agent',ev=>{chosen=ev.target.value},'change');listen('#import',()=>importDialog(chosen));
  listen('#start',()=>{if(!uploads.file&&!prompt.trim()&&chosen==='auto')return warn('请描述研究问题、导入数据，或选择下方智能体。');begin(chosen,prompt.trim()||(!uploads.file&&agents[chosen]?.q)||'',uploads)});
@@ -113,13 +108,13 @@ function importDialog(a,previous){
  })
 }
 async function routeClinic(name,file,question){
- if(file){const {sendTo}=await import('/researchlab/web/handoffs.mjs?v=70f782790b3a66');sendTo(name,{file,question})}else go(name)
+ if(file){const {sendTo}=await import('/researchlab/web/handoffs.mjs?v=c77bdc12ec2592');sendTo(name,{file,question})}else go(name)
 }
 async function begin(a,q,files,prior=null){
  if(a==='auto'){
    const route=extraRoutes.find(x=>x[3].test(q));
-   if(route?.[0]==='models'){const {sendTo}=await import('/researchlab/web/handoffs.mjs?v=70f782790b3a66');sendTo('models',{file:files.file,question:q},false);return go('models/validate')}
-   if(route&&['biofig','cellfig','proteome'].includes(route[0])){const {sendTo}=await import('/researchlab/web/handoffs.mjs?v=70f782790b3a66');return sendTo(route[0],{file:files.file,question:q})}
+   if(route?.[0]==='models'){const {sendTo}=await import('/researchlab/web/handoffs.mjs?v=c77bdc12ec2592');sendTo('models',{file:files.file,question:q},false);return go('models/validate')}
+   if(route&&['biofig','cellfig','proteome','baseline','harmonize','roadmap','submission'].includes(route[0])){const {sendTo}=await import('/researchlab/web/handoffs.mjs?v=c77bdc12ec2592');return sendTo(route[0],{file:files.file,question:q})}
    if(route){if(['clinic','causal','forest','causalml','trial','benchmark','clpm','growth','trajectory','kmeans'].includes(route[0]))return routeClinic(route[0],files.file,q);go(route[0]);return}
  }
  if(a==='auto'&&files.file&&/表达谱|转录组|基因|rna|火山图/i.test(q)&&!files.meta)return importDialog('rna');
@@ -371,62 +366,6 @@ function paperDialog(r){
  }
  bind('[data-size]',b=>draw(+b.dataset.size));draw(r.agent==='stats'?89:183)
 }
-function helix(){
- const c=$('#wave');if(!c)return;
- c.width=1320;c.height=1008;
- const ctx=c.getContext('2d');if(!ctx){c.hidden=true;return}ctx.scale(2.4,2.4);
- const dot=(x,y,r,color)=>{ctx.beginPath();ctx.fillStyle=color;ctx.arc(x,y,r,0,Math.PI*2);ctx.fill()};
- const line=(x,y,u,v,width,color)=>{ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(u,v);ctx.strokeStyle=color;ctx.lineWidth=width;ctx.stroke()};
- let seed=796,rand=()=>((seed=seed*16807%2147483647)/2147483647);
- ctx.lineCap='round';
- for(let x=45;x<530;x+=15)for(let y=22;y<401;y+=15){
-   if(((x-270)/244)**2+((y-205)/190)**2<1.02)dot(x,y,.92,'#dde5f3')
- }
- for(let i=0;i<4;i++){
-   ctx.beginPath();ctx.setLineDash(i%2?[2,4]:[]);ctx.ellipse(283,204,180+i*21,120+i*19,-.51,0,Math.PI*2);ctx.lineWidth=.8;ctx.strokeStyle=i===3?'#d7dfee':'#e4eaf5';ctx.stroke()
- }
- ctx.setLineDash([]);
- for(let i=0;i<610;i++){
-   const t=rand()*6.28,x=rand()*rand(),u=-224+x*452,theta=1.3+u/43;
-   const a=Math.sin(theta+(i%2)*Math.PI)*(100+rand()*52),b=u+Math.cos(t)*rand()*80;
-   const X=280+b*.827+a*.563,Y=202-b*.563+a*.827;
-   if(Y>28&&Y<386&&X>30&&X<524)dot(X,Y,.7+rand()*1.5,i%2?'#a7b4dc8f':'#8193c870')
- }
- ctx.save();ctx.translate(278,205);ctx.rotate(-.61);
- function xy(u,side,off=0){
-   const t=(u+23)*Math.PI/128+side*Math.PI+off, amp=(65+8*Math.cos(u/95));
-   return [u+12*Math.cos(t),amp*Math.sin(t)+6*Math.sin(u/96),Math.cos(t)]
- }
- const col=(s,d,alpha)=>s?`rgba(${Math.round(98+d*14)},${Math.round(121+d*18)},209,${alpha})`:`rgba(${Math.round(54+d*12)},${Math.round(78+d*9)},188,${alpha})`;
- const fade=x=>Math.max(0,Math.min(1,(241-Math.abs(x))/58));
- for(let u=-224;u<226;u+=9){
-   const [x,y]=xy(u,0),[v,w]=xy(u,1);const m=(x+v)/2,n=(y+w)/2;
-   line(x,y,m,n,1.05,col(0,0,.4*fade(u)));line(m,n,v,w,1.05,col(1,0,.45*fade(u)));
-   dot(m,n,1.5,`rgba(101,115,150,${.38*fade(u)})`)
- }
- for(const front of [false,true])for(let s=0;s<2;s++){
-   for(let k=-10;k<=10;k++){
-     let prev;
-     for(let u=-236;u<=236;u+=2){
-       const [x,y,z]=xy(u,s,k*.019);const v=y+.43*k;
-       if(prev&&(z>=0)===front)line(prev[0],prev[1],x,v,k===0?1.7:.68,col(s,z,fade(u)*(k===0?.96:.52+.26*z)));
-       prev=[x,v]
-     }
-   }
-   for(let u=-224;u<226;u+=9){
-     const [x,y,z]=xy(u,s);
-     if((z>=0)!==front)continue;
-     dot(x,y,3.6+z*.9,`rgba(255,255,255,${fade(u)})`);
-     dot(x,y,2.7+z*.85,col(s,z,.92*fade(u)))
-   }
- }
- ctx.restore();
- for(const [x,y,col] of [[124,105,'#344db8'],[430,306,'#314184'],[120,339,'#314184'],[440,89,'#354ebb']]){
-   dot(x,y,6.2,'white');dot(x,y,3.3,col);ctx.beginPath();ctx.arc(x,y,8.6,0,6.29);ctx.lineWidth=.8;ctx.strokeStyle=col+'79';ctx.stroke()
- }
-}
-
-
 const extraRoutes=[
  ['calculators','临床网页计算器模板','列线图、自然频数、情景对比、多结局、分步问答与 SHAP 解释',/计算器模板|网页计算器|SHAP解释|SHAP图|多结局|分步问答|calculator template|shap\s*(value|plot|waterfall)|risk calculator/i],
  ['models','独立队列验证','固定模型、配对重抽样、分组校准与决策曲线',/模型外部验证|外部队列|独立队列|模型验证|外部验证|external.validation|independent.cohort|model.validation/i],
@@ -540,8 +479,8 @@ async function moduleView(name,id){
      main.innerHTML=back()+'<div class="box"><h2>'+e(extraRoutes.find(r=>r[0]===name)[1])+'</h2><p>新窗口打开，原页结果仍可查看。</p><a class="btn main" target="_blank" rel="noopener noreferrer" href="'+e(FullResearch.studio(name).href)+'">进入工具</a></div>';return
  }
  const cssKey=['forest','causalml','trial'].includes(name)?'causal':['clpm','trajectory','growth','kmeans'].includes(name)?'longitudinal':name
- if(!$('link[href="/researchlab/web/'+cssKey+'.css?v=70f782790b3a66"]')){const l=document.createElement('link');l.rel='stylesheet';l.href='/researchlab/web/'+cssKey+'.css?v=70f782790b3a66';if(name==='radiomics')l.id='radio-style';document.head.append(l)}
- const mod=await import('/researchlab/web/'+name+'.js?v=70f782790b3a66');
+ if(!$('link[href="/researchlab/web/'+cssKey+'.css?v=c77bdc12ec2592"]')){const l=document.createElement('link');l.rel='stylesheet';l.href='/researchlab/web/'+cssKey+'.css?v=c77bdc12ec2592';if(name==='radiomics')l.id='radio-style';document.head.append(l)}
+ const mod=await import('/researchlab/web/'+name+'.js?v=c77bdc12ec2592');
  if(id!==seq)return;
  main.innerHTML='';
  await mod.mount(main,{api,work,warn,e,ic,go,plot:getPlotly,takeEvidence:()=>evidenceQueue.slice(),takeMeta:()=>{const v=metaSeed;metaSeed=null;return v},sendMeta:(file,metric)=>{metaSeed={file,metric};go('meta')},attachEvidence:items=>{evidenceQueue=items.slice(0,20);if(activePlan&&!activePlan.key)warn('已带入证据，使用浏览器返回键回到方案。')},takePoster:()=>{const data=posterSeed;posterSeed=null;return data},table:dataTable,download:downloadBlob,analyze:(a,file,question='',lineage=null)=>{

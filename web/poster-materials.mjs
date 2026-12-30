@@ -1,7 +1,7 @@
 /* Local, design-only PPTX import. Relationships are resolved inside this ZIP.
    No slide text, filenames, pixels, OLE objects or external references enter the style pack. */
-import {t,sha} from './labkit.mjs?v=70f782790b3a66'
-import {xmlMap,first,tags} from './sheet-in.mjs?v=70f782790b3a66'
+import {t,sha} from './labkit.mjs?v=c77bdc12ec2592'
+import {xmlMap,first,tags} from './sheet-in.mjs?v=c77bdc12ec2592'
 import {unzipSync} from './vendor/research.mjs'
 const must=(q,a,b)=>{if(!q)throw Error(t(a,b))}
 const clamp=(n,a,b)=>Math.max(a,Math.min(b,n))
@@ -23,9 +23,9 @@ const child=(n,local)=>[...n?.children||[]].find(x=>x.localName===local)
 const attr=(n,k,other=0)=>n?.hasAttribute(k)?Number(n.getAttribute(k)):other
 
 const names={
- trial:['多中心研究','Multicentre cohort'],plates:['空间图谱','Spatial plates'],humanities:['人文医学','Medicine & society'],evidence:['证据简报','Evidence brief']
+ trial:['藏蓝三栏','Navy · 3 columns'],plates:['深蓝单栏','Blue · 1 column'],humanities:['梅紫双栏','Plum · 2 columns'],evidence:['蓝橙双栏','Blue & orange · 2 columns']
 }
-export const materialLabel=m=>names[m.id]?t(...names[m.id]):t('导入版式 ','Imported ')+m.id.slice(0,6).toUpperCase()+' · '+t('第 '+m.page+' 页','slide '+m.page)
+export const materialLabel=m=>names[m.id]?t(...names[m.id]):t('自定义'+m.cols.length+'栏','Custom · '+m.cols.length+' columns')+' · '+t('第 '+m.page+' 页','slide '+m.page)
 function validate(o){
  const ensure=val=>must(val,'版式包内容无效，请重新导入原 PPTX。','Invalid style pack. Reimport the original PPTX.')
  ensure(o&&typeof o==='object'&&typeof o.id==='string'&&(Object.hasOwn(names,o.id)||/^[0-9a-f]{16}$/.test(o.id)))

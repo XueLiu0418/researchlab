@@ -1,13 +1,13 @@
-import {catalogue,fetchPlate} from './poster-editions.mjs?v=70f782790b3a66'
+import {catalogue,fetchPlate} from './poster-editions.mjs?v=c77bdc12ec2592'
 export async function siteCollection(){
  const items=validateManifest(await catalogue())
  const selected=library(items,async k=>fetchPlate(k.split('/').at(-1).split('.')[0]),null,'edition')
  selected.preview=async code=>dataURI(await fetchPlate(code,true),'png')
  return selected
 }
-import {t,sha} from './labkit.mjs?v=70f782790b3a66'
+import {t,sha} from './labkit.mjs?v=c77bdc12ec2592'
 import {unzipSync,strFromU8} from './vendor/research.mjs'
-import {applyMaterial,verifyMaterial} from './poster-materials.mjs?v=70f782790b3a66'
+import {applyMaterial,verifyMaterial} from './poster-materials.mjs?v=c77bdc12ec2592'
 const unavailable=()=>Error(t('素材库读取失败，请选用完整的海报素材包。','Cannot open this library. Choose an intact poster collection.'))
 const check=o=>{if(!o)throw unavailable()}
 const within=(x,min,max)=>typeof x==='number'&&Number.isFinite(x)&&x>=min&&x<=max
@@ -37,7 +37,13 @@ export function validateFrame(o){
  check(allowed.filter(k=>!['more','event'].includes(k)).every(k=>seen.has(k)))
  return {code,zh,en,width,height,columns,base,accent,kind,header,dark,logoRight,checks:o.checks.slice(),panels}
 }
-export const collectionTitle=x=>x.code.slice(0,2)+' · '+t(x.zh,x.en)
+export function collectionName(x){
+ const n=+x.code.slice(0,2),c=x.columns
+ const colors=[null,['青蓝','Teal'],['湖蓝','Azure'],['蓝灰','Slate'],['粉蓝','Pastel'],['靛蓝','Indigo'],['淡紫','Violet']]
+ if(!colors[n])return t(x.zh,x.en)
+ return t(colors[n][0]+['','单','双','三','四'][c]+'栏',colors[n][1]+' · '+c+' columns')
+}
+export const collectionTitle=x=>collectionName(x)
 export const collectionSize=x=>x.code.split('-')[1]==='90'?'90 × 120 cm':'A0'
 export const collectionLabel=x=>[collectionTitle(x),collectionSize(x),x.width>x.height?t('横版','Landscape'):t('竖版','Portrait')].join(' · ')
 export const variantOf=o=>o.code.slice(3)

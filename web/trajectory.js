@@ -1,2 +1,2 @@
-import {longitudinal} from './longitudinal.js?v=70f782790b3a66'
+import {longitudinal} from './longitudinal.js?v=c77bdc12ec2592'
 export async function mount(main,ctx){return longitudinal(main,ctx,'trajectory')}

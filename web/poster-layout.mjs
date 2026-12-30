@@ -1,18 +1,18 @@
-import {frameLayout} from './poster-frame.mjs?v=70f782790b3a66'
-import {h,t,english} from './labkit.mjs?v=70f782790b3a66'
-import {rekey} from './figure-files.mjs?v=70f782790b3a66'
+import {frameLayout} from './poster-frame.mjs?v=c77bdc12ec2592'
+import {h,t,english} from './labkit.mjs?v=c77bdc12ec2592'
+import {rekey} from './figure-files.mjs?v=c77bdc12ec2592'
 import {QRCode} from './vendor/publisher.mjs'
 export const formats={A1:[594,841],A0:[841,1189],US:[914.4,1219.2],A2:[420,594],square:[900,900]}
 export const themes=[['folio','#134b60','#b84e30'],['ink','#26395d','#0a746f'],['gallery','#3e3642','#99425d'],['eclipse','#0d263a','#176e72'],['botany','#104e43','#94601e'],['editorial','#472437','#a83829'],['harbor','#154989','#006b69'],['slate','#242834','#3759a9']]
 export const themeNames=()=>[
- [t('医学期刊','Clinical journal'),t('主图居中，左右分栏叙述','Central figure with parallel text columns')],
- [t('会议焦点','Conference'),t('横幅题名，突出结论和比较','Title banner and outcome strip')],
- [t('组学图谱','Omics atlas'),t('并列图组，底部对照结果','Parallel figures with results across the foot')],
- [t('影像阅片','Imaging'),t('深色底，预留大幅影像位置','Dark surround and a wide image area')],
- [t('生命科学','Life sciences'),t('松绿色方法栏与独立结果区','Green methods column and separate results')],
- [t('医学人文','Editorial'),t('暖白纸面、衬线题名与双栏正文','Warm white paper, serif headings and two columns')],
- [t('发现优先','Finding first'),t('将最重要的一句话放大展示','An enlarged takeaway leads the narrative')],
- [t('循证综述','Evidence synthesis'),t('编号分节，强调方法与局限','Numbered sections emphasize methods and limits')]
+ [t('主图居中','Central figure'),t('左右分栏，围绕一幅主图展开','Flank the main figure with text')],
+ [t('横幅标题','Title banner'),t('标题通栏，单列主要结果','Full-width title with a dedicated results strip')],
+ [t('多图对照','Parallel figures'),t('图表并排，底部汇总结果','Compare panels above a results summary')],
+ [t('深色影像','Dark imaging'),t('深色画布，适合大幅影像','Dark surround for a wide image')],
+ [t('方法分栏','Methods column'),t('方法与结果分栏展示','Separate methods and results')],
+ [t('暖白双栏','Ivory columns'),t('暖白纸面，衬线标题','Warm white paper with serif headings')],
+ [t('结论置顶','Key finding'),t('放大核心结论，适合短时讲解','Lead with a single prominent finding')],
+ [t('编号分节','Numbered sections'),t('按顺序呈现方法、结果与局限','Guide readers through methods, results and limitations')]
 ]
 export const tone=(s,alpha=.9,color='#ffffff')=>'#'+[1,3,5].map(i=>Math.round((1-alpha)*parseInt(s.slice(i,i+2),16)+alpha*parseInt(color.slice(i,i+2),16)).toString(16).padStart(2,'0')).join('')
 export const contrast=s=>{

@@ -1,7 +1,7 @@
-import {newLongPlate} from './longitudinal-plates.mjs?v=70f782790b3a66'
-import {h,t,n,svgText as text,svgLine as line,svgFrame,palette} from './labkit.mjs?v=70f782790b3a66'
-import {xy,interval,matrix,manuscript,short,frame,domain,scale,nice,path,tick,dot} from './atlas-chart.mjs?v=70f782790b3a66'
-import {mean,variance,sum,quantile} from './causal-data.mjs?v=70f782790b3a66'
+import {newLongPlate} from './longitudinal-plates.mjs?v=c77bdc12ec2592'
+import {h,t,n,svgText as text,svgLine as line,svgFrame,palette} from './labkit.mjs?v=c77bdc12ec2592'
+import {xy,interval,matrix,manuscript,short,frame,domain,scale,nice,path,tick,dot} from './atlas-chart.mjs?v=c77bdc12ec2592'
+import {mean,variance,sum,quantile} from './causal-data.mjs?v=c77bdc12ec2592'
 
 export const kindName=k=>({gaussian:t('高斯 GBTM','Gaussian GBTM'),mixed:t('随机截距混合','Random-intercept mixture'),logit:t('二元 GBTM','Binary GBTM'),flex:'R · flexmix',kmeans:'K-Means'}[k]||String(k))
 export const setName=s=>kindName(s.source||s.kind)

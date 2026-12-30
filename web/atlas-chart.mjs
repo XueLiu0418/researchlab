@@ -1,5 +1,5 @@
 // Manuscript-ready, fixed physical scales. Every panel is 89 mm wide at 2 canvas units/pt.
-import {svgFrame,svgText as text,svgLine as line,palette,h,t} from './labkit.mjs?v=70f782790b3a66'
+import {svgFrame,svgText as text,svgLine as line,palette,h,t} from './labkit.mjs?v=c77bdc12ec2592'
 export const W=504,H=384
 export const c0='#223544',muted='#677987',soft='#c4cfd4'
 export const short=(s,n=22)=>{s=String(s??'');if(!s)return '';const ar=[...s];let k=0,v='';for(const c of ar){k+=c.codePointAt(0)>255?1.8:1;if(k>n)return v+'…';v+=c}return v}

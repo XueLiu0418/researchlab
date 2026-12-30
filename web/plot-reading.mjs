@@ -1,5 +1,5 @@
-import {locale,dec as f,pct,extent,describe,finite,direction,interval,readNote as note,figureGuide} from './figure-reading.mjs?v=70f782790b3a66'
-import {after,predictiveNotes} from './prediction-reading.mjs?v=70f782790b3a66'
+import {locale,dec as f,pct,extent,describe,finite,direction,interval,readNote as note,figureGuide} from './figure-reading.mjs?v=c77bdc12ec2592'
+import {after,predictiveNotes} from './prediction-reading.mjs?v=c77bdc12ec2592'
 const word=s=>String(s??'').replace(/<[^>]+>/g,' ').replaceAll('&lt;','<').replaceAll('&gt;','>').replaceAll('&amp;','&').slice(0,180).trim()
 const tr=q=>globalThis.LabLang?.t?.(String(q??''))||String(q??'')
 const langtext=s=>tr(word(s))
@@ -23,7 +23,7 @@ function correlation(z,diag=false){
  }
  return best.sort((a,b)=>Math.abs(b[1])-Math.abs(a[1]))
 }
-import {primaryReading} from './primary-reading.mjs?v=70f782790b3a66'
+import {primaryReading} from './primary-reading.mjs?v=c77bdc12ec2592'
 function fromModel(t,id,data,context,layout){
  const z=data[0],risk=t('判读限于该评估集，外部表现需要独立数据验证。','These results are specific to the evaluation cohort. Validate on independent data.')
  const gen=t('图示关联可能受选择、混杂和测量误差影响。不能单独支持因果结论。','Selection, confounding and measurement error can influence the pattern. It cannot establish causation.')
@@ -178,7 +178,7 @@ export function mapNote(el,d,layer,lisa,rate,title){
     t('空间结果依赖边界、邻接规则与缺失地区。地区差异不能推断个人风险。','Boundaries, adjacency and missing regions matter. Area-level results cannot establish individual risk.'),found.slice(0,30)))
  })
 }
-import {livePlot} from './reading-visual.mjs?v=70f782790b3a66'
+import {livePlot} from './reading-visual.mjs?v=c77bdc12ec2592'
 const cache=new WeakMap()
 function remember(el,render,node=el){
  if(!el)return
