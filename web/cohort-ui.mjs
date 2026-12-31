@@ -1,5 +1,5 @@
-import {t,h,items,styleSheet} from './labkit.mjs?v=177c2bbdd63b0f'
-import {nav} from './cohort-data.mjs?v=177c2bbdd63b0f'
+import {t,h,items,styleSheet} from './labkit.mjs?v=2828c03623818f'
+import {nav} from './cohort-data.mjs?v=2828c03623818f'
 export const no=(v)=>v?' disabled':''
 export const coord=(k,i)=>i==null?'':' data-row="'+i+'"'
 export function picker(name,label,choices,value,attr=''){

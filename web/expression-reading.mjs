@@ -1,5 +1,5 @@
-import {locale,dec as f,pct,extent,describe,finite,readNote as note,figureGuide} from './figure-reading.mjs?v=177c2bbdd63b0f'
-import {withFigures} from './reading-visual.mjs?v=177c2bbdd63b0f'
+import {locale,dec as f,pct,extent,describe,finite,readNote as note,figureGuide} from './figure-reading.mjs?v=2828c03623818f'
+import {withFigures} from './reading-visual.mjs?v=2828c03623818f'
 export function expressionGuide(a,k,names,flags=[],values=[],visual=null){
  const t=locale(),o=a.o,d=a.d,ct=o.mode==='counts',rows=a.all_results,N=rows.length
  const qc=a.sample_qc,top=rows.find(q=>finite(q.FDR)),gene=q=>d.genes[q.id-1]

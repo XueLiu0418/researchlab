@@ -1,6 +1,6 @@
-import {labels,plate,colors,short,box,seg,ink,muted,glyph,mid,end,trace,tip,light,mark,mix,fmt,white,seq} from './clinical-art.mjs?v=177c2bbdd63b0f'
-import {attachNotes} from './analysis-plate.mjs?v=177c2bbdd63b0f'
-import {unique,avg,absent} from './cohort-data.mjs?v=177c2bbdd63b0f'
+import {labels,plate,colors,short,box,seg,ink,muted,glyph,mid,end,trace,tip,light,mark,mix,fmt,white,seq} from './clinical-art.mjs?v=2828c03623818f'
+import {attachNotes} from './analysis-plate.mjs?v=2828c03623818f'
+import {unique,avg,absent} from './cohort-data.mjs?v=2828c03623818f'
 export const baselineRefs=[['CONSORT 2025','https://www.bmj.com/content/389/bmj-2024-081124'],['STROBE · 14','https://doi.org/10.1371/journal.pmed.0040296'],['gtsummary','https://www.danieldsjoberg.com/gtsummary/reference/tbl_summary.html'],['cobalt','https://ngreifer.github.io/cobalt/articles/faq.html'],['MLHC · modality missingness','https://proceedings.mlr.press/v219/lee23a.html']]
 export const miRefs=[['Maelstrom · IJE','https://pmc.ncbi.nlm.nih.gov/articles/PMC5407152/'],['OHDSI DQD','https://ohdsi.github.io/DataQualityDashboard/articles/CheckTypeDescriptions.html'],['TARMOS','https://pmc.ncbi.nlm.nih.gov/articles/PMC8168830/'],['MICE · PMM','https://amices.org/mice/reference/mice.impute.pmm.html'],['Random forest MI · AJE','https://pubmed.ncbi.nlm.nih.gov/24589914/'],['miceforest','https://github.com/AnotherSamWilson/miceforest'],['Rubin · pooling','https://amices.org/mice/reference/pool.scalar.html'],['Clinical prediction · BMJ','https://www.bmj.com/content/386/bmj-2023-078276']]
 const fixed=(v,d=2)=>Number.isFinite(v)?v.toFixed(d):'—'

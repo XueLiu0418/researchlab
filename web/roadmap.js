@@ -1,9 +1,9 @@
-import {english,t,h,items,sha,styleSheet,useButtons,listenWhileMounted,save,slug} from './labkit.mjs?v=177c2bbdd63b0f'
-import {receive,sendTo,packageFigure} from './handoffs.mjs?v=177c2bbdd63b0f'
-import {formats,abstractLayouts,mapLayouts,studies,themes,example,buildStudy,reviewStudy,routes} from './roadmap-plan.mjs?v=177c2bbdd63b0f'
-import {routeScene,drawScene} from './roadmap-art.mjs?v=177c2bbdd63b0f'
-import {manuscript} from './manuscript-reader.mjs?v=177c2bbdd63b0f'
-import {loadPanel} from './figure-files.mjs?v=177c2bbdd63b0f'
+import {english,t,h,items,sha,styleSheet,useButtons,listenWhileMounted,save,slug} from './labkit.mjs?v=2828c03623818f'
+import {receive,sendTo,packageFigure} from './handoffs.mjs?v=2828c03623818f'
+import {formats,abstractLayouts,mapLayouts,studies,themes,example,buildStudy,reviewStudy,routes} from './roadmap-plan.mjs?v=2828c03623818f'
+import {routeScene,drawScene} from './roadmap-art.mjs?v=2828c03623818f'
+import {manuscript} from './manuscript-reader.mjs?v=2828c03623818f'
+import {loadPanel} from './figure-files.mjs?v=2828c03623818f'
 
 let memory
 const isAbstract=p=>abstractLayouts.includes(p.layout)
@@ -47,6 +47,10 @@ export async function mount(main,ctx){
  styleSheet()
  const incoming=receive('roadmap')
  let abs=location.hash.split('/')[1]==='abstract'||incoming?.mode==='abstract'||intentAbstract(incoming?.question)
+ if(!abs&&location.hash.split('/')[1]!=='free'){
+    const {mountOriginals}=await import('./route-studio.mjs?v=2828c03623818f')
+    return mountOriginals(main,ctx,incoming)
+ }
  let state,body='',tab='source',stage=0,chosen='',zoom=100,scene,checks,typing='',lastError='',kind='auto',direct=true,src=null,loading=false
  const undo=[],redo=[]
  main.innerHTML=`<section class="rm-lab" translate="no"><div class="rm-empty">${t('正在准备图稿…','Preparing the figure…')}</div></section>`
@@ -60,7 +64,7 @@ export async function mount(main,ctx){
    redo.length=0
  }
  function modeTo(value){
-   const newHash='#roadmap'+(value?'/abstract':'')
+   const newHash='#roadmap'+(value?'/abstract':'/free')
    if(location.hash!==newHash&&/^#roadmap(?:\/|$)/.test(location.hash))history.replaceState(history.state,'',newHash)
    abs=value
    state.layout=value?state.abstract:state.map
@@ -90,6 +94,13 @@ export async function mount(main,ctx){
     tab=abs?'story':'edit'
  }
  async function handoff(a){
+    if(a.diagramSession){
+       const {study,input,raw}=a.diagramSession
+       const q=stateCopy(study);q.layout=abs?q.abstract:q.map
+       install(q,raw||'',input||null,false)
+       tab=abs?'story':'edit'
+       return
+    }
     const fig=a.file&&/\.(png|jpe?g|svg)$/i.test(a.file.name)
     if(a.file&&!fig){
        if(/\.(zip|json)$/i.test(a.file.name))return await open(a.file)
@@ -105,7 +116,7 @@ export async function mount(main,ctx){
  }
  async function open(file){
    if(file.size>60*1024*1024)throw Error(t('工程包超过 60 MB。','Project exceeds 60 MB.'))
-   const {restoreBundle}=await import('./roadmap-export.mjs?v=177c2bbdd63b0f')
+   const {restoreBundle}=await import('./roadmap-export.mjs?v=2828c03623818f')
    const data=await restoreBundle(new Uint8Array(await file.arrayBuffer()))
    install(data,'',null)
    tab=abs?'story':'edit'
@@ -226,7 +237,7 @@ export async function mount(main,ctx){
     el.innerHTML=`<header class="rm-top"><div><div class="rm-path"><a href="#tools">${t('工具库','Tools')}</a><span>/</span><a href="#poster">${t('海报设计室','Poster studio')}</a></div><h1>${t('技术路线与图形摘要','Study diagrams')}</h1></div>
     <div class="rm-actions rm-files">${inputLabel('open',t('打开工程','Open project'),'.zip,.json')}${button('export',t('保存工程','Save project'),'zip')}${button('export',t('可编辑 PPTX','Editable PPTX'),'pptx','rm-main')}</div></header>
     <div class="rm-errorline" role="alert" ${lastError?'':'hidden'}>${h(lastError)}</div>
-    <div class="rm-switch"><div class="rm-mode">${button('mode',t('技术路线图','Study roadmap'),'map','',picked(!abs))}${button('mode',t('图形摘要','Graphical abstract'),'abstract','',picked(abs))}</div><div class="rm-actions rm-exchanges">${button('handoff',t('组图编辑','Figure studio')+' ↗','figstudio','rm-link')}${button('handoff',t('期刊适配','Journal prep')+' ↗','submission','rm-link')}${button('handoff',t('放入海报','Send to poster')+' ↗','poster','rm-link')}</div></div>
+    <div class="rm-switch"><div class="rm-mode">${button('originals',t('原版模板','Templates'))}${button('mode',t('自由编排','Free layout'),'map','',picked(!abs))}${button('mode',t('图形摘要','Graphical abstract'),'abstract','',picked(abs))}</div><div class="rm-actions rm-exchanges">${button('handoff',t('组图编辑','Figure studio')+' ↗','figstudio','rm-link')}${button('handoff',t('期刊适配','Journal prep')+' ↗','submission','rm-link')}${button('handoff',t('放入海报','Send to poster')+' ↗','poster','rm-link')}</div></div>
     <div class="rm-work"><aside><div id="rmTabs"></div><div id="rmInspector"></div></aside>
     <section class="rm-view"><div class="rm-layouts ${abs?'rm-three':''}">${(abs?abstractLayouts:mapLayouts).map(k=>button('layout',icon(k)+'<span>'+formatName(k)+'</span>',k,'',picked(k===state.layout))).join('')}</div>
     <div class="rm-strip"><div class="rm-actions">${button('undo','↶','','rm-icon','title="'+t('撤销','Undo')+'" aria-label="'+t('撤销','Undo')+'"')}${button('redo','↷','','rm-icon','title="'+t('重做','Redo')+'" aria-label="'+t('重做','Redo')+'"')}<span id="rmOrigin"></span></div><div class="rm-actions">${button('zoom','−','-15','rm-icon','aria-label="'+t('缩小','Zoom out')+'"')}<button data-act="zoom" data-v="0" id="rmZoom" aria-label="${t('适合宽度','Fit width')}"></button>${button('zoom','+','15','rm-icon','aria-label="'+t('放大','Zoom in')+'"')}${button('full',t('放大预览','Preview'),'','rm-small')}</div></div>
@@ -338,7 +349,7 @@ export async function mount(main,ctx){
    ev.preventDefault();ev.shiftKey?restore(redo,undo):restore(undo,redo)
  })
  const performExport=async fmt=>{
-    const io=await import('./roadmap-export.mjs?v=177c2bbdd63b0f')
+    const io=await import('./roadmap-export.mjs?v=2828c03623818f')
     const filename=slug(state.title||'ResearchLab')+'-'+state.layout
     const formats={pptx:['pptx','application/vnd.openxmlformats-officedocument.presentationml.presentation',io.drawingPptx],drawio:['drawio','application/xml',io.drawingXml],pdf:['pdf','application/pdf',io.drawingPdf],zip:['zip','application/zip',io.projectBundle],svg:['svg','image/svg+xml',io.drawingSvg],png:['png','image/png',io.drawingPng],png600:['png','image/png',(v,sc)=>io.drawingPng(v,sc,600)]}
     const [suffix,type,method]=formats[fmt]
@@ -360,6 +371,7 @@ export async function mount(main,ctx){
     render();scrollArt()
  }
  useButtons(el,ctx,{
+    originals:()=>{sendTo('roadmap',{diagramSession:{study:stateCopy(state),input:src,raw:body}},false);location.hash='#roadmap'},
     mode:btn=>{
        const q=btn.dataset.v==='abstract'
        if(q===abs)return
@@ -407,7 +419,7 @@ export async function mount(main,ctx){
     close:()=>$('dialog').close(),
     export:btn=>run(()=>performExport(btn.dataset.v)),
     handoff:btn=>run(async()=>{
-       const {drawingSvg}=await import('./roadmap-export.mjs?v=177c2bbdd63b0f')
+       const {drawingSvg}=await import('./roadmap-export.mjs?v=2828c03623818f')
        const figure=packageFigure(drawingSvg(state,scene),state.title,state.source.name,'',scene.description)
        const key=btn.dataset.v
        if(key==='poster')sendTo('poster',{...figure,project:{title:state.title,...Object.fromEntries(Object.entries(state.content).filter(([k,v])=>k!=='population'&&v))}})

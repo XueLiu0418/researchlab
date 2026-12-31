@@ -1,5 +1,5 @@
 // Local study planner. Stages are proposals unless a matching source locator or manual edit is present.
-import {structuredExcerpt,doiOf} from './manuscript-reader.mjs?v=177c2bbdd63b0f'
+import {structuredExcerpt,doiOf} from './manuscript-reader.mjs?v=2828c03623818f'
 export const formats={
  flow:['分支与汇合','Fork and join'],spine:['阶段主轴','Stage spine'],matrix:['目标与方法','Study matrix'],lanes:['并行研究线','Parallel workstreams'],levels:['分层递进','Layered workflow'],timeline:['横向时间轴','Timeline'],
  journal:['结构式摘要','Structured abstract'],horizontal:['横向摘要','Wide abstract'],focus:['主图与结论','Figure-led abstract']

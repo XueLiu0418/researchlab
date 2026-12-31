@@ -1,8 +1,8 @@
 // Table 1. One row per participant unless explicitly labelled as records.
 // SMD denominators stay fixed to pooled unweighted baseline SDs. With >2 groups report the largest absolute pairwise contrast.
-import {t} from './labkit.mjs?v=177c2bbdd63b0f'
-import {absent,avg,number,ok,sorted,unique,var1,displayField,sourceCredit} from './cohort-data.mjs?v=177c2bbdd63b0f'
-import {pool} from './imputation.mjs?v=177c2bbdd63b0f'
+import {t} from './labkit.mjs?v=2828c03623818f'
+import {absent,avg,number,ok,sorted,unique,var1,displayField,sourceCredit} from './cohort-data.mjs?v=2828c03623818f'
+import {pool} from './imputation.mjs?v=2828c03623818f'
 import {jStat} from './vendor/research.mjs'
 const valid=Number.isFinite, sum=x=>x.reduce((a,b)=>a+b,0)
 const sq=a=>a*a,meanOf=vs=>vs.length&&vs.every(valid)?avg(vs):null

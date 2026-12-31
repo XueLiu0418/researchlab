@@ -1,5 +1,5 @@
 import {loadPyodide} from './runtime/py/pyodide.mjs'
-import './web/clinical/scoring.js?v=177c2bbdd63b0f'
+import './web/clinical/scoring.js?v=2828c03623818f'
 const node=typeof process!=='undefined' && !!process.versions?.node
 const directory=new URL('./runtime/py/',import.meta.url)
 const cache=new Map()
@@ -22,7 +22,7 @@ function once(name,fn){
 }
 function install(name,dir='/research'){
  return once(name,async()=>{
-   const b=await read('./runtime/'+name+'.zip?v=177c2bbdd63b0f')
+   const b=await read('./runtime/'+name+'.zip?v=2828c03623818f')
    python.unpackArchive(b,'zip',{extractDir:dir})
    python.runPython('import importlib;importlib.invalidate_caches()')
  })

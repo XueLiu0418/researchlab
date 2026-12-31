@@ -1,4 +1,4 @@
-import {researchPlots} from './plot-reading.mjs?v=177c2bbdd63b0f'
+import {researchPlots} from './plot-reading.mjs?v=2828c03623818f'
 export async function mount(main,ctx){
  const {work,api,e,ic,warn,plot,download,analyze}=ctx;
  const dom=document.createElement('div');dom.className='mmLab';main.replaceChildren(dom);

@@ -1,6 +1,6 @@
-import {box,glyph,mid,end,seg,mark,tip,colors,labels,plate,short,muted,light,ink,white,wash} from './clinical-art.mjs?v=177c2bbdd63b0f'
-import {dec,pct,readNote} from './figure-reading.mjs?v=177c2bbdd63b0f'
-import {attachNotes} from './analysis-plate.mjs?v=177c2bbdd63b0f'
+import {box,glyph,mid,end,seg,mark,tip,colors,labels,plate,short,muted,light,ink,white,wash} from './clinical-art.mjs?v=2828c03623818f'
+import {dec,pct,readNote} from './figure-reading.mjs?v=2828c03623818f'
+import {attachNotes} from './analysis-plate.mjs?v=2828c03623818f'
 
 export const refs=[
  ['RECORD · PLOS Medicine','https://journals.plos.org/plosmedicine/article?id=10.1371/journal.pmed.1001885'],

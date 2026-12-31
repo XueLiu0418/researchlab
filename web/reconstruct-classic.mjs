@@ -1,5 +1,5 @@
-import {surfaceReading,sliceReading} from './view-readings.mjs?v=177c2bbdd63b0f'
-import {after} from './prediction-reading.mjs?v=177c2bbdd63b0f'
+import {surfaceReading,sliceReading} from './view-readings.mjs?v=2828c03623818f'
+import {after} from './prediction-reading.mjs?v=2828c03623818f'
 // Tracking the original voxel-grid indices preserves registration on export.
 export async function mount(main,ctx){
  const {api,e,ic,work,warn,download}=ctx;
@@ -153,7 +153,7 @@ export async function mount(main,ctx){
    if(kind==='radiomics'){
      const image=await fetchPart('image'),mask=await fetchPart('mask');
      if(image.size+mask.size>50*1024**2)return warn('导出文件大于 50 MB，请先下载掩膜并使用原始压缩影像导入。');
-     const mod=await import('./radiomics.js?v=177c2bbdd63b0f');
+     const mod=await import('./radiomics.js?v=2828c03623818f');
      mod.receive([new File([image],'case_image.nii.gz'),new File([mask],'case_mask.nii.gz')]);ctx.go('radiomics');return;
    }
    download(await fetchPart(kind),{mask:'case_mask.nii.gz',stl:'surface_RAS.stl',slicer:'Slicer_ROI.zip'}[kind]);

@@ -1,7 +1,7 @@
 // Data go from the active tab into numeric arrays. Only published, hash-pinned examples are fetched.
-import {t,sha} from './labkit.mjs?v=177c2bbdd63b0f'
+import {t,sha} from './labkit.mjs?v=2828c03623818f'
 import {Papa,unzipSync,strFromU8} from './vendor/research.mjs'
-import {publicArchives} from './bio-resources.mjs?v=177c2bbdd63b0f'
+import {publicArchives} from './bio-resources.mjs?v=2828c03623818f'
 
 export const types=['volcano','heat','go','kegg','venn','roc','violin','chord']
 export const typeName=(k,L=t)=>({

@@ -1,7 +1,7 @@
 // Non-destructive research drawer. Never navigate away from a running model.
-import {t,h,styleSheet} from './labkit.mjs?v=177c2bbdd63b0f'
-import {current,auditRecord,checkset,label} from './protocol-store.mjs?v=177c2bbdd63b0f'
-import {moduleLabels} from './module-labels.mjs?v=177c2bbdd63b0f'
+import {t,h,styleSheet} from './labkit.mjs?v=2828c03623818f'
+import {current,auditRecord,checkset,label} from './protocol-store.mjs?v=2828c03623818f'
+import {moduleLabels} from './module-labels.mjs?v=2828c03623818f'
 const clinical=document.body.dataset.page==='clinical'
 if(clinical&&!window.LabLang)window.LabLang={get current(){return document.documentElement.lang.startsWith('en')?'en':'zh'}}
 const dock=document.createElement('div')
@@ -33,7 +33,7 @@ async function open(key){
  wrap.addEventListener('close',()=>{wrap.remove();render()},{once:true})
  wrap.showModal()
  try{
-    const {showChecklist}=await import('./standards.js?v=177c2bbdd63b0f')
+    const {showChecklist}=await import('./standards.js?v=2828c03623818f')
     if(wrap.isConnected)await showChecklist(wrap.firstElementChild,key,true)
  }catch(e){
     wrap.innerHTML=`<form method="dialog"><p>${h(e.message)}</p><button>${t('关闭','Close')}</button></form>`
@@ -47,12 +47,12 @@ window.LabAudit={
 dock.onclick=async e=>{
  if(e.target.closest('[data-standards]'))return open(current())
  if(e.target.closest('[data-savebook]')){
-    const b=await import('./reading-notebook.mjs?v=177c2bbdd63b0f')
+    const b=await import('./reading-notebook.mjs?v=2828c03623818f')
     b.openNotebook()
  }
 }
 window.addEventListener('hashchange',render)
 document.addEventListener('lab-language',render)
-document.addEventListener('lab-notebook',async()=>{count=(await import('./reading-notebook.mjs?v=177c2bbdd63b0f')).listReadings().length;render()})
+document.addEventListener('lab-notebook',async()=>{count=(await import('./reading-notebook.mjs?v=2828c03623818f')).listReadings().length;render()})
 if(clinical)new MutationObserver(()=>{render();document.dispatchEvent(new Event('lab-language'))}).observe(document.documentElement,{attributeFilter:['lang']})
 render()

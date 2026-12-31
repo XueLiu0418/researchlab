@@ -1,4 +1,4 @@
-import {t,h,english} from './labkit.mjs?v=177c2bbdd63b0f'
+import {t,h,english} from './labkit.mjs?v=2828c03623818f'
 export const sources={
  gbd:['GBD 2021 · Lancet Neurology','https://pubmed.ncbi.nlm.nih.gov/39304265/'],
  gather:['WHO · GATHER','https://data.who.int/about/data/gather'],

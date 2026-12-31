@@ -1,4 +1,4 @@
-import {researchPlots} from './plot-reading.mjs?v=177c2bbdd63b0f'
+import {researchPlots} from './plot-reading.mjs?v=2828c03623818f'
 const titles={auto:'自动识别（事件默认 RR）',RR:'RR · 风险比',OR:'OR · 优势比',MD:'MD · 均值差',GEN:'效应量与标准误'};
 const fields={RR:'study, event_t, n_t, event_c, n_c',OR:'study, event_t, n_t, event_c, n_c',MD:'study, mean_t, sd_t, n_t, mean_c, sd_c, n_c',GEN:'study, effect, se'};
 function num(v){return v===0?'0':Math.abs(v)<.001||Math.abs(v)>=1e4?v.toExponential(2):v.toFixed(3)}

@@ -1,4 +1,4 @@
-import {t} from './labkit.mjs?v=177c2bbdd63b0f'
+import {t} from './labkit.mjs?v=2828c03623818f'
 const invalid=(cn,en)=>{throw Error(t(cn,en))}
 const rgbArray=s=>[1,3,5].map(i=>parseInt(s.slice(i,i+2),16))
 let noto,fallback
@@ -8,7 +8,7 @@ const sourceFont=async()=>{
  return new Uint8Array(await res.arrayBuffer())
 }
 export async function pdfSurface(m,fontBytes,symbolBytes){
- const [{PDFDocument,rgb,StandardFonts},kit]=await Promise.all([import('./vendor/papers.mjs'),import('./vendor/paperfont.mjs')])
+ const [{PDFDocument,rgb,StandardFonts,degrees},kit]=await Promise.all([import('./vendor/papers.mjs'),import('./vendor/paperfont.mjs')])
  const doc=await PDFDocument.create()
  doc.registerFontkit(kit.default)
  doc.setTitle(m.title);doc.setCreator('ResearchLab');doc.setAuthor(m.authors||'')
@@ -65,8 +65,12 @@ export async function pdfSurface(m,fontBytes,symbolBytes){
       let dx=(it.x+it.pad)*s+spare*(it.align==='center'?.5:it.align==='right'?1:0)
       for(const seg of segments){
          const params={x:dx,y:y0-it.lh*j*s,font:seg.font,size,color:color(it.color)}
+         if(it.rotate===-90){
+            const cx=(it.x+it.w/2)*s,cy=height-(it.y+it.h/2)*s
+            Object.assign(params,{x:cx-(params.y-cy),y:cy+(dx-cx),rotate:degrees(90)})
+         }
          page.drawText(seg.str,params)
-         if(id==='Noto'&&it.bold)page.drawText(seg.str,{...params,x:dx+.019*size})
+         if(id==='Noto'&&it.bold)page.drawText(seg.str,{...params,x:params.x+.019*size})
          dx+=seg.advance*size/base
       }
    }
