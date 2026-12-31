@@ -1,9 +1,9 @@
-import {snapshot} from './publishing-reading.mjs?v=75c45309f7193f'
-import {sendTo,packageFigure} from './handoffs.mjs?v=75c45309f7193f'
-import {t,h,select,field,area,items,table,parseCSV,csv,zip,save,asPNG,styleSheet,listenWhileMounted,useButtons,palette} from './labkit.mjs?v=75c45309f7193f'
-import {guide,links,origin,sourceLinks,sources} from './gbd-guide.mjs?v=75c45309f7193f'
-import {fmt,word,resultTable,checklist,columns} from './gbd-tables.mjs?v=75c45309f7193f'
-import {graphic,figureOptions} from './gbd-figures.mjs?v=75c45309f7193f'
+import {snapshot} from './publishing-reading.mjs?v=76132d6224b2e7'
+import {sendTo,packageFigure} from './handoffs.mjs?v=76132d6224b2e7'
+import {t,h,select,field,area,items,table,parseCSV,csv,zip,save,asPNG,styleSheet,listenWhileMounted,useButtons,palette} from './labkit.mjs?v=76132d6224b2e7'
+import {guide,links,origin,sourceLinks,sources} from './gbd-guide.mjs?v=76132d6224b2e7'
+import {fmt,word,resultTable,checklist,columns} from './gbd-tables.mjs?v=76132d6224b2e7'
+import {graphic,figureOptions} from './gbd-figures.mjs?v=76132d6224b2e7'
 let active='trend',carried=null
 const sessions=new Map()
 export function fromGBD(d){carried=d;active='trend'}
@@ -126,8 +126,8 @@ function packNote(d,m){
     g[4],Object.entries(d.stats).map(([k,v])=>word(k)+' '+fmt(v)).join(' · '),g[5],
     ...checklist(d,m).slice(2).map(([l,v])=>l+' — '+(v||t('待作者补充','Author input needed')))].filter(Boolean).join('\n\n')
 }
-import {withFigures} from './reading-visual.mjs?v=75c45309f7193f'
-import {populationGuide} from './population-reading.mjs?v=75c45309f7193f'
+import {withFigures} from './reading-visual.mjs?v=76132d6224b2e7'
+import {populationGuide} from './population-reading.mjs?v=76132d6224b2e7'
 function figureView(s){
  const d=s.result,itemsList=figureOptions(d)
  const chart=graphic(d,s.focus,s.meta.unit),focus=s.focus||itemsList[0]||''

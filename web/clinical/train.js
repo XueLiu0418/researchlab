@@ -1,7 +1,7 @@
 /* Train-only preprocessing, model fitting and one shared internal test set. */
 (function(global){
 'use strict'
-if(typeof WorkerGlobalScope!=='undefined'&&self instanceof WorkerGlobalScope)importScripts('scoring.js?v=75c45309f7193f','methods.js?v=75c45309f7193f','advanced.js?v=75c45309f7193f','moe.js?v=75c45309f7193f','tuning.js?v=75c45309f7193f')
+if(typeof WorkerGlobalScope!=='undefined'&&self instanceof WorkerGlobalScope)importScripts('scoring.js?v=76132d6224b2e7','methods.js?v=76132d6224b2e7','advanced.js?v=76132d6224b2e7','moe.js?v=76132d6224b2e7','tuning.js?v=76132d6224b2e7')
 if(typeof module!=='undefined'&&module.exports&&typeof require==='function'){require('./scoring.js');require('./methods.js');require('./advanced.js');require('./moe.js');require('./tuning.js')}
 const M=global.ClinicalMethods,S=global.ResearchScore
 const missing=v=>v===undefined||/^(?:\s*|na|n\/a|null|nan|\?)$/i.test(String(v).trim())

@@ -1,8 +1,8 @@
-import {t,h,n,styleSheet,listenWhileMounted,field,area,select,save,useButtons,slug,table,palette} from './labkit.mjs?v=75c45309f7193f'
+import {t,h,n,styleSheet,listenWhileMounted,field,area,select,save,useButtons,slug,table,palette} from './labkit.mjs?v=76132d6224b2e7'
 import {strFromU8,unzipSync} from './vendor/research.mjs'
-import {loadPanel} from './figure-files.mjs?v=75c45309f7193f'
-import {receive,sendTo,packageFigure} from './handoffs.mjs?v=75c45309f7193f'
-import {figurePresets,designs,blank,clone,preset,letterAt,panelRows,definePanel,compose,editPack,readFigure,renderFile} from './figure-layout.mjs?v=75c45309f7193f'
+import {loadPanel} from './figure-files.mjs?v=76132d6224b2e7'
+import {receive,sendTo,packageFigure} from './handoffs.mjs?v=76132d6224b2e7'
+import {figurePresets,designs,blank,clone,preset,letterAt,panelRows,definePanel,compose,editPack,readFigure,renderFile} from './figure-layout.mjs?v=76132d6224b2e7'
 let memory=null,edited=false
 const B=(act,label,cls='',v='',ext='')=>`<button type="button" class="${cls}" data-act="${act}" data-v="${h(v)}" ${ext}>${h(label)}</button>`
 const pick=(k,label,ext,multi=false)=>`<label class="lx-button fs-in">${h(label)}<input aria-label="${h(label)}" type="file" data-file="${k}" accept="${ext}" ${multi?'multiple':''}></label>`
@@ -48,7 +48,7 @@ export async function demoFigure(){
  p.demo=true;p.layout='wide'
  return p
 }
-import {publishGuide,airway,describeBoard,safeReading} from './publishing-reading.mjs?v=75c45309f7193f'
+import {publishGuide,airway,describeBoard,safeReading} from './publishing-reading.mjs?v=76132d6224b2e7'
 export async function mount(main,ctx){
  styleSheet();styleSheet('figstudio')
  main.innerHTML=`<section class="lx fs" translate="no"><div class="lx-info">${t('加载图版…','Preparing figure…')}</div></section>`
@@ -167,7 +167,7 @@ export async function mount(main,ctx){
       ${plate?`<div class="fs-strip">${rows()}</div><small>${t('点击子图编辑。拖动缩略图可排序。','Select a panel to edit. Drag thumbnails to reorder.')}</small>`:''}
       ${plate?publishGuide(p.panels,p.panels.map((a,i)=>letterAt(p,i)||i+1),{overview:describeBoard(p,plate)}):''}
       <div class="fs-export"><div class="lx-controls">${['svg','png','tiff','pdf'].map(k=>B('out',k==='pdf'?t('PDF 校样','PDF proof'):k.toUpperCase(),k==='svg'?'lx-primary':'',k,plate?'':'disabled')).join('')}
-         ${B('poster',t('放入海报','To poster'),'','',plate?'':'disabled')}${B('tab',t('待核对','Review')+' · '+issues,'','audit')}</div>
+         ${B('submission',t('期刊适配','Journal prep'),'','',plate?'':'disabled')}${B('poster',t('放入海报','To poster'),'','',plate?'':'disabled')}${B('tab',t('待核对','Review')+' · '+issues,'','audit')}</div>
       <small>${t('SVG 保留矢量元素。PNG、TIFF 和 PDF 校样使用当前分辨率。放大位图不会增加图像细节。','SVG retains vector elements. PNG, TIFF and the raster PDF proof use the selected resolution. Upsampling cannot restore image detail.')}</small>
       ${checkbox('withData',t('工程包含附带数据。原始图片会随工程保存，分享前请去除身份信息。','Include attached data. Projects retain original files. Remove identifiers before sharing.'),withData)}</div>
     </div>
@@ -240,6 +240,7 @@ export async function mount(main,ctx){
    caption:()=>{guard();save('figure-legend.txt',plate.caption,'text/plain;charset=utf-8')},
    save:()=>ctx.work(t('保存工程和校验信息','Packing project and checksums'),async()=>{guard();save('ResearchLab-Figure.zip',await editPack(p,plate,withData),'application/zip')}),
    out:b=>ctx.work(t('导出图版','Rendering layout'),async()=>{guard();const fmt=b.dataset.v;save('ResearchLab-Figure.'+fmt,await renderFile(plate,fmt))}),
+   submission:()=>{guard();sendTo('submission',{figures:[packageFigure(plate.svg,p.title||'Figure',p.note)]})},
    poster:()=>{guard();if(plate.svg.length>24*1024*1024)throw Error(t('图版过大，请缩小原图。','Please reduce source image size.'))
      sendTo('poster',{...packageFigure(plate.svg,p.title||'Figure',[...new Set(p.panels.map(a=>a.source).filter(Boolean))].join('\n'),'',plate.caption,p.panels.length===1?p.panels[0].reading:describeBoard(p,plate)),caption:plate.caption,project:{title:p.title||'Figure',question:p.claim,methods:p.note,sources:[...new Set(p.panels.map(a=>a.source).filter(Boolean))].join('\n')}})}
  })

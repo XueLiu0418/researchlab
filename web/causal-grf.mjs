@@ -38,7 +38,7 @@ export async function inForest(bytes,cfg){
 }
 export function runForest(job,timeout=240000){
   return new Promise((resolve,reject)=>{
-     const w=new Worker(new URL('./causal-grf-worker.mjs?v=75c45309f7193f',import.meta.url),{type:'module'})
+     const w=new Worker(new URL('./causal-grf-worker.mjs?v=76132d6224b2e7',import.meta.url),{type:'module'})
      const finish=(err,res)=>{clearTimeout(timer);w.terminate();if(err)reject(Error(err));else resolve(res)}
      const timer=setTimeout(()=>finish('GRF timed out. Reduce the number of trees.'),timeout)
      w.onmessage=e=>finish(e.data.error,e.data.result)

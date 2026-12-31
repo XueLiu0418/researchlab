@@ -187,5 +187,7 @@
   "基线特征表": "Baseline characteristics",
   "自动生成表 1、分组描述、缺失分母、加权前后平衡与 Word 导出": "Table 1, missingness, weighted balance and editable tables",
   "技术路线与图形摘要": "Study diagrams",
-  "导入研究方案，生成可编辑的分支路线、图形摘要和 PPTX 图稿": "Turn a protocol into an editable workflow, graphical abstract or PowerPoint figure."
+  "导入研究方案，生成可编辑的分支路线、图形摘要和 PPTX 图稿": "Turn a protocol into an editable workflow, graphical abstract or PowerPoint figure.",
+  "期刊投稿适配": "Journal preparation",
+  "按期刊格式排版文稿与图稿，导出 Word、TIFF、投稿信和核对清单": "Format manuscripts and figures by journal, check requirements and prepare correspondence."
 }

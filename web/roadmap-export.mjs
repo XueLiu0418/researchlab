@@ -1,11 +1,11 @@
-import {h,t,asPNG,zip,utf8,sha} from './labkit.mjs?v=75c45309f7193f'
+import {h,t,asPNG,zip,utf8,sha} from './labkit.mjs?v=76132d6224b2e7'
 import {pptxgen} from './vendor/publisher.mjs'
 import {strFromU8,unzipSync} from './vendor/research.mjs'
-import {routeScene,drawScene,tipPoints} from './roadmap-art.mjs?v=75c45309f7193f'
-import {reviewStudy,validateStudy,abstractLayouts,formats} from './roadmap-plan.mjs?v=75c45309f7193f'
-import {loadPanel} from './figure-files.mjs?v=75c45309f7193f'
-import {readZip} from './poster-export.mjs?v=75c45309f7193f'
-import {pdfSurface} from './pdf-press.mjs?v=75c45309f7193f'
+import {routeScene,drawScene,tipPoints} from './roadmap-art.mjs?v=76132d6224b2e7'
+import {reviewStudy,validateStudy,abstractLayouts,formats} from './roadmap-plan.mjs?v=76132d6224b2e7'
+import {loadPanel} from './figure-files.mjs?v=76132d6224b2e7'
+import {readZip} from './poster-export.mjs?v=76132d6224b2e7'
+import {pdfSurface} from './pdf-press.mjs?v=76132d6224b2e7'
 
 const round=x=>Math.round(x*1000)/1000
 const hex=q=>q.replace('#','').toUpperCase()

@@ -1,9 +1,9 @@
-import {english,t,h,items,sha,styleSheet,useButtons,listenWhileMounted,save,slug} from './labkit.mjs?v=75c45309f7193f'
-import {receive,sendTo,packageFigure} from './handoffs.mjs?v=75c45309f7193f'
-import {formats,abstractLayouts,mapLayouts,studies,themes,example,buildStudy,reviewStudy,routes} from './roadmap-plan.mjs?v=75c45309f7193f'
-import {routeScene,drawScene} from './roadmap-art.mjs?v=75c45309f7193f'
-import {manuscript} from './manuscript-reader.mjs?v=75c45309f7193f'
-import {loadPanel} from './figure-files.mjs?v=75c45309f7193f'
+import {english,t,h,items,sha,styleSheet,useButtons,listenWhileMounted,save,slug} from './labkit.mjs?v=76132d6224b2e7'
+import {receive,sendTo,packageFigure} from './handoffs.mjs?v=76132d6224b2e7'
+import {formats,abstractLayouts,mapLayouts,studies,themes,example,buildStudy,reviewStudy,routes} from './roadmap-plan.mjs?v=76132d6224b2e7'
+import {routeScene,drawScene} from './roadmap-art.mjs?v=76132d6224b2e7'
+import {manuscript} from './manuscript-reader.mjs?v=76132d6224b2e7'
+import {loadPanel} from './figure-files.mjs?v=76132d6224b2e7'
 
 let memory
 const isAbstract=p=>abstractLayouts.includes(p.layout)
@@ -105,7 +105,7 @@ export async function mount(main,ctx){
  }
  async function open(file){
    if(file.size>60*1024*1024)throw Error(t('工程包超过 60 MB。','Project exceeds 60 MB.'))
-   const {restoreBundle}=await import('./roadmap-export.mjs?v=75c45309f7193f')
+   const {restoreBundle}=await import('./roadmap-export.mjs?v=76132d6224b2e7')
    const data=await restoreBundle(new Uint8Array(await file.arrayBuffer()))
    install(data,'',null)
    tab=abs?'story':'edit'
@@ -226,7 +226,7 @@ export async function mount(main,ctx){
     el.innerHTML=`<header class="rm-top"><div><div class="rm-path"><a href="#tools">${t('工具库','Tools')}</a><span>/</span><a href="#poster">${t('海报设计室','Poster studio')}</a></div><h1>${t('技术路线与图形摘要','Study diagrams')}</h1></div>
     <div class="rm-actions rm-files">${inputLabel('open',t('打开工程','Open project'),'.zip,.json')}${button('export',t('保存工程','Save project'),'zip')}${button('export',t('可编辑 PPTX','Editable PPTX'),'pptx','rm-main')}</div></header>
     <div class="rm-errorline" role="alert" ${lastError?'':'hidden'}>${h(lastError)}</div>
-    <div class="rm-switch"><div class="rm-mode">${button('mode',t('技术路线图','Study roadmap'),'map','',picked(!abs))}${button('mode',t('图形摘要','Graphical abstract'),'abstract','',picked(abs))}</div><div class="rm-actions rm-exchanges">${button('handoff',t('组图编辑','Figure studio')+' ↗','figstudio','rm-link')}${button('handoff',t('放入海报','Send to poster')+' ↗','poster','rm-link')}</div></div>
+    <div class="rm-switch"><div class="rm-mode">${button('mode',t('技术路线图','Study roadmap'),'map','',picked(!abs))}${button('mode',t('图形摘要','Graphical abstract'),'abstract','',picked(abs))}</div><div class="rm-actions rm-exchanges">${button('handoff',t('组图编辑','Figure studio')+' ↗','figstudio','rm-link')}${button('handoff',t('期刊适配','Journal prep')+' ↗','submission','rm-link')}${button('handoff',t('放入海报','Send to poster')+' ↗','poster','rm-link')}</div></div>
     <div class="rm-work"><aside><div id="rmTabs"></div><div id="rmInspector"></div></aside>
     <section class="rm-view"><div class="rm-layouts ${abs?'rm-three':''}">${(abs?abstractLayouts:mapLayouts).map(k=>button('layout',icon(k)+'<span>'+formatName(k)+'</span>',k,'',picked(k===state.layout))).join('')}</div>
     <div class="rm-strip"><div class="rm-actions">${button('undo','↶','','rm-icon','title="'+t('撤销','Undo')+'" aria-label="'+t('撤销','Undo')+'"')}${button('redo','↷','','rm-icon','title="'+t('重做','Redo')+'" aria-label="'+t('重做','Redo')+'"')}<span id="rmOrigin"></span></div><div class="rm-actions">${button('zoom','−','-15','rm-icon','aria-label="'+t('缩小','Zoom out')+'"')}<button data-act="zoom" data-v="0" id="rmZoom" aria-label="${t('适合宽度','Fit width')}"></button>${button('zoom','+','15','rm-icon','aria-label="'+t('放大','Zoom in')+'"')}${button('full',t('放大预览','Preview'),'','rm-small')}</div></div>
@@ -338,7 +338,7 @@ export async function mount(main,ctx){
    ev.preventDefault();ev.shiftKey?restore(redo,undo):restore(undo,redo)
  })
  const performExport=async fmt=>{
-    const io=await import('./roadmap-export.mjs?v=75c45309f7193f')
+    const io=await import('./roadmap-export.mjs?v=76132d6224b2e7')
     const filename=slug(state.title||'ResearchLab')+'-'+state.layout
     const formats={pptx:['pptx','application/vnd.openxmlformats-officedocument.presentationml.presentation',io.drawingPptx],drawio:['drawio','application/xml',io.drawingXml],pdf:['pdf','application/pdf',io.drawingPdf],zip:['zip','application/zip',io.projectBundle],svg:['svg','image/svg+xml',io.drawingSvg],png:['png','image/png',io.drawingPng],png600:['png','image/png',(v,sc)=>io.drawingPng(v,sc,600)]}
     const [suffix,type,method]=formats[fmt]
@@ -407,7 +407,7 @@ export async function mount(main,ctx){
     close:()=>$('dialog').close(),
     export:btn=>run(()=>performExport(btn.dataset.v)),
     handoff:btn=>run(async()=>{
-       const {drawingSvg}=await import('./roadmap-export.mjs?v=75c45309f7193f')
+       const {drawingSvg}=await import('./roadmap-export.mjs?v=76132d6224b2e7')
        const figure=packageFigure(drawingSvg(state,scene),state.title,state.source.name,'',scene.description)
        const key=btn.dataset.v
        if(key==='poster')sendTo('poster',{...figure,project:{title:state.title,...Object.fromEntries(Object.entries(state.content).filter(([k,v])=>k!=='population'&&v))}})

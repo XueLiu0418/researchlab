@@ -1,5 +1,5 @@
-import {t,sha} from './labkit.mjs?v=75c45309f7193f'
-import {readPDF} from './study-agent.mjs?v=75c45309f7193f'
+import {t,sha} from './labkit.mjs?v=76132d6224b2e7'
+import {readPDF} from './study-agent.mjs?v=76132d6224b2e7'
 const rules=[
  ['abstract',/^(?:abstract|summary|摘\s*要|概述)$/i],
  ['question',/^(?:background(?: and (?:aims?|purpose|objectives?))?|objectives?|purpose|aims?|motivation|introduction|context|背景(?:及目的|与目的)?|研究背景|研究问题|研究目的|目的|前言|引言)$/i],
@@ -19,7 +19,7 @@ export async function manuscript(file){
  const bytes=new Uint8Array(await file.arrayBuffer())
  let pages
  if(/\.pdf$/i.test(file.name))pages=await readPDF(bytes)
- else if(/\.(docx|pptx)$/i.test(file.name))pages=(await import('./office-source.mjs?v=75c45309f7193f')).officeText(bytes,file.name)
+ else if(/\.(docx|pptx)$/i.test(file.name))pages=(await import('./office-source.mjs?v=76132d6224b2e7')).officeText(bytes,file.name)
  else if(/\.(md|txt|markdown)$/i.test(file.name))pages=new TextDecoder().decode(bytes).split('\f')
  else throw Error(t('支持 DOCX、PPTX、带文字的 PDF、TXT 和 Markdown。','Use DOCX, PPTX, a text PDF, TXT or Markdown.'))
  if(pages.join('').length>3000000)throw Error(t('文稿过长，请只导入正文及所需附录。','Import only the main text and relevant appendices.'))

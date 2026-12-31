@@ -1,9 +1,9 @@
-import {t,h,field,select,items,table,save,zip,styleSheet,listenWhileMounted,useButtons} from './labkit.mjs?v=75c45309f7193f'
-import {cleanCSV} from './fabric-engine.mjs?v=75c45309f7193f'
-import {modelNames,readSeries,exampleSeries,analyseSeries,seriesTables} from './series-engine.mjs?v=75c45309f7193f'
-import {seriesPlate,seriesRefs} from './series-figure.mjs?v=75c45309f7193f'
-import {control as b,stats,sources,hint,artSection,artPackage,artButtons,optionsChanged} from './analysis-plate.mjs?v=75c45309f7193f'
-import {dec,pct} from './figure-reading.mjs?v=75c45309f7193f'
+import {t,h,field,select,items,table,save,zip,styleSheet,listenWhileMounted,useButtons} from './labkit.mjs?v=76132d6224b2e7'
+import {cleanCSV} from './fabric-engine.mjs?v=76132d6224b2e7'
+import {modelNames,readSeries,exampleSeries,analyseSeries,seriesTables} from './series-engine.mjs?v=76132d6224b2e7'
+import {seriesPlate,seriesRefs} from './series-figure.mjs?v=76132d6224b2e7'
+import {control as b,stats,sources,hint,artSection,artPackage,artButtons,optionsChanged} from './analysis-plate.mjs?v=76132d6224b2e7'
+import {dec,pct} from './figure-reading.mjs?v=76132d6224b2e7'
 const periodFor={month:12,quarter:4,year:1,day:7,index:1}
 const defaults=(d,demo)=>{
  const x=d.keys[0],y=d.keys[1],n=d.rows.length,z=d.rows[0][x]

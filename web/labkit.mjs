@@ -1,4 +1,4 @@
-import {density} from './print-resolution.mjs?v=75c45309f7193f'
+import {density} from './print-resolution.mjs?v=76132d6224b2e7'
 import {Papa,zipSync,strToU8} from './vendor/research.mjs'
 export const english=()=>globalThis.LabLang?.current==='en'
 export const t=(cn,en)=>english()?en:cn
@@ -54,7 +54,7 @@ export async function asPNG(svg,width=2161){
  }finally{URL.revokeObjectURL(url)}
 }
 export function styleSheet(name='labkit'){
- const href=new URL('./'+name+'.css?v=75c45309f7193f',import.meta.url).href
+ const href=new URL('./'+name+'.css?v=76132d6224b2e7',import.meta.url).href
  if(![...document.styleSheets].some(x=>x.href===href)){const link=document.createElement('link');link.rel='stylesheet';link.href=href;document.head.append(link)}
 }
 export function listenWhileMounted(root,handler,eventName='lab-language'){

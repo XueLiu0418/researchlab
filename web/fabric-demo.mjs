@@ -1,5 +1,5 @@
-import {t,parseCSV} from './labkit.mjs?v=75c45309f7193f'
-import {sourceTable,cleanCSV} from './fabric-engine.mjs?v=75c45309f7193f'
+import {t,parseCSV} from './labkit.mjs?v=76132d6224b2e7'
+import {sourceTable,cleanCSV} from './fabric-engine.mjs?v=76132d6224b2e7'
 export async function fabricDemo(sim){
  const file=sim?'perioperative-simulation.csv':'clinical-reference.csv'
  const res=await fetch(new URL('./samples/'+file,import.meta.url))

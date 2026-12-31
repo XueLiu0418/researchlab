@@ -1,8 +1,8 @@
-import {h,t,field,select,table,csv,save,zip,styleSheet,useButtons,listenWhileMounted,sha} from './labkit.mjs?v=75c45309f7193f'
-import {control as b,flag,stats,hint,sources,artSection,artPackage,artButtons,optionsChanged} from './analysis-plate.mjs?v=75c45309f7193f'
-import {geoKey,seriesURL,regions,regionName,chooseSamples,firstDesign,customSeries,example,geneTrace,quantiles,formTransfer,transfer,fetchR,catalog} from './geo-data.mjs?v=75c45309f7193f'
-import {geoPlate,geoLinks} from './geo-figure.mjs?v=75c45309f7193f'
-import {records} from './biomed-art.mjs?v=75c45309f7193f'
+import {h,t,field,select,table,csv,save,zip,styleSheet,useButtons,listenWhileMounted,sha} from './labkit.mjs?v=76132d6224b2e7'
+import {control as b,flag,stats,hint,sources,artSection,artPackage,artButtons,optionsChanged} from './analysis-plate.mjs?v=76132d6224b2e7'
+import {geoKey,seriesURL,regions,regionName,chooseSamples,firstDesign,customSeries,example,geneTrace,quantiles,formTransfer,transfer,fetchR,catalog} from './geo-data.mjs?v=76132d6224b2e7'
+import {geoPlate,geoLinks} from './geo-figure.mjs?v=76132d6224b2e7'
+import {records} from './biomed-art.mjs?v=76132d6224b2e7'
 const libs=()=>[
  ['GSE79768',t('房颤与左右心房','Atrial fibrillation'),t('13 位患者，左右房配对','13 patients, paired atria'),'GPL570','PITX2'],
  ['GSE66360',t('急性心梗','Acute myocardial infarction'),t('发现 43 · 验证 56','43 discovery · 56 validation'),'GPL570','IL1R2'],

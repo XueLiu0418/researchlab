@@ -1,6 +1,6 @@
 // Structured readings for the five original analytical engines. Use full trace
 // arrays, not rendered pixels, legend order or a whole-report synopsis.
-import {dec as f,finite,pct,describe,extent,interval,direction,readNote} from './figure-reading.mjs?v=75c45309f7193f'
+import {dec as f,finite,pct,describe,extent,interval,direction,readNote} from './figure-reading.mjs?v=76132d6224b2e7'
 const token=x=>String(x??'').replace(/<[^>]*>/g,' ').replaceAll('&lt;','<').replaceAll('&gt;','>').replaceAll('&amp;','&').replaceAll('&#x27;',"'").replaceAll('&quot;','"').slice(0,240)
 const nVal=x=>Number(String(x??'').replaceAll(',','').replace('−','-'))
 const vals=x=>Array.from(x||[]).filter(finite)

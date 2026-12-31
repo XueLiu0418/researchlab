@@ -92,7 +92,7 @@ export async function mount(main,ctx){
   });
  }
  $('#evImport').onchange=ev=>work('正在导入文献题录',async()=>{
-    const {fromText}=await import('./study-agent.mjs?v=75c45309f7193f')
+    const {fromText}=await import('./study-agent.mjs?v=76132d6224b2e7')
     const files=Array.from(ev.target.files||[])
     if(!files.length)return
     const cand=[]

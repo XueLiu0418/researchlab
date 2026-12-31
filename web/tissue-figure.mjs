@@ -1,7 +1,7 @@
-import {ink,white,muted,rule,wash,light,seq,fmt,mix,box,seg,glyph,mid,end,tip,mark,colors,labels,plate,short} from './clinical-art.mjs?v=75c45309f7193f'
-import {dec,pct,readNote} from './figure-reading.mjs?v=75c45309f7193f'
-import {attachNotes} from './analysis-plate.mjs?v=75c45309f7193f'
-import {photo,histogram,stripKey,barList,records} from './biomed-art.mjs?v=75c45309f7193f'
+import {ink,white,muted,rule,wash,light,seq,fmt,mix,box,seg,glyph,mid,end,tip,mark,colors,labels,plate,short} from './clinical-art.mjs?v=76132d6224b2e7'
+import {dec,pct,readNote} from './figure-reading.mjs?v=76132d6224b2e7'
+import {attachNotes} from './analysis-plate.mjs?v=76132d6224b2e7'
+import {photo,histogram,stripKey,barList,records} from './biomed-art.mjs?v=76132d6224b2e7'
 
 export const pathSources=[
  ['NuInsSeg · Scientific Data','https://www.nature.com/articles/s41597-024-03117-2'],

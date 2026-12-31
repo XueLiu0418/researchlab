@@ -57,9 +57,9 @@ window.installJournal=function(P,ui){
      const url=await P.toImage(g,{format:fmt,width:w,height:h,scale});
      const s=url.indexOf(','),u=url.slice(s+1);
      const b=new Blob([/;base64/.test(url.slice(0,s))?Uint8Array.from(atob(u),x=>x.charCodeAt(0)):decodeURIComponent(u)],{type:fmt==='svg'?'image/svg+xml':'image/png'});
-     const reading=send?(await import('./publishing-reading.mjs?v=75c45309f7193f')).attachedPlot(g):null
+     const reading=send?(await import('./publishing-reading.mjs?v=76132d6224b2e7')).attachedPlot(g):null
      if(send==='studio'){
-       const {sendTo}=await import('./handoffs.mjs?v=75c45309f7193f')
+       const {sendTo}=await import('./handoffs.mjs?v=76132d6224b2e7')
        sendTo('figstudio',{title:label,figures:[{file:new File([b],fn+'.png',{type:'image/png'}),label,reading,source:'ResearchLab / '+location.hash.slice(1).split('/')[0]}]})
      }else if(send)ui.poster(b,label,reading);else ui.download(b,fn+'.'+fmt)
    }

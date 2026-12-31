@@ -1,7 +1,7 @@
-import {library} from './cf-catalog.mjs?v=75c45309f7193f'
-import {sha,t} from './labkit.mjs?v=75c45309f7193f'
+import {library} from './cf-catalog.mjs?v=76132d6224b2e7'
+import {sha,t} from './labkit.mjs?v=76132d6224b2e7'
 import {unzipSync,strFromU8} from './vendor/research.mjs'
-import {need,grid} from './bio-parse.mjs?v=75c45309f7193f'
+import {need,grid} from './bio-parse.mjs?v=76132d6224b2e7'
 export const cfKeys=Object.keys(library.templates)
 export const cfURL='https://github.com/yrui-cmd/Cell_Data_Fig'
 export const sourceCode=k=>library.templates[k]?.id
@@ -55,7 +55,7 @@ export const cfSample=async k=>strFromU8(await fetchAsset(k,'csv'))
 export async function original(k,text){
  const {cols,rows}=grid(text)
  const bytes=await fetchAsset(k,'code')
- const w=new Worker(new URL('./cf-python-worker.mjs?v=75c45309f7193f',import.meta.url),{type:'module'})
+ const w=new Worker(new URL('./cf-python-worker.mjs?v=76132d6224b2e7',import.meta.url),{type:'module'})
  try{
    const raw=await new Promise((resolve,reject)=>{
      const timer=setTimeout(()=>reject(Error(t('原模板计算超时，请减少行数。','Template timed out. Use fewer rows.'))),110000)
@@ -63,7 +63,7 @@ export async function original(k,text){
      w.onerror=()=>{clearTimeout(timer);reject(Error(t('原版渲染器加载失败。','Unable to load the original renderer.')))}
      w.postMessage({id:k,cols,rows,bytes})
    })
-   const {cleanSvg}=await import('./figure-files.mjs?v=75c45309f7193f')
+   const {cleanSvg}=await import('./figure-files.mjs?v=76132d6224b2e7')
    return {...cleanSvg(raw),pin:library.templates[k].expected}
  }finally{w.terminate()}
 }

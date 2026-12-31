@@ -1,10 +1,10 @@
-import {t,zip,sha,save,english} from './labkit.mjs?v=75c45309f7193f'
-import {toCSV,types,isORA,archive,clean,need,defaults} from './bio-parse.mjs?v=75c45309f7193f'
-import {compute,example,inputBundle,sourceName,parse} from './bio-data.mjs?v=75c45309f7193f'
-import {bioFigure} from './bio-figure.mjs?v=75c45309f7193f'
-import {artPackage} from './analysis-plate.mjs?v=75c45309f7193f'
-import {publicArchives,goVersion} from './bio-resources.mjs?v=75c45309f7193f'
-import {illustration,checkTotal} from './reading-visual.mjs?v=75c45309f7193f'
+import {t,zip,sha,save,english} from './labkit.mjs?v=76132d6224b2e7'
+import {toCSV,types,isORA,archive,clean,need,defaults} from './bio-parse.mjs?v=76132d6224b2e7'
+import {compute,example,inputBundle,sourceName,parse} from './bio-data.mjs?v=76132d6224b2e7'
+import {bioFigure} from './bio-figure.mjs?v=76132d6224b2e7'
+import {artPackage} from './analysis-plate.mjs?v=76132d6224b2e7'
+import {publicArchives,goVersion} from './bio-resources.mjs?v=76132d6224b2e7'
+import {illustration,checkTotal} from './reading-visual.mjs?v=76132d6224b2e7'
 const format='ResearchLab.biofig.1'
 export async function project(state,fig){
  const {kind,input,v}=state
@@ -94,6 +94,6 @@ export async function exportSet(which,visited){
  }
  need(figures.length,'请先绘制至少一张图。','Draw a figure first.')
  const notes=await readAll(states,figures)
- const {saveWord}=await import('./reading-notebook.mjs?v=75c45309f7193f')
+ const {saveWord}=await import('./reading-notebook.mjs?v=76132d6224b2e7')
  await saveWord(notes,{lang,title:which==='wordSamples'?L('八种生信图解读 · 公开数据示例','Eight figures from public data'):L('生信绘图与解读','Bioinformatics figures and readings'),images:true,headline:true,separate:true})
 }
