@@ -1,9 +1,9 @@
-import {h,t,field,area,select,table,save,zip,csv,styleSheet,useButtons,listenWhileMounted} from './labkit.mjs?v=7fa4ffbeb7ab75'
-import {control as b,hint,stats,flag,artSection,artButtons,optionsChanged,sources,artPackage} from './analysis-plate.mjs?v=7fa4ffbeb7ab75'
-import {decode,records} from './biomed-art.mjs?v=7fa4ffbeb7ab75'
-import {dec,figureGuide,readNote} from './figure-reading.mjs?v=7fa4ffbeb7ab75'
-import {links,methods,segFigure,batchFigure} from './seg-figure.mjs?v=7fa4ffbeb7ab75'
-import {normalized,jobFiles,rawPrediction,identifier,resultFiles,batchPayload,batchExample,publicBus} from './seg-exchange.mjs?v=7fa4ffbeb7ab75'
+import {h,t,field,area,select,table,save,zip,csv,styleSheet,useButtons,listenWhileMounted} from './labkit.mjs?v=fcb0b43d787f82'
+import {control as b,hint,stats,flag,artSection,artButtons,optionsChanged,sources,artPackage} from './analysis-plate.mjs?v=fcb0b43d787f82'
+import {decode,records} from './biomed-art.mjs?v=fcb0b43d787f82'
+import {dec,figureGuide,readNote} from './figure-reading.mjs?v=fcb0b43d787f82'
+import {links,methods,segFigure,batchFigure} from './seg-figure.mjs?v=fcb0b43d787f82'
+import {normalized,jobFiles,rawPrediction,identifier,resultFiles,batchPayload,batchExample,publicBus} from './seg-exchange.mjs?v=fcb0b43d787f82'
 const grid=(x,n=2)=>`<div class="lx-grid" style="--n:${n}">${x}</div>`
 const buttons=x=>`<div class="lx-controls">${x}</div>`
 const numeric=(name,label,value,a,b,step=1)=>field(name,label,value,`type="number" min="${a}" max="${b}" step="${step}"`)

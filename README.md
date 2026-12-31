@@ -23,4 +23,4 @@ Open the project site in a modern browser. Select EN or [start in English](https
 
 Publish the main branch at its root with the repository name `researchlab`. Keep the entire directory structure and `.nojekyll`. Direct file URLs cannot start Web Workers. The project URL path must be `/researchlab/`.
 
-Build `7fa4ffbeb7ab75`. Third-party software, datasets and article references retain their respective licenses, attribution and terms. See [software notices](./web/vendor/THIRD-PARTY.txt), [method notices](./web/vendor/METHODS-NOTICES.txt), the original package notices and the in-app source lists.
+Build `fcb0b43d787f82`. Third-party software, datasets and article references retain their respective licenses, attribution and terms. See [software notices](./web/vendor/THIRD-PARTY.txt), [method notices](./web/vendor/METHODS-NOTICES.txt), the original package notices and the in-app source lists.

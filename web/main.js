@@ -82,7 +82,7 @@ function home(){
  <section class="section"><div class="line"><h2>专题分析</h2><a href="#tools">全部工具</a></div>${toolGrid(true)}</section><section class="section"><div class="line"><h2>公开数据集</h2><small>下载表格可查看所需格式</small></div>${datasetRows()}</section>`;
  bindCollection();
  const quick=main.querySelector('[data-full-shortcuts]')
- import('/researchlab/web/lab-launch.mjs?v=7fa4ffbeb7ab75').then(m=>m.launch(quick,extraRoutes)).catch(()=>{})
+ import('/researchlab/web/lab-launch.mjs?v=fcb0b43d787f82').then(m=>m.launch(quick,extraRoutes)).catch(()=>{})
  listen('#prompt',ev=>prompt=ev.target.value,'input');listen('#prompt',ev=>{if(ev.key==='Enter'&&!ev.isComposing&&!ev.shiftKey){ev.preventDefault();$('#start').click()}},'keydown');
  listen('#agent',ev=>{chosen=ev.target.value},'change');listen('#import',()=>importDialog(chosen));
  listen('#start',()=>{if(!uploads.file&&!prompt.trim()&&chosen==='auto')return warn('请描述研究问题、导入数据，或选择下方智能体。');begin(chosen,prompt.trim()||(!uploads.file&&agents[chosen]?.q)||'',uploads)});
@@ -108,14 +108,14 @@ function importDialog(a,previous){
  })
 }
 async function routeClinic(name,file,question){
- if(file){const {sendTo}=await import('/researchlab/web/handoffs.mjs?v=7fa4ffbeb7ab75');sendTo(name,{file,question})}else go(name)
+ if(file){const {sendTo}=await import('/researchlab/web/handoffs.mjs?v=fcb0b43d787f82');sendTo(name,{file,question})}else go(name)
 }
 async function begin(a,q,files,prior=null){
  if(a==='auto'){
    const wanted=/基线(?:特征|表|资料)|table\s*(?:1|one)\b|baseline (?:table|characteristics)/i.test(q)?'baseline':null;
    const route=extraRoutes.find(x=>wanted?x[0]===wanted:x[3].test(q));
-   if(route?.[0]==='models'){const {sendTo}=await import('/researchlab/web/handoffs.mjs?v=7fa4ffbeb7ab75');sendTo('models',{file:files.file,question:q},false);return go('models/validate')}
-   if(route&&['biofig','cellfig','proteome','baseline','harmonize','roadmap','submission'].includes(route[0])){const {sendTo}=await import('/researchlab/web/handoffs.mjs?v=7fa4ffbeb7ab75');return sendTo(route[0],{file:files.file,question:q})}
+   if(route?.[0]==='models'){const {sendTo}=await import('/researchlab/web/handoffs.mjs?v=fcb0b43d787f82');sendTo('models',{file:files.file,question:q},false);return go('models/validate')}
+   if(route&&['biofig','cellfig','proteome','baseline','harmonize','roadmap','submission'].includes(route[0])){const {sendTo}=await import('/researchlab/web/handoffs.mjs?v=fcb0b43d787f82');return sendTo(route[0],{file:files.file,question:q})}
    if(route){if(['clinic','causal','forest','causalml','trial','benchmark','clpm','growth','trajectory','kmeans'].includes(route[0]))return routeClinic(route[0],files.file,q);go(route[0]);return}
  }
  if(a==='auto'&&files.file&&/表达谱|转录组|基因|rna|火山图/i.test(q)&&!files.meta)return importDialog('rna');
@@ -316,7 +316,7 @@ async function results(k,id,focus){
 
 async function help(){
  const state=await api('status');
- main.innerHTML=back()+`<div class="pagehead"><h1>使用指南</h1><p>浏览器版 ResearchLab　${e(state.version)}</p></div><div class="stack help">
+ main.innerHTML=back()+`<div class="pagehead"><h1>使用指南</h1><p>浏览器版 ResearchLab　${e(state.version)}</p></div><div class="stack help"><section id="rvChecks" class="rv-lab" translate="no"></section>
  <section class="box"><h2>从一个研究问题开始</h2>
  <p>在工作台输入问题，或选任一示例。没有导入文件时会使用标明来源的公开数据。导入数据后，先确认研究设计、字段和缺失值，再运行。</p>
  <h3>能识别哪些问题？</h3><p>${state.semantic?'本机 MiniLM 语义匹配已启用。':'当前使用离线规则匹配。'}工作台会识别任务、关键参数和表格列名。提问时尽量写出原列名，运行前核对建议。结果页可追问方法、指标或局限。</p>
@@ -327,6 +327,8 @@ async function help(){
  <h3>隐私和适用范围</h3><p>所有计算组件来自本站，按需载入。输入数据、模型和分析记录存放在当前标签页内存中，刷新或关闭后清除。导出文件可能包含敏感记录，请妥善保管。</p>
  <h3>工作流与专题工具</h3><p>方案中的意图、证据、质控、方法、计算与整合由本地模块协作完成。展开专家设置可以补充人群定义、单位与时点。打开外部检索页时只带上已确认的检索词。主工作台五类分析写入记录，专题模块请在各自页面导出结果。交互图下方可直接生成海报。</p><p>本版适合研究演示。转录组只处理两组 bulk 矩阵，富集限人类 Ensembl 编号。临床分析预测引擎以二分类为主，生存分析另设工具。重复查看留出结果并选优会产生偏差，须另备独立验证集。工作台未配置多用户权限，不可用于诊断或治疗决策。</p><button class="danger space" id="shutdown">清空本页分析记录</button></section></div>`;
  listen('#shutdown',()=>{if(confirm(LabLang.t('关闭或刷新页面会释放本页数据，离开前请导出结果。')))location.reload()})
+ const rv=main.querySelector('#rvChecks')
+ try{const {mountVerification}=await import('/researchlab/web/repro.mjs?v=fcb0b43d787f82');mountVerification(rv)}catch{if(rv)rv.hidden=true}
 }
 async function render(){
  const id=++seq;const [route,k,flag]=location.hash.slice(1).split('/');
@@ -482,8 +484,8 @@ async function moduleView(name,id){
      main.innerHTML=back()+'<div class="box"><h2>'+e(extraRoutes.find(r=>r[0]===name)[1])+'</h2><p>新窗口打开，原页结果仍可查看。</p><a class="btn main" target="_blank" rel="noopener noreferrer" href="'+e(FullResearch.studio(name).href)+'">进入工具</a></div>';return
  }
  const cssKey=['harmonize','baseline'].includes(name)?'cohort':['forest','causalml','trial'].includes(name)?'causal':['clpm','trajectory','growth','kmeans'].includes(name)?'longitudinal':name
- if(!$('link[href="/researchlab/web/'+cssKey+'.css?v=7fa4ffbeb7ab75"]')){const l=document.createElement('link');l.rel='stylesheet';l.href='/researchlab/web/'+cssKey+'.css?v=7fa4ffbeb7ab75';if(name==='radiomics')l.id='radio-style';document.head.append(l)}
- const mod=await import('/researchlab/web/'+name+'.js?v=7fa4ffbeb7ab75');
+ if(!$('link[href="/researchlab/web/'+cssKey+'.css?v=fcb0b43d787f82"]')){const l=document.createElement('link');l.rel='stylesheet';l.href='/researchlab/web/'+cssKey+'.css?v=fcb0b43d787f82';if(name==='radiomics')l.id='radio-style';document.head.append(l)}
+ const mod=await import('/researchlab/web/'+name+'.js?v=fcb0b43d787f82');
  if(id!==seq)return;
  main.innerHTML='';
  await mod.mount(main,{api,work,warn,e,ic,go,plot:getPlotly,takeEvidence:()=>evidenceQueue.slice(),takeMeta:()=>{const v=metaSeed;metaSeed=null;return v},sendMeta:(file,metric)=>{metaSeed={file,metric};go('meta')},attachEvidence:items=>{evidenceQueue=items.slice(0,20);if(activePlan&&!activePlan.key)warn('已带入证据，使用浏览器返回键回到方案。')},takePoster:()=>{const data=posterSeed;posterSeed=null;return data},table:dataTable,download:downloadBlob,analyze:(a,file,question='',lineage=null)=>{

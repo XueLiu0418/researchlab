@@ -1,7 +1,7 @@
 /* Local, design-only PPTX import. Relationships are resolved inside this ZIP.
    No slide text, filenames, pixels, OLE objects or external references enter the style pack. */
-import {t,sha} from './labkit.mjs?v=7fa4ffbeb7ab75'
-import {xmlMap,first,tags} from './sheet-in.mjs?v=7fa4ffbeb7ab75'
+import {t,sha} from './labkit.mjs?v=fcb0b43d787f82'
+import {xmlMap,first,tags} from './sheet-in.mjs?v=fcb0b43d787f82'
 import {unzipSync} from './vendor/research.mjs'
 const must=(q,a,b)=>{if(!q)throw Error(t(a,b))}
 const clamp=(n,a,b)=>Math.max(a,Math.min(b,n))

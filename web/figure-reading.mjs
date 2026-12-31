@@ -1,7 +1,7 @@
 /* Scientific figure readings. Plain text only. A caption describes the
    display, a reading cites the source values; inference is a separate field. */
 import {min,max,mean,median,quantile} from './vendor/measures.mjs'
-import {h,save,slug} from './labkit.mjs?v=7fa4ffbeb7ab75'
+import {h,save,slug} from './labkit.mjs?v=fcb0b43d787f82'
 export const finite=Number.isFinite
 export const locale=(lang)=>{const en=lang==='en'||(!lang&&(globalThis.LabLang?.current==='en'||globalThis.document?.documentElement?.lang==='en'));return(a,b)=>en?b:a}
 export const dec=(q,k=3)=>!finite(q)?'—':q===0?'0':(Math.abs(q)<10**-k||Math.abs(q)>1e6?q.toExponential(2):(+q.toFixed(k)).toString()).replace('-','−')
@@ -93,7 +93,7 @@ function attach(){
    const current=pages.find(p=>!p.hidden)
    if(btn.dataset.fr==='verify'){globalThis.LabAudit?.open?.('reading');return}
    if(['word','collect','collect-all','book'].includes(btn.dataset.fr)){
-     try{await (await import('./reading-notebook.mjs?v=7fa4ffbeb7ab75')).companion(root,btn,current,live)}
+     try{await (await import('./reading-notebook.mjs?v=fcb0b43d787f82')).companion(root,btn,current,live)}
      catch(err){live.textContent=err.message}
      return
    }

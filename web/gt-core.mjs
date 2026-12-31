@@ -1,8 +1,8 @@
-import {resources,sources} from './gt-resources.mjs?v=7fa4ffbeb7ab75'
-import {sha,t} from './labkit.mjs?v=7fa4ffbeb7ab75'
+import {resources,sources} from './gt-resources.mjs?v=fcb0b43d787f82'
+import {sha,t} from './labkit.mjs?v=fcb0b43d787f82'
 import {jStat,unzipSync,strFromU8} from './vendor/research.mjs'
-import {need,number,uniq,range,bh,mean,sd,extent,total,toCSV} from './bio-parse.mjs?v=7fa4ffbeb7ab75'
-import {baseView} from './paper-frame.mjs?v=7fa4ffbeb7ab75'
+import {need,number,uniq,range,bh,mean,sd,extent,total,toCSV} from './bio-parse.mjs?v=fcb0b43d787f82'
+import {baseView} from './paper-frame.mjs?v=fcb0b43d787f82'
 export const tissues=['Heart','Colon','Liver','Lung','Thyroid']
 export const tissueName=(x,L=t)=>L(({Heart:'心脏',Colon:'结肠',Liver:'肝脏',Lung:'肺',Thyroid:'甲状腺',Local:'自有数据'})[x]||x,x)
 export const labelsZH=['肾上腺','主动脉','冠状动脉','胫动脉','小脑','大脑皮层','乳腺','乙状结肠','横结肠','胃食管交界','食管黏膜','食管肌层','心房','心室','肝脏','肺','唾液腺','骨骼肌','胫神经','卵巢','胰腺','垂体','前列腺','非暴露皮肤','日晒皮肤','小肠','脾脏','胃','睾丸','甲状腺','子宫','阴道']

@@ -1,6 +1,6 @@
 // All geometry uses two drawing units per typographical point, including the panel labels.
-import {h,english,palette} from './labkit.mjs?v=7fa4ffbeb7ab75'
-import {scale,nice,domain,short} from './atlas-chart.mjs?v=7fa4ffbeb7ab75'
+import {h,english,palette} from './labkit.mjs?v=fcb0b43d787f82'
+import {scale,nice,domain,short} from './atlas-chart.mjs?v=fcb0b43d787f82'
 export {scale,short}
 export const ink='#1b2639',muted='#536277',light='#d1d9e3',rule='#9aa8bb',white='#ffffff',wash='#f4f6fa',axis='#344153'
 export const valid=Number.isFinite

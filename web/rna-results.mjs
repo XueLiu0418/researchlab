@@ -1,6 +1,6 @@
-import {t,n,parseCSV,csv,sha,zip,palette,english,utf8} from './labkit.mjs?v=7fa4ffbeb7ab75'
-import {figure} from './rna-figures.mjs?v=7fa4ffbeb7ab75'
-import {program} from './rna-analysis.mjs?v=7fa4ffbeb7ab75'
+import {t,n,parseCSV,csv,sha,zip,palette,english,utf8} from './labkit.mjs?v=fcb0b43d787f82'
+import {figure} from './rna-figures.mjs?v=fcb0b43d787f82'
+import {program} from './rna-analysis.mjs?v=fcb0b43d787f82'
 const decoder=new TextDecoder()
 const decode=b=>b instanceof Uint8Array?decoder.decode(b):String(b)
 const numeric=v=>v!==''&&Number.isFinite(Number(v))?Number(v):null

@@ -115,3 +115,34 @@ main:has(.pd){width:min(1450px,95%);margin:20px auto 32px}
 .pd-collection .pd-source-file,.pd-original .pd-source-file{display:inline-flex;align-items:center;color:#244d87;line-height:1.5;font-size:13px;font-weight:560;padding:4px 6px}
 .pd-collection .pd-collection-drop{border-top:1px solid #dce2ea;padding-top:8px;margin:9px 0 2px}
 .pd-collection [hidden]{display:none}
+/* Persistent, language-independent access to the complete template collection. */
+.pd .pd-welcome{display:grid;grid-template-columns:max-content minmax(0,1fr) max-content;align-items:center;gap:16px;padding:10px 0;margin:0 0 14px;border-block:1px solid #d7deec;min-width:0}
+.pd.expanded .pd-welcome{display:none}
+.pd .pd-welcome strong,.pd .pd-welcome b{display:block;font-size:14px;font-weight:650;color:#1a2b4c}
+.pd .pd-welcome small{display:block;margin-top:3px;font-size:12px;color:#4e607b;overflow-wrap:anywhere}
+.pd .pd-quick-list{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px;min-width:0}
+.pd .pd-quick-list button{display:flex;align-items:center;justify-content:center;gap:7px;font-weight:540;font-size:12px;line-height:1.45;min-width:0;text-align:left;padding:6px;color:#24365c;background:white;border:1px solid transparent;border-radius:6px}
+.pd .pd-quick-list img{width:30px;height:40px;flex:none;object-fit:contain;filter:drop-shadow(0 1px 1px #25365038)}
+.pd .pd-quick-list button[aria-pressed=true]{border-color:#7391d6;background:#f3f6ff;color:#1d3472}
+.pd .pd-quick-list button:hover{border-color:#b3c4e4;background:#f7f9ff}
+.pd .pd-welcome .pd-all-btn,.pd .pd-catalog-top .pd-inline{color:#223d85;font-weight:600;background:#fff;border:1px solid #b3c1df;padding:9px 12px;font-size:13px;border-radius:6px}
+.pd .pd-catalogue{min-width:0}
+.pd .pd-catalog-top{position:sticky;top:-20px;background:#fff;z-index:2;padding:10px 0 14px;border-bottom:1px solid #dbe3ee}
+.pd .pd-catalog-top h2{font-size:22px;line-height:1.4;margin:0;color:#1a2b4c;letter-spacing:0}
+.pd .pd-catalog-top h2 span{padding-left:5px;font-size:16px;color:#56709c;font-weight:500}
+.pd .pd-catalogue .pd-guidance{font-size:13px;line-height:1.7;color:#52617b;margin:12px 0 0}
+.pd .pd-catalogue section h3{font-size:16px;font-weight:630;line-height:1.4;margin:24px 0 10px;color:#213e78}
+.pd .pd-filter-tabs{margin-top:12px;display:flex;gap:5px;flex-wrap:wrap}
+.pd .pd-filter-tabs button{background:#fff;border:1px solid #d3dcee;border-radius:5px;padding:6px 12px;font-size:13px;color:#354b69}
+.pd .pd-filter-tabs button[aria-pressed=true]{background:#273f7c;color:white;border-color:#273f7c}
+.pd .pd-catalogue .pd-cards.roomy{grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+.pd .pd-catalogue .pd-cards.roomy.horizontal{grid-template-columns:repeat(3,minmax(0,1fr))}
+.pd .pd-catalogue .pd-cards.roomy .pd-card-preview{height:clamp(171px,24vh,222px);padding:8px}
+.pd .pd-catalogue .pd-cards.roomy .pd-card-name{gap:6px}
+.pd .pd-catalogue .pd-cards.roomy b{font-size:13px}
+.pd .pd-catalogue .pd-cards.roomy small{font-size:11.5px;line-height:1.4;white-space:normal}
+@media(max-width:1150px){.pd .pd-quick-list button{flex-direction:column;gap:4px;text-align:center}.pd .pd-quick-list img{height:36px}.pd .pd-catalogue .pd-cards.roomy{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:960px){.pd .pd-welcome{grid-template-columns:minmax(0,1fr) auto;gap:7px;margin-bottom:10px}.pd .pd-welcome small,.pd .pd-welcome strong{display:inline;margin-right:10px}.pd .pd-quick-list{grid-row:2;grid-column:1 / -1}.pd .pd-quick-list button{flex-direction:row}.pd .pd-welcome>.pd-all-btn{padding:6px 8px}}
+@media(max-width:790px){.pd .pd-quick-list button{flex-direction:column;gap:4px}.pd .pd-catalogue .pd-cards.roomy.horizontal{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:580px){.pd .pd-catalog-top{top:-10px}.pd .pd-catalogue .pd-cards.roomy{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.pd .pd-catalogue .pd-cards.roomy.horizontal .pd-card-preview{height:120px}.pd .pd-welcome small,.pd .pd-welcome strong{display:block}.pd .pd-quick-list{gap:2px}.pd .pd-quick-list button{font-size:11px;padding:3px 1px}.pd .pd-filter-tabs{gap:4px}.pd .pd-filter-tabs button{font-size:12px;padding:5px 8px}.pd .pd-modal .pd-catalog-top h2{font-size:17px}.pd .pd-head .pd-edition-button{grid-column:span 2}.pd .pd-welcome .pd-quick-list img{height:37px;width:28px}}
+@media(max-width:425px){.pd .pd-quick-list{grid-template-columns:repeat(3,minmax(0,1fr))}.pd .pd-quick-list button{flex-direction:row;line-height:1.25;text-align:left;font-size:11.5px;padding:3px}}

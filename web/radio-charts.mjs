@@ -1,6 +1,6 @@
 // All image panels derive from one immutable slice. Never interpolate between slices.
-import {svgText as txt,svgFrame,svgLine as line,t,palette,n,h,csv} from './labkit.mjs?v=7fa4ffbeb7ab75'
-import {xy,manuscript,interval,short,domain,scale,frame,nice,tick,dot} from './atlas-chart.mjs?v=7fa4ffbeb7ab75'
+import {svgText as txt,svgFrame,svgLine as line,t,palette,n,h,csv} from './labkit.mjs?v=fcb0b43d787f82'
+import {xy,manuscript,interval,short,domain,scale,frame,nice,tick,dot} from './atlas-chart.mjs?v=fcb0b43d787f82'
 export const localNames=()=>({entropy:t('局部熵','Local entropy'),mean:t('局部均值','Local mean'),sd:t('局部标准差','Local SD'),count:t('邻域像素数','Neighbourhood size')})
 export const ramps={
   slate:['#121B43','#294C87','#237691','#1C9B90','#62BA79','#BCD760','#FFF5A3'],

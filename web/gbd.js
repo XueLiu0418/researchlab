@@ -1,4 +1,4 @@
-import {researchPlots} from './plot-reading.mjs?v=7fa4ffbeb7ab75'
+import {researchPlots} from './plot-reading.mjs?v=fcb0b43d787f82'
 // GBD Results Tool long-form explorer. All processing is local.
 const dims={measure:'指标', metric:'度量', cause:'病因', age:'年龄组', sex:'性别', rei:'风险因素'};
 const palette=['#3e53c4','#148479','#d56b3b','#8d56bb','#b59024','#247baf','#b63d69','#536876'];
@@ -16,9 +16,9 @@ function save(name,body){
 }
 export async function mount(main,ctx){
   const {api,work,warn,e,ic,analyze}=ctx;
-  if(!document.querySelector('link[href$="/gbd.css?v=7fa4ffbeb7ab75"]')){
+  if(!document.querySelector('link[href$="/gbd.css?v=fcb0b43d787f82"]')){
     const css=document.createElement('link');
-    css.href='/researchlab/web/gbd.css?v=7fa4ffbeb7ab75';css.rel='stylesheet';document.head.append(css);
+    css.href='/researchlab/web/gbd.css?v=fcb0b43d787f82';css.rel='stylesheet';document.head.append(css);
   }
   main.innerHTML=`<div class="gbd">
     <div class="gb-nav"><a href="#home">${ic('left')} 分析工作台</a><a target="_blank" rel="noopener noreferrer" href="https://vizhub.healthdata.org/gbd-results/">IHME Results Tool ${ic('diag')}</a></div>
@@ -48,12 +48,12 @@ export async function mount(main,ctx){
   }
   bind('demo',()=>load());
   bind('research',async()=>{
-    if(state){const mod=await import('/researchlab/web/gbdpub.js?v=7fa4ffbeb7ab75');mod.fromGBD({token:state.token,filters:state.filters,locations:state.locations,start:state.start,end:state.end})}
+    if(state){const mod=await import('/researchlab/web/gbdpub.js?v=fcb0b43d787f82');mod.fromGBD({token:state.token,filters:state.filters,locations:state.locations,start:state.start,end:state.end})}
     ctx.go('gbdpub');
   });
   bind('map',async()=>{
     if(!state)return ctx.go('burden');
-    const mod=await import('/researchlab/web/burden.js?v=7fa4ffbeb7ab75');
+    const mod=await import('/researchlab/web/burden.js?v=fcb0b43d787f82');
     mod.fromGBD({token:state.token,...state.filters,start:state.start,end:state.end});
     ctx.go('burden');
   });

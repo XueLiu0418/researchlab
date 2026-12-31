@@ -1,0 +1,25 @@
+.rv-lab{min-width:0;border:1px solid #d7e0f1;border-top:3px solid #364d91;background:#fff;padding:clamp(14px,2.5vw,30px);color:#202d48;border-radius:5px;line-height:1.6;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.rv-lab .rv-head,.rv-lab .rv-action,.rv-lab .rv-result{display:flex;gap:12px 18px;justify-content:space-between;align-items:center;flex-wrap:wrap}
+.rv-lab .rv-head h2{font-size:21px;font-weight:630;margin:0}
+.rv-lab p,.rv-lab small{font-size:14px;color:#45546c;line-height:1.75;margin:6px 0}
+.rv-lab small{font-size:13px;display:block;margin:12px 0 0}
+.rv-lab .rv-plan,.rv-lab .rv-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:18px 0;gap:14px 30px}
+.rv-lab .rv-plan>div,.rv-lab .rv-metrics>div{border-top:1px solid #bac8de;padding:13px 0 0}
+.rv-lab .rv-metrics{grid-template-columns:repeat(4,minmax(0,1fr))}
+.rv-lab .rv-metrics span{display:block;font-size:13px;color:#45546b}
+.rv-lab a{font-weight:500;font-size:14px;text-underline-offset:.2em;color:#324ba0}
+.rv-lab .rv-action{justify-content:flex-start;gap:9px;padding:3px 0 16px}
+.rv-lab .rv-action button{background:white;color:#253d75;border:1px solid #b5c4e2;font-weight:550;padding:9px 17px;border-radius:6px;min-height:42px}
+.rv-lab button.rv-go,.rv-lab .rv-action button:hover{background:#283f81;color:#fff;border-color:#283f81}
+.rv-lab .rv-result{padding:12px 16px;background:#edf2fd;color:#203567;border-bottom:1px solid #acbdda;margin-top:8px}
+.rv-lab .rv-alert,.rv-lab .rv-result.rv-alert{color:#932c11;background:#fff3ed}
+.rv-lab .rv-table{overflow:auto}
+.rv-lab table{width:100%;min-width:611px;border-collapse:collapse}
+.rv-lab th,.rv-lab td{font-size:13px;padding:7px 13px;border:0;border-bottom:1px solid #e1e7f2;background:#fff;text-align:right;color:#23324e;font-weight:440}
+.rv-lab th:first-child{text-align:left}
+.rv-lab thead th,.rv-lab .rv-group th{font-weight:610;color:#263965}
+.rv-lab .rv-group th{background:#f6f8fb}
+.rv-lab details{border-top:1px solid #dce2f4;padding:12px 0 2px}
+.rv-lab details summary{font-size:14px;cursor:pointer;font-weight:550;color:#243f78}
+.rv-lab code{white-space:normal}
+@media(max-width:770px){.rv-lab .rv-plan{grid-template-columns:1fr;gap:6px}.rv-lab .rv-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.rv-lab .rv-head h2{font-size:18px}.rv-lab th,.rv-lab td{font-size:12.8px;padding:5px}.rv-lab p{font-size:13px}}

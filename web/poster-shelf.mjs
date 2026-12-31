@@ -1,6 +1,6 @@
-import {t,h,save} from './labkit.mjs?v=7fa4ffbeb7ab75'
-import {sourceURL} from './poster-editions.mjs?v=7fa4ffbeb7ab75'
-import {siteCollection,deviceCollection,unpackCollection,onDevice,collectionLabel,collectionTitle,collectionName,collectionSize,variantOf,useFrame} from './poster-collection.mjs?v=7fa4ffbeb7ab75'
+import {t,h,save} from './labkit.mjs?v=fcb0b43d787f82'
+import {sourceURL} from './poster-editions.mjs?v=fcb0b43d787f82'
+import {siteCollection,deviceCollection,unpackCollection,onDevice,collectionLabel,collectionTitle,collectionName,collectionSize,variantOf,useFrame} from './poster-collection.mjs?v=fcb0b43d787f82'
 let session=null
 const mime='application/vnd.openxmlformats-officedocument.presentationml.presentation'
 export function posterShelf({el,ctx,current,action,drop,activate,render,close,activeTab}){
@@ -17,9 +17,9 @@ export function posterShelf({el,ctx,current,action,drop,activate,render,close,ac
    const [fmt,dir]=variant.split('-')
    return `<div class="pd-select-row"><div>${choose('A0-'+dir,'A0',fmt==='A0')}${choose('90-'+dir,'90 × 120 cm',fmt==='90')}</div><div>${choose(fmt+'-P',t('竖版','Portrait'),dir==='P')}${choose(fmt+'-L',t('横版','Landscape'),dir==='L')}</div></div>`
  }
- function cards(big=false){
+ function cards(big=false,paper=variant){
     const preview=builtin()?t('放大预览','Preview'):t('查看原稿','View original')
-    return `<div class="pd-cards ${big?'roomy':''} ${variant.endsWith('L')?'horizontal':''}">${list().map(item=>{
+    return `<div class="pd-cards ${big?'roomy':''} ${paper.endsWith('L')?'horizontal':''}">${entries().filter(x=>variantOf(x)===paper).map(item=>{
       const {code}=item,used=previous()===code&&active()?.checks[0]===item.checks[0],title=collectionTitle(item),label=collectionLabel(item)
       return `<div class="pd-card">
        <button type="button" data-act="useCanvas" data-v="${code}" title="${h(label)}" aria-label="${h(t('套用 ','Apply ')+label)}" aria-pressed="${used}">
@@ -32,12 +32,42 @@ export function posterShelf({el,ctx,current,action,drop,activate,render,close,ac
       </div>`
     }).join('')}</div>`
  }
+ function showcase(){
+   if(!shelf)return `<section class="pd-welcome"><div><b>${t('PPT 海报模板库','Poster templates')}</b><small>${warning||t('正在载入 6 套设计的横竖版预览…','Loading six poster families…')}</small></div>${action('libraryAll',t(warning?'重新载入':'打开模板库',warning?'Retry':'View templates'),'pd-edition-button')}</section>`
+   return `<section class="pd-welcome" aria-label="${t('海报模板快捷选择','Quick template selection')}">
+   <div><strong>${t('PPT 海报模板','PPT templates')}</strong><small>${new Set(entries().map(a=>a.code.slice(0,2))).size} ${t('套','series')} · ${entries().length} ${t('个版式','layouts')}</small></div>
+   <div class="pd-quick-list">${list().map(a=>`<button type="button" data-act="posterQuick" data-v="${a.code}" aria-label="${h(t('套用 ','Apply ')+collectionLabel(a))}" title="${h(collectionLabel(a))}" aria-pressed="${previous()===a.code&&picked()}"><img data-private-image="${a.code}" alt=""><span>${h(collectionName(a))}</span></button>`).join('')}</div>
+   ${action('libraryAll',t('查看全部','View all')+' '+entries().length+' ↗','pd-all-btn')}
+   </section>`
+ }
+ function allLayouts(){
+   const title=builtin()?t('PPT 海报模板库','PPT poster templates'):t('我的海报模板','My poster templates')
+   const variantsList=['A0-P','A0-L','90-P','90-L'].filter(k=>variants().has(k))
+   const label=k=>(k.startsWith('90-')?'90 × 120 cm':'A0')+' · '+(k.endsWith('L')?t('横版','Landscape'):t('竖版','Portrait'))
+   const groups=variantsList.map(k=>`<section data-layout-key="${k}"><h3>${label(k)}</h3>${cards(true,k)}</section>`).join('')
+   showDialog(`<div class="pd-catalogue"><div class="pd-catalog-top"><div class="pd-row"><h2>${title} <span>${entries().length}</span></h2>${dismiss()}</div>
+    <div class="pd-filter-tabs" role="group" aria-label="${t('规格筛选','Filter by format')}">${['all',...variantsList].map(k=>`<button data-act="libraryFilter" type="button" data-v="${k}" aria-pressed="${k==='all'}">${k==='all'?t('全部','All'):label(k)}</button>`).join('')}</div></div>
+    <p class="pd-guidance">${t('单击缩略图直接套用，放大镜可看细节。保留现有研究内容、署名和图表，可撤销。','Click to apply or use the magnifier for a closer look. Your study content, authors and figures stay editable. Undo is available.')}</p>
+    ${groups}<div class="pd-guidance">${builtin()?t('所有人可编辑并导出演示版式。随包 PPTX 原稿单独保存在授权账号的素材库，在放大预览内打开。','Edit and export any layout. Original decks are in the account library, linked from the full previews.'):t('当前素材仅在此设备上读取。','This library is read only on this device.')}</div>
+   </div>`)
+ }
+ function filterFormat(k){
+   const dlg=node('dialog')
+   if(!dlg?.open||!dlg.querySelector('.pd-catalogue'))return
+   for(const a of dlg.querySelectorAll('[data-layout-key]'))a.hidden=k!=='all'&&a.dataset.layoutKey!==k
+   for(const a of dlg.querySelectorAll('[data-act="libraryFilter"]'))a.setAttribute('aria-pressed',String(a.dataset.v===k))
+   dlg.scrollTop=0
+ }
+ async function openAll(){
+   if(!shelf)await open(null,false)
+   if(shelf&&el.isConnected)allLayouts()
+ }
  function images(){
     const selected=shelf
     if(!selected)return
     for(const img of el.querySelectorAll('img[data-private-image]:not([src])')){
       const code=img.dataset.privateImage
-      selected.preview(code).then(uri=>{if(selected===shelf&&img.isConnected)img.src=uri}).catch(()=>{img.alt=t('预览校验失败','Preview checksum failed')})
+      selected.preview(code).then(uri=>{if(selected===shelf&&img.isConnected)img.src=uri}).catch(()=>{if(img.isConnected)img.alt=t('预览校验失败','Preview checksum failed')})
     }
  }
  const picked=()=>shelf?.find(previous())?.checks[0]===active()?.checks[0]&&!!active()
@@ -49,7 +79,7 @@ export function posterShelf({el,ctx,current,action,drop,activate,render,close,ac
     const desc=info?`<section class="pd-active-design"><b>${h(collectionLabel(info))}</b><div>${info.width} × ${info.height} mm · ${info.columns} ${t('栏','columns')}</div>
      ${picked()?`<div class="pd-row">${action('previewCanvas',builtin()?t('查看示例','Preview sample'):t('对照原稿','See original'),'pd-inline',info.code)}${sourceButton(info.code)}</div>`:''}
      <p>${t('画布使用原底版。题名、署名、图文与二维码来自当前工程，导出时不含模板示例内容。','The original backdrop carries your study, figures and QR code. Sample copy is excluded.')}</p></section>`:''
-    if(!shelf)return `${desc}<details open class="pd-collection-drop"><summary>${t('个人模板素材库','Private template library')}</summary>${fileButton()}<p class="pd-micro">${t('普通 PPTX 或模板压缩包请用下方的“导入海报模板”。','For regular PPTX files and ZIPs use Import poster styles below.')}</p></details>${warning?`<p role="status">${h(warning)}</p>`:''}`
+    if(!shelf)return `${desc}<div class="pd-collection-drop">${action('libraryAll',t('打开内置 PPT 模板库','Open PPT templates'),'pd-fill','','templates')}<p class="pd-micro">${t('也可导入自己的 PPTX 或素材包。','You can also open your own PPTX files or a private library.')}</p>${fileButton()}</div>${warning?`<p role="status">${h(warning)}</p>`:''}`
     const count=new Set(entries().map(x=>x.code.slice(0,2))).size
     return `<div class="pd-collection">
       <div class="pd-row"><strong>${builtin()?t('PPT 海报模板','PPT templates'):t('我的海报','My posters')}</strong>${action('libraryView',t('放大浏览','Browse'),'pd-inline','','expand')}</div>
@@ -85,7 +115,7 @@ export function posterShelf({el,ctx,current,action,drop,activate,render,close,ac
    const variants=entries().filter(d=>d.code.slice(0,2)===code.slice(0,2))
    showDialog(`<div class="pd-original"><div class="pd-row"><h2>${h(collectionTitle(item))} · ${builtin()?t('海报预览','Poster preview'):t('原稿预览','Original preview')}</h2>${dismiss()}</div>
    <div class="pd-row"><div class="pd-original-vars">${variants.map(a=>action('previewCanvas',collectionSize(a)+' '+(a.width>a.height?t('横','L'):t('竖','P')),a.code===code?'main':'',a.code)).join('')}</div>
-    ${action('libraryView',t('全部模板','Browse all'),'pd-inline')}</div>
+    ${action('libraryAll',t('全部模板','Browse all'),'pd-inline')}</div>
    <div class="pd-reference"><img data-private-image="${code}" alt="${h(collectionLabel(item))}"></div>
    <div class="pd-row"><span>${item.width} × ${item.height} mm · ${t('示例内容仅供对照','Sample content for comparison')}</span>${sourceButton(code)} ${action('useCanvas',t('套用到当前工程','Apply to my project'),'main',code)}</div></div>`)
  }
@@ -102,15 +132,21 @@ export function posterShelf({el,ctx,current,action,drop,activate,render,close,ac
  }
  async function open(file,initial=false){
     const id=++turn
-    const chosen=file?await unpackCollection(file):session||await deviceCollection()||await onDevice('read').catch(()=>null)||await siteCollection()
+    const chosen=file?await unpackCollection(file):session||await deviceCollection().catch(()=>null)||await onDevice('read').catch(()=>null)||await siteCollection()
     if(id!==turn||!chosen||!el.isConnected)return
     session=shelf=chosen;warning='';forget=false
     variant=active()?variantOf(active()):variants().has('A0-P')?'A0-P':variantOf(chosen.items[0])
     if(!list().length)variant=variantOf(chosen.items[0])
     const route=location.hash.split('/')[1]
-    if(initial&&current()?.demo&&!current()?.material&&activeTab()==='templates')await apply(chosen.find(route)?.code||list()[0].code,true)
-    else render()
-    if(initial&&route==='templates'&&el.isConnected)gallery()
+    render()
+    if(initial&&route==='templates'&&el.isConnected){allLayouts();return}
+    if(initial&&chosen.find(route))await apply(route,!!current()?.demo)
+    else if(initial&&current()?.demo&&!current()?.material&&activeTab()==='templates'){
+      const before=current(),stamp=turn
+      const candidate=list()[0].code
+      const frame=await shelf.frame(candidate)
+      if(stamp===turn&&before===current()&&before.demo&&!before.material&&activeTab()==='templates'&&!node('dialog')?.open&&el.isConnected)activate(q=>useFrame(q,frame),true)
+    }
  }
  function match(landscape,format){
     if(!active()||!picked())return null
@@ -119,7 +155,7 @@ export function posterShelf({el,ctx,current,action,drop,activate,render,close,ac
  }
  const switchTo=code=>ctx.work(t('正在套用底版','Applying the layout'),()=>apply(code))
  const events={
-   libraryView:gallery,previewCanvas:b=>preview(b.dataset.v),
+   libraryView:gallery,libraryAll:openAll,libraryFilter:b=>filterFormat(b.dataset.v),posterQuick:b=>switchTo(b.dataset.v),previewCanvas:b=>preview(b.dataset.v),
    useCanvas:b=>switchTo(b.dataset.v),
    libraryVariant:b=>{
       variant=b.dataset.v
@@ -144,9 +180,9 @@ export function posterShelf({el,ctx,current,action,drop,activate,render,close,ac
       ++turn;session=shelf=await siteCollection();forget=false;render()
    },noClear:()=>{forget=false;render()}
  }
- return {panel,images,open,events,match,switchTo,
-    headline:()=>shelf?action('libraryView',t('PPT 模板','Templates')+' · '+entries().length,'pd-edition-button','','templates'):'',
+ return {panel,images,open,events,match,switchTo,showcase,
+    headline:()=>action('libraryAll',t('模板库','Templates')+(shelf?' · '+entries().length:''),'pd-edition-button','','templates'),
     focus:()=>{if(active()&&shelf?.find(active().code))variant=variantOf(active())},
-    init:async()=>{try{await open(null,true)}catch(e){warning=t('本机素材库未载入。可重新选择素材包。','The local collection did not load. Reopen it from the ZIP.');if(el.isConnected)render()}}
+    init:async()=>{try{await open(null,true)}catch(e){warning=t('未能载入海报资源，点击重试或导入自己的 PPTX。','Some poster assets could not load. Retry or import your own PPTX.');if(el.isConnected)render()}}
  }
 }

@@ -1,12 +1,12 @@
-import {snapshot as captureReading} from './publishing-reading.mjs?v=7fa4ffbeb7ab75'
-import {blotProfile,blotRead,blotGroups} from './research-reading.mjs?v=7fa4ffbeb7ab75'
-import {sendTo,packageFigure} from './handoffs.mjs?v=7fa4ffbeb7ab75'
-import {t,h,field,select,area,items,table,styleSheet,listenWhileMounted,useButtons,save,zip,asPNG,palette,sha,n,svgText,svgLine} from './labkit.mjs?v=7fa4ffbeb7ab75'
-import {clamp,guess,profiles,decodeSource,initial,testImage,validate,measure,rect,shift,initialLane,rowBand,evenly,log,unreview} from './blot-core.mjs?v=7fa4ffbeb7ab75'
-import {warning,blotSVG,pngURL,quantities,methods,roiBundle,groupSVG,evidence} from './blot-output.mjs?v=7fa4ffbeb7ab75'
-import {inset,windows,cropTable} from './blot-insets.mjs?v=7fa4ffbeb7ab75'
-import {detectPeaks,parseMarks,markerControls,auditDelta} from './blot-markers.mjs?v=7fa4ffbeb7ab75'
-import {path,domain,scale} from './atlas-chart.mjs?v=7fa4ffbeb7ab75'
+import {snapshot as captureReading} from './publishing-reading.mjs?v=fcb0b43d787f82'
+import {blotProfile,blotRead,blotGroups} from './research-reading.mjs?v=fcb0b43d787f82'
+import {sendTo,packageFigure} from './handoffs.mjs?v=fcb0b43d787f82'
+import {t,h,field,select,area,items,table,styleSheet,listenWhileMounted,useButtons,save,zip,asPNG,palette,sha,n,svgText,svgLine} from './labkit.mjs?v=fcb0b43d787f82'
+import {clamp,guess,profiles,decodeSource,initial,testImage,validate,measure,rect,shift,initialLane,rowBand,evenly,log,unreview} from './blot-core.mjs?v=fcb0b43d787f82'
+import {warning,blotSVG,pngURL,quantities,methods,roiBundle,groupSVG,evidence} from './blot-output.mjs?v=fcb0b43d787f82'
+import {inset,windows,cropTable} from './blot-insets.mjs?v=fcb0b43d787f82'
+import {detectPeaks,parseMarks,markerControls,auditDelta} from './blot-markers.mjs?v=fcb0b43d787f82'
+import {path,domain,scale} from './atlas-chart.mjs?v=fcb0b43d787f82'
 const assets=[]
 let current=0,step='position',zoom=1,tool='move',hide=false,selectedLane=1,selectedBand=0
 const btn=(name,label,cls='',more='')=>`<button class="${cls}" data-act="${name}" ${more}>${label}</button>`

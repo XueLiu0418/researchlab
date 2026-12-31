@@ -1,9 +1,9 @@
-import {moduleLabels as labels} from './module-labels.mjs?v=7fa4ffbeb7ab75'
-import {sha} from './labkit.mjs?v=7fa4ffbeb7ab75'
+import {moduleLabels as labels} from './module-labels.mjs?v=fcb0b43d787f82'
+import {sha} from './labkit.mjs?v=fcb0b43d787f82'
 export const label=(key,t)=>labels[key]?t(...labels[key]):key
 export let bookPromise=null
 export function protocols(){
- if(!bookPromise)bookPromise=fetch(new URL('./standards.json?v=7fa4ffbeb7ab75',import.meta.url)).then(v=>{if(!v.ok)throw Error('standards.json?v=7fa4ffbeb7ab75');return v.json()}).catch(e=>{bookPromise=null;throw e})
+ if(!bookPromise)bookPromise=fetch(new URL('./standards.json?v=fcb0b43d787f82',import.meta.url)).then(v=>{if(!v.ok)throw Error('standards.json?v=fcb0b43d787f82');return v.json()}).catch(e=>{bookPromise=null;throw e})
  return bookPromise
 }
 export function current(){

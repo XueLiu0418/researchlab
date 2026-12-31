@@ -1,6 +1,6 @@
-import {t,sha} from './labkit.mjs?v=7fa4ffbeb7ab75'
-import {ok,number,absent,idrx,timeRx,inferRole,inferred,unique,sorted,heartInfo,heartTables,multinational,toCSV,sourceCredit} from './cohort-data.mjs?v=7fa4ffbeb7ab75'
-import {cleanCSV} from './fabric-engine.mjs?v=7fa4ffbeb7ab75'
+import {t,sha} from './labkit.mjs?v=fcb0b43d787f82'
+import {ok,number,absent,idrx,timeRx,inferRole,inferred,unique,sorted,heartInfo,heartTables,multinational,toCSV,sourceCredit} from './cohort-data.mjs?v=fcb0b43d787f82'
+import {cleanCSV} from './fabric-engine.mjs?v=fcb0b43d787f82'
 export const units={same:['','',1],lbkg:['lb','kg',0.45359237],gkg:['g','kg',.001],incm:['in','cm',2.54],mcm:['m','cm',100],cmm:['cm','m',.01],month:['mo','y',1/12],dayyear:['d','y',1/365.25],pct:['1','%',100],proportion:['%','1',.01],mgdl:['mg/dL','g/L',.01],gdl:['g/dL','g/L',10],kpa:['kPa','mmHg',7.50061683],temp:['°F','°C',5/9,-32*5/9],linear:['','',1,0]}
 export const format='ResearchLab.cohorts/1'
 export const reasons=()=>({missing:t('零星缺失','Item missing'),unavailable:t('未采集','Not collected'),incompatible:t('定义不兼容','Incompatible'),unconfirmed:t('整列无有效值','No valid values at site'),partial:t('部分可比，隔离','Partial, excluded'),out_of_range:t('超出范围','Out of range'),invalid:t('格式异常','Invalid value'),unknown_code:t('未映射代码','Unmapped code'),excluded:t('不适用','Not applicable')})

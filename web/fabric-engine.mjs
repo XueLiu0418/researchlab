@@ -1,6 +1,6 @@
 // In-memory, anchor-preserving, many-source linkage. No implicit fuzzy match,
 // row multiplication, post-index substitution, or train/test imputation.
-import {t,sha,parseCSV} from './labkit.mjs?v=7fa4ffbeb7ab75'
+import {t,sha,parseCSV} from './labkit.mjs?v=fcb0b43d787f82'
 import {Papa} from './vendor/research.mjs'
 const miss=v=>v==null||/^(?:|NA|n\/a|null|NaN|none|\.)$/i.test(String(v).trim())
 const number=v=>/^[+-]?(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?$/i.test(String(v))&&Number.isFinite(+v)

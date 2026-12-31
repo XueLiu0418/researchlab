@@ -1,13 +1,13 @@
-import {catalogue,fetchPlate} from './poster-editions.mjs?v=7fa4ffbeb7ab75'
+import {catalogue,fetchPlate} from './poster-editions.mjs?v=fcb0b43d787f82'
 export async function siteCollection(){
  const items=validateManifest(await catalogue())
  const selected=library(items,async k=>fetchPlate(k.split('/').at(-1).split('.')[0]),null,'edition')
  selected.preview=async code=>dataURI(await fetchPlate(code,true),'png')
  return selected
 }
-import {t,sha} from './labkit.mjs?v=7fa4ffbeb7ab75'
+import {t,sha} from './labkit.mjs?v=fcb0b43d787f82'
 import {unzipSync,strFromU8} from './vendor/research.mjs'
-import {applyMaterial,verifyMaterial} from './poster-materials.mjs?v=7fa4ffbeb7ab75'
+import {applyMaterial,verifyMaterial} from './poster-materials.mjs?v=fcb0b43d787f82'
 const unavailable=()=>Error(t('素材库读取失败，请选用完整的海报素材包。','Cannot open this library. Choose an intact poster collection.'))
 const check=o=>{if(!o)throw unavailable()}
 const within=(x,min,max)=>typeof x==='number'&&Number.isFinite(x)&&x>=min&&x<=max

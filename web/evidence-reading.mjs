@@ -1,6 +1,6 @@
-import {locale,dec as f,extent,finite,direction,readNote as note,figureGuide,readingFile} from './figure-reading.mjs?v=7fa4ffbeb7ab75'
-import {counts,interval} from './review-figures.mjs?v=7fa4ffbeb7ab75'
-import {original,ratios} from './review-core.mjs?v=7fa4ffbeb7ab75'
+import {locale,dec as f,extent,finite,direction,readNote as note,figureGuide,readingFile} from './figure-reading.mjs?v=fcb0b43d787f82'
+import {counts,interval} from './review-figures.mjs?v=fcb0b43d787f82'
+import {original,ratios} from './review-core.mjs?v=fcb0b43d787f82'
 export function evidenceNote(p,a,type,page=0){
  const t=locale(),z=counts(p)
  if(type==='flow')return note(t('筛选流图','Study selection'),t('从导入记录到去重、筛选、全文排除和最终纳入。','Records progress through deduplication, screening, full text review and inclusion.'),

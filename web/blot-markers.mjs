@@ -1,5 +1,5 @@
-import {profiles,clamp} from './blot-core.mjs?v=7fa4ffbeb7ab75'
-import {t,n,field,select,h,csv} from './labkit.mjs?v=7fa4ffbeb7ab75'
+import {profiles,clamp} from './blot-core.mjs?v=fcb0b43d787f82'
+import {t,n,field,select,h,csv} from './labkit.mjs?v=fcb0b43d787f82'
 const quant=(a,p)=>{const z=Array.from(a).sort((x,y)=>x-y);return z[Math.floor((z.length-1)*p)]}
 export function detectPeaks(im,lane,mode,sensitivity=.22){
  if(!lane||lane.x<0||lane.w<=1||lane.x+lane.w>im.width)throw Error(t('请在泳道表中先指定标尺泳道。','First assign a marker lane in the lane table.'))
