@@ -1,4 +1,4 @@
-import {researchPlots,mapNote} from './plot-reading.mjs?v=fcb0b43d787f82'
+import {researchPlots,mapNote} from './plot-reading.mjs?v=75c45309f7193f'
 // Country paths and Queen neighbours are packaged locally. No external tiles.
 let seed=null,world;
 export function fromGBD(filters){seed=filters}

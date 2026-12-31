@@ -1,5 +1,5 @@
-import {parseCSV,t,sha} from './labkit.mjs?v=fcb0b43d787f82'
-import {effect,measures} from './review-core.mjs?v=fcb0b43d787f82'
+import {parseCSV,t,sha} from './labkit.mjs?v=75c45309f7193f'
+import {effect,measures} from './review-core.mjs?v=75c45309f7193f'
 export const keys={
  binary:['event_t','n_t','event_c','n_c'],
  continuous:['mean_t','sd_t','n_t','mean_c','sd_c','n_c'],

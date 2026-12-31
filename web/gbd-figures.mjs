@@ -1,5 +1,5 @@
-import {manuscript,xy,interval,matrix,unique,valid,domain,short,tick} from './atlas-chart.mjs?v=fcb0b43d787f82'
-import {palette,t,n,svgText} from './labkit.mjs?v=fcb0b43d787f82'
+import {manuscript,xy,interval,matrix,unique,valid,domain,short,tick} from './atlas-chart.mjs?v=75c45309f7193f'
+import {palette,t,n,svgText} from './labkit.mjs?v=75c45309f7193f'
 const by=(a,k)=>unique(a.map(d=>d[k]))
 function trend(x,key,name,col=0,meta={}){
  return {data:x.map(r=>({x:r.year,y:r[key],lo:r.lower,hi:r.upper})),line:true,name,color:palette()[col],shape:col,gaps:true,...meta}

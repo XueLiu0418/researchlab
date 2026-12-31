@@ -1,7 +1,7 @@
-import {colors,labels,plate,ink,white,muted,light,wash,seg,box,mid,end,glyph,tip,mark,ci,axisRange,axes,trace,area,short,tick,turns} from './clinical-art.mjs?v=fcb0b43d787f82'
-import {attachNotes} from './analysis-plate.mjs?v=fcb0b43d787f82'
-import {readNote,dec,pct} from './figure-reading.mjs?v=fcb0b43d787f82'
-import {showP} from './variant-stats.mjs?v=fcb0b43d787f82'
+import {colors,labels,plate,ink,white,muted,light,wash,seg,box,mid,end,glyph,tip,mark,ci,axisRange,axes,trace,area,short,tick,turns} from './clinical-art.mjs?v=75c45309f7193f'
+import {attachNotes} from './analysis-plate.mjs?v=75c45309f7193f'
+import {readNote,dec,pct} from './figure-reading.mjs?v=75c45309f7193f'
+import {showP} from './variant-stats.mjs?v=75c45309f7193f'
 
 export const variantRefs=[['STREGA','https://pubmed.ncbi.nlm.nih.gov/19297801/'],['GWAS-SSF','https://www.ebi.ac.uk/gwas/docs/summary-statistics-format/'],['qqman','https://github.com/stephenturner/qqman'],['GWAS Catalog','https://www.ebi.ac.uk/gwas/docs/programmatic-access/rest-api/']]
 const points=(values,x,y,col,radius=1.8)=>{

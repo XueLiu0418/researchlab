@@ -44,7 +44,7 @@ html body .toolcell:focus-within .plate.method-plot{transform:scale(1.05)}
 @media(prefers-reduced-motion:reduce){html body .plate.method-plot{transition:none;transform:none!important}}
 /* Portable interface typefaces */
 @font-face{font-family:ResearchInter;src:url("./vendor/InterLatin.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
-@font-face{font-family:ResearchSC;src:url("./vendor/ResearchSansSC.woff2?v=fcb0b43d787f82") format("woff2");font-weight:100 900;font-style:normal;font-display:swap;unicode-range:U+3000-9FFF,U+FF00-FFEF}
+@font-face{font-family:ResearchSC;src:url("./vendor/ResearchSansSC.woff2?v=75c45309f7193f") format("woff2");font-weight:100 900;font-style:normal;font-display:swap;unicode-range:U+3000-9FFF,U+FF00-FFEF}
 :root{--rl-sans:ResearchInter,ResearchSC,"Segoe UI","PingFang SC","Microsoft YaHei UI","Microsoft YaHei","Noto Sans CJK SC",Arial,sans-serif}
 html:root,html body,html body :is(button,select,input,option,textarea,dialog,output,.brand b,.brand span,.lx,.sc,.st){font-family:var(--rl-sans);font-optical-sizing:auto}
 html body :is(input,output,th,td,.lx-stat,.lg-compare,.lg-lags,.ce-estimate,.pa-estimate,.metric,.stat){font-variant-numeric:lining-nums tabular-nums}

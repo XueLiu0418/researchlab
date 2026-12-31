@@ -1,6 +1,6 @@
-import {t,h,table,save,zip,csv,items,select,styleSheet,listenWhileMounted,useButtons} from './labkit.mjs?v=fcb0b43d787f82'
-import {prepare,methods,example,analysis} from './r-analysis.mjs?v=fcb0b43d787f82'
-import {runTemplate,closeR} from './r-runtime.mjs?v=fcb0b43d787f82'
+import {t,h,table,save,zip,csv,items,select,styleSheet,listenWhileMounted,useButtons} from './labkit.mjs?v=75c45309f7193f'
+import {prepare,methods,example,analysis} from './r-analysis.mjs?v=75c45309f7193f'
+import {runTemplate,closeR} from './r-runtime.mjs?v=75c45309f7193f'
 let key='welch',input=null,mapping=[],source='',groups=[],run,demonstration=true
 const fallback={glm:[1,3],fisher:[0,3],paired:[1,2],lm:[1,2],pearson:[1,2],spearman:[1,2]}
 const button=(name,label,css='')=>`<button type="button" class="${css}" data-act="${name}">${label}</button>`

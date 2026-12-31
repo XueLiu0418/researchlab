@@ -1,6 +1,6 @@
 // Local, editable Word export. Only explicitly attached chart previews are used.
-import {pngInfo} from './reading-visual.mjs?v=fcb0b43d787f82'
-import {Document,Packer,Paragraph,TextRun,ImageRun,HeadingLevel,AlignmentType,Header,Footer,PageNumber,BorderStyle} from './vendor/word.mjs?v=fcb0b43d787f82'
+import {pngInfo} from './reading-visual.mjs?v=75c45309f7193f'
+import {Document,Packer,Paragraph,TextRun,ImageRun,HeadingLevel,AlignmentType,Header,Footer,PageNumber,BorderStyle} from './vendor/word.mjs?v=75c45309f7193f'
 const strip=v=>String(v??'').replace(/[\x00-\x08\x0b-\x0c\x0e-\x1f\ufffe\uffff]/g,'').replace(/\s*\r?\n\s*/g,' ')
 const fonts={ascii:'Arial',hAnsi:'Arial',eastAsia:'Microsoft YaHei',cs:'Arial'}
 const colour='192D51',action='324E97',sub='465C7A'

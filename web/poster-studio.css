@@ -146,3 +146,6 @@ main:has(.pd){width:min(1450px,95%);margin:20px auto 32px}
 @media(max-width:790px){.pd .pd-quick-list button{flex-direction:column;gap:4px}.pd .pd-catalogue .pd-cards.roomy.horizontal{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:580px){.pd .pd-catalog-top{top:-10px}.pd .pd-catalogue .pd-cards.roomy{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.pd .pd-catalogue .pd-cards.roomy.horizontal .pd-card-preview{height:120px}.pd .pd-welcome small,.pd .pd-welcome strong{display:block}.pd .pd-quick-list{gap:2px}.pd .pd-quick-list button{font-size:11px;padding:3px 1px}.pd .pd-filter-tabs{gap:4px}.pd .pd-filter-tabs button{font-size:12px;padding:5px 8px}.pd .pd-modal .pd-catalog-top h2{font-size:17px}.pd .pd-head .pd-edition-button{grid-column:span 2}.pd .pd-welcome .pd-quick-list img{height:37px;width:28px}}
 @media(max-width:425px){.pd .pd-quick-list{grid-template-columns:repeat(3,minmax(0,1fr))}.pd .pd-quick-list button{flex-direction:row;line-height:1.25;text-align:left;font-size:11.5px;padding:3px}}
+.pd .pd-head .pd-path{flex-wrap:wrap;gap:7px;height:auto}
+.pd .pd-path button.pd-bridge{background:transparent;color:#244986;font-size:inherit;padding:1px 2px;min-height:0;height:auto;border:0;box-shadow:none;border-radius:0;cursor:pointer}
+.pd .pd-path button.pd-bridge:hover{text-decoration:underline;text-underline-offset:3px}

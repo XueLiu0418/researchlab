@@ -1,5 +1,5 @@
-import {t,n} from './labkit.mjs?v=fcb0b43d787f82'
-import {roleKey,allKeys,check,missing,isbin,requireReviewed} from './clinical-core.mjs?v=fcb0b43d787f82'
+import {t,n} from './labkit.mjs?v=75c45309f7193f'
+import {roleKey,allKeys,check,missing,isbin,requireReviewed} from './clinical-core.mjs?v=75c45309f7193f'
 export const sum=v=>v.reduce((a,b)=>a+b,0)
 export const mean=v=>sum(v)/v.length
 export const variance=v=>{const a=mean(v);return sum(v.map(x=>(x-a)**2))/(v.length-1)}

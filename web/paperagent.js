@@ -1,10 +1,10 @@
-import {snapshot} from './publishing-reading.mjs?v=fcb0b43d787f82'
-import {paperRead} from './research-reading.mjs?v=fcb0b43d787f82'
-import {styleSheet,t,h,n,field,select,area,save,zip,table,sha,csv,parseCSV,listenWhileMounted,useButtons,asPNG,palette} from './labkit.mjs?v=fcb0b43d787f82'
-import {refs,methods,workflows,paperDemo,sampleFile,loadText,inspectPaper,collectCode,analysisFigure,analysisNote,contracts,agentFiles,planOf} from './paper-pipeline.mjs?v=fcb0b43d787f82'
-import {agreementDemo,baMeta,pefrDigest,brief,diagnosis,editor,bindReferences,compareActions,reconciliation,initRef,diffView} from './reconcile.mjs?v=fcb0b43d787f82'
-import {manuscript} from './manuscript-reader.mjs?v=fcb0b43d787f82'
-import {packageFigure,sendTo,receive} from './handoffs.mjs?v=fcb0b43d787f82'
+import {snapshot} from './publishing-reading.mjs?v=75c45309f7193f'
+import {paperRead} from './research-reading.mjs?v=75c45309f7193f'
+import {styleSheet,t,h,n,field,select,area,save,zip,table,sha,csv,parseCSV,listenWhileMounted,useButtons,asPNG,palette} from './labkit.mjs?v=75c45309f7193f'
+import {refs,methods,workflows,paperDemo,sampleFile,loadText,inspectPaper,collectCode,analysisFigure,analysisNote,contracts,agentFiles,planOf} from './paper-pipeline.mjs?v=75c45309f7193f'
+import {agreementDemo,baMeta,pefrDigest,brief,diagnosis,editor,bindReferences,compareActions,reconciliation,initRef,diffView} from './reconcile.mjs?v=75c45309f7193f'
+import {manuscript} from './manuscript-reader.mjs?v=75c45309f7193f'
+import {packageFigure,sendTo,receive} from './handoffs.mjs?v=75c45309f7193f'
 const initial=()=>({pages:[],name:'',hash:'',sourceText:'',repo:'',revision:'',title:'',doi:'',question:'',method:'',csv:'',code:null,demo:false,reference:null,
   analysis:null,reviewed:[],run:null,check:null,claim:'',caption:'',dataSource:'',units:'',config:null,columns:[],excerpts:false,includeOutput:false,includeData:false,step:0,plot:'auto',confirmed:false,disclosure:'',log:[],acceptanceCSV:'',acceptanceN:null,query:''})
 let memory=null
@@ -136,7 +136,7 @@ export async function mount(main,ctx){
    return `<section class="lx-panel">${title('04',t('图版与论证','Figure and claim'),link('figure'))}
    <div class="lx-grid">${field('claim',t('这张图支持的主要发现','Finding supported by the figure'),s.claim,'maxlength="500"')}${field('units',t('测量单位、分母与时间点','Units, denominator and timing'),s.units,'maxlength="280"')}</div>
    <div class="lx-between">${select('plot',t('排版模板','Figure layout'),opts,s.plot)}
-   <div class="lx-controls">${act('svg','SVG')}${act('png','PNG · 600 ppi')}${act('figstudio',t('精调组图','Figure studio'))}${act('poster',t('放入海报','Send to poster'))}</div></div>
+   <div class="lx-controls">${act('svg','SVG')}${act('png','PNG · 600 ppi')}${act('figstudio',t('精调组图','Figure studio'))}${act('roadmap',t('图形摘要','Graphical abstract'))}${act('poster',t('放入海报','Send to poster'))}</div></div>
    ${brief(s)?`<div class="pc-banner" data-brief><span>${h(brief(s))}</span>${act('reviewRef',t('查看逐项差异','Review differences'))}</div>`:''}
    <div class="lx-chart pa-chart ${s.plot==='auto'?'':'thin'}">${s.graph}</div>${paperRead(s,analysisNote(r),methods()[s.method][6])}
    ${area('caption',t('图注草稿，需核对独立样本数、区间与统计方法','Caption draft. Check independent N, intervals and tests.'),s.caption,3,'maxlength="2000"')}
@@ -340,6 +340,7 @@ export async function mount(main,ctx){
    png:wrap(t('生成高分辨率图版','Rendering'),async()=>save('paper-figure.png',await asPNG(s.graph,s.plot==='auto'?4323:2102),'image/png')),
    redraw:async()=>save('figure-sources.zip',zip({'figure.svg':s.graph,'figure-data.json':JSON.stringify({panels:s.run.panels,colors:palette(),claim:s.claim,units:s.units}),'redraw.py':await loadText('redraw.py.txt'),'caption.txt':s.caption}),'application/zip'),
    figstudio:()=>sendTo('figstudio',{figures:s.run.panels.map((v,i)=>({...packageFigure(analysisFigure(s.run,'single:'+i,false),v.title,s.dataSource,JSON.stringify(v),i===0?analysisNote(s.run):'',snapshot(paperRead({...s,plot:'single:'+i},analysisNote(s.run),methods()[s.method][6]))),caption:v.caption||[v.xlabel,v.ylabel,s.units].filter(Boolean).join(' · ')})),title:s.title,claim:s.claim,note:[s.caption,brief(s),s.disclosure].filter(Boolean).join('\n')}),
+   roadmap:()=>sendTo('roadmap',{mode:'abstract',...packageFigure(s.graph,s.caption,s.dataSource,'','',snapshot(root)),project:{title:s.title,question:s.question,takeaway:s.claim,results:analysisNote(s.run),methods:methods()[s.method][6],limits:[brief(s),s.disclosure].filter(Boolean).join(' · '),sources:[s.dataSource,s.doi].filter(Boolean).join(' / ')}}),
    poster:()=>sendTo('poster',{...packageFigure(s.graph,s.caption,s.dataSource,'','',snapshot(root)),project:{title:s.title,question:s.question,takeaway:s.claim,results:analysisNote(s.run),methods:methods()[s.method][6],limits:[brief(s),s.disclosure].filter(Boolean).join(' · '),sources:[s.dataSource,s.doi].filter(Boolean).join(' / ')}}),
    build:wrap(t('构建可重复调用的智能体','Building a reusable agent'),async()=>{
       if(!s.title.trim())throw Error(t('请先设置研究标题。','Supply a project title.'))

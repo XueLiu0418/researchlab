@@ -1,12 +1,12 @@
-import {initialPoster,posterFields,formats,themes,themeNames,drawPoster,layoutPoster,demoText} from './poster-layout.mjs?v=fcb0b43d787f82'
-import {toPDF,toPPTX,restoreProject,paper2PosterKit,projectContents} from './poster-export.mjs?v=fcb0b43d787f82'
-import {manuscript,structuredExcerpt,pageCanvas} from './manuscript-reader.mjs?v=fcb0b43d787f82'
-import {loadPanel} from './figure-files.mjs?v=fcb0b43d787f82'
-import {receive,sendTo} from './handoffs.mjs?v=fcb0b43d787f82'
-import {styleSheet,h,t,english,field,select,area,listenWhileMounted,useButtons,save,zip,asPNG,palette,sha} from './labkit.mjs?v=fcb0b43d787f82'
-import {posterShelf} from './poster-shelf.mjs?v=fcb0b43d787f82'
-import {collectionLabel} from './poster-collection.mjs?v=fcb0b43d787f82'
-import {presets,applyMaterial,materialLabel,materialPack,filesToMaterials} from './poster-materials.mjs?v=fcb0b43d787f82'
+import {initialPoster,posterFields,formats,themes,themeNames,drawPoster,layoutPoster,demoText} from './poster-layout.mjs?v=75c45309f7193f'
+import {toPDF,toPPTX,restoreProject,paper2PosterKit,projectContents} from './poster-export.mjs?v=75c45309f7193f'
+import {manuscript,structuredExcerpt,pageCanvas} from './manuscript-reader.mjs?v=75c45309f7193f'
+import {loadPanel} from './figure-files.mjs?v=75c45309f7193f'
+import {receive,sendTo} from './handoffs.mjs?v=75c45309f7193f'
+import {styleSheet,h,t,english,field,select,area,listenWhileMounted,useButtons,save,zip,asPNG,palette,sha} from './labkit.mjs?v=75c45309f7193f'
+import {posterShelf} from './poster-shelf.mjs?v=75c45309f7193f'
+import {collectionLabel} from './poster-collection.mjs?v=75c45309f7193f'
+import {presets,applyMaterial,materialLabel,materialPack,filesToMaterials} from './poster-materials.mjs?v=75c45309f7193f'
 let kept=null,books=[]
 const fileHref=name=>new URL('./samples/'+name,import.meta.url).href
 const symbol=(name,d=17)=>`<svg class="pd-icon" width="${d}" height="${d}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${({
@@ -24,7 +24,7 @@ const names=()=>({templates:t('模板','Templates'),source:t('导入','Import'),
 const sectionKeys=['question','methods','results','conclusion','limits']
 const showType=k=>k==='logo'||k.startsWith('fig')?'figure':k==='colors'?'design':'text'
 const limit=(v,m,M)=>Math.max(m,Math.min(M,v))
-import {airway,publishGuide,safeReading} from './publishing-reading.mjs?v=fcb0b43d787f82'
+import {airway,publishGuide,safeReading} from './publishing-reading.mjs?v=75c45309f7193f'
 export async function posterDemo(){
  const files=await Promise.all(['heat','effects','pca'].map(async(k,i)=>{
     const res=await fetch(fileHref('poster-'+k+'.svg'))
@@ -137,7 +137,7 @@ export async function mount(main,ctx){
  }
  function importPanel(){
     return `<div class="pd-row"><strong>${t('从论文提取内容','Extract from a paper')}</strong></div>
-    ${drop('paper',t('导入论文','Import a paper'),'PDF · TXT · Markdown','.pdf,.txt,.md,.markdown','','source')}
+    ${drop('paper',t('导入论文','Import a paper'),'DOCX · PPTX · PDF · TXT · Markdown','.docx,.pptx,.pdf,.txt,.md,.markdown','','source')}
     <p class="pd-micro">${t('按章节标题提取原句并标页码。仅处理带文字的 PDF，作者、机构和结论请自行核对。','Sections are extracted verbatim where possible. Verify authors, affiliations and conclusions. A text layer is required.')}</p>
     ${imported?.isPDF?act('crop',t('从 PDF 框选原图','Select an area in the PDF'),'pd-fill','','figure'):''}
     <details><summary>${t('粘贴结构式摘要','Paste a structured abstract')}</summary>${area('draft',t('题名、背景、方法、结果、结论','Title, background, methods, results, conclusions'),draft,8)}${act('abstract',t('提取原句','Extract sections'),'pd-fill')}</details>
@@ -232,7 +232,7 @@ export async function mount(main,ctx){
  }
  function render(){
    const expanded=el.classList.contains('expanded')
-   el.innerHTML=`<div class="pd-head"><div><div class="pd-path"><a href="#tools">${t('全部工具','Tools')}</a><span>/</span><a href="#poster/classic">${t('基础版','Classic')}</a></div><h1>${t('学术海报设计室','Poster studio')}</h1></div>
+   el.innerHTML=`<div class="pd-head"><div><div class="pd-path"><a href="#tools">${t('全部工具','Tools')}</a><span>/</span><a href="#poster/classic">${t('基础版','Classic')}</a><span>/</span>${act('diagram',t('技术路线图','Study roadmap'),'pd-bridge','map')}<span>/</span>${act('diagram',t('图形摘要','Graphical abstract'),'pd-bridge','abstract')}</div><h1>${t('学术海报设计室','Poster studio')}</h1></div>
    <div class="pd-actions">${collection.headline()}${act('import',t('导入论文','Import paper'),'','','upload')}${act('project',t('保存工程','Save project'),'','','download')}${act('pptx',t('可编辑 PPTX','Editable PPTX'))}${act('pdf',t('导出 PDF','Export PDF'),'main','','download')}</div></div>
    ${collection.showcase()}
    <div class="pd-window">
@@ -446,7 +446,7 @@ export async function mount(main,ctx){
  el.addEventListener('drop',ev=>{
    if(!ev.dataTransfer.files.length)return
    ev.preventDefault()
-   const arr=Array.from(ev.dataTransfer.files),key=ev.target.closest('.pd-drop')?.querySelector('input')?.dataset.file||(/\.(pptx|potx|json)$/i.test(arr[0].name)?'materials':/\.zip$/i.test(arr[0].name)?'project':/\.(pdf|md|txt)$/i.test(arr[0].name)?'paper':'figs')
+   const arr=Array.from(ev.dataTransfer.files),key=ev.target.closest('.pd-drop')?.querySelector('input')?.dataset.file||(/\.(pptx|potx|json)$/i.test(arr[0].name)?'materials':/\.zip$/i.test(arr[0].name)?'project':/\.(docx|pdf|md|txt)$/i.test(arr[0].name)?'paper':'figs')
    ctx.work(t('正在导入','Importing'),()=>filesIn(key,arr))
  })
  el.addEventListener('keydown',ev=>{
@@ -494,9 +494,15 @@ export async function mount(main,ctx){
    palette:()=>{snapshot();[p.base,p.accent]=palette();render()},
    issue:b=>selectBlock(b.dataset.v),release:()=>{snapshot();delete p.overrides[selected];delete p.scales[selected];render()},
    reset:()=>{snapshot();p.overrides={};p.scales={};render()},
+   diagram:btn=>{
+      remember()
+      const project={...p.text},f=p.figures?.[0]
+      const asset=f&&btn.dataset.v==='abstract'?{file:new File([f.ext==='svg'?f.svg:f.bytes],'figure.'+f.ext),label:f.label}:{}
+      sendTo('roadmap',{...asset,project,source:p.origin||t('海报设计室','Poster studio'),mode:btn.dataset.v,text:[p.text.title,p.text.question,p.text.methods,p.text.results,p.text.takeaway].filter(Boolean).join('\n')})
+   },
    figstudio:async()=>{
       if(!p.figures.length)throw Error(t('请先添加图表。','Add figures first.'))
-      const r=await fetch(new URL('./figstudio.js?v=fcb0b43d787f82',import.meta.url),{method:'HEAD'})
+      const r=await fetch(new URL('./figstudio.js?v=75c45309f7193f',import.meta.url),{method:'HEAD'})
       if(!r.ok||!r.headers.get('content-type')?.includes('javascript')){tab='quality';inspector();throw Error(t('请先导出 SVG 或工程。','Export SVG or the project first.'))}
       sendTo('figstudio',{panels:p.figures,title:p.text.title})
    }

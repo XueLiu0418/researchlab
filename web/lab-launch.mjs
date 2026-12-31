@@ -1,4 +1,4 @@
-import {styleSheet,h,t,listenWhileMounted} from './labkit.mjs?v=fcb0b43d787f82'
+import {styleSheet,h,t,listenWhileMounted} from './labkit.mjs?v=75c45309f7193f'
 const glyphs={
  moe:'<path d="M4 16h5l8-10h7M9 16h15M9 16l8 10h7" stroke-width="1.7"/><path d="M9 12l4 4-4 4-4-4Z" fill="currentColor"/><circle cx="26" cy="6" r="3"/><circle cx="26" cy="16" r="3" fill="currentColor" fill-opacity=".28"/><circle cx="26" cy="26" r="3"/>',
  proteome:'<path d="M6 26h22M6 26V5M10 23v-6m4 6V8m4 15v-8m4 8V6m4 17v-3"/><circle cx="14" cy="6" r="1.7"/><circle cx="22" cy="4" r="1.7" fill="currentColor"/>',

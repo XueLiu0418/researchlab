@@ -1,5 +1,5 @@
 import sanitize from './vendor/purify.mjs'
-import {h,t,sha,utf8,svgText,svgFrame,palette,asPNG,save} from './labkit.mjs?v=fcb0b43d787f82'
+import {h,t,sha,utf8,svgText,svgFrame,palette,asPNG,save} from './labkit.mjs?v=75c45309f7193f'
 const invalid=(ok,cn,en)=>{if(!ok)throw Error(t(cn,en))}
 const MAX=24*1024*1024
 const opts='svg g image title desc text tspan rect circle ellipse path line polyline polygon defs use symbol clipPath mask pattern linearGradient radialGradient stop textPath marker'.split(' ')
@@ -72,7 +72,7 @@ export function rekey(svg,k){
  return svg.replace(/(\sid=")v(\d+)(")/g,'$1p'+k+'v$2$3').replace(/(\s(?:xlink:)?href="#)v(\d+)(")/g,'$1p'+k+'v$2$3').replace(/url\(#v(\d+)\)/g,'url(#p'+k+'v$1)')
 }
 export const toData=file=>new Promise((ok,bad)=>{const reader=new FileReader();reader.onerror=()=>bad(Error(icon()));reader.onload=()=>ok(reader.result);reader.readAsDataURL(file)})
-import {safeReading} from './publishing-reading.mjs?v=fcb0b43d787f82'
+import {safeReading} from './publishing-reading.mjs?v=75c45309f7193f'
 export async function loadPanel(file,label='',meta={}){
  invalid(file?.size>0&&file.size<=MAX,t('每张图最大 24 MB。','Each figure is limited to 24 MB.'),'Each panel is limited to 24 MB.')
  const bytes=new Uint8Array(await file.arrayBuffer()),hash=await sha(bytes),name=(file.name||'Figure').slice(0,140)

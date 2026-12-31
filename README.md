@@ -2,7 +2,7 @@
 
 [打开 ResearchLab](https://xueliu0418.github.io/researchlab/) · [English](https://xueliu0418.github.io/researchlab/?lang=en) · [Poster studio](https://xueliu0418.github.io/researchlab/#poster)
 
-这是包含 66 个研究工具与核对入口的独立网页版本。界面支持中文和英语。使用仓库对应的 GitHub Pages 地址打开，无需登录。分析组件仅在使用时载入。桌面浏览器更适合大矩阵和三维数据。
+这是包含 67 个研究工具与核对入口的独立网页版本。界面支持中文和英语。使用仓库对应的 GitHub Pages 地址打开，无需登录。分析组件仅在使用时载入。桌面浏览器更适合大矩阵和三维数据。
 
 ## 使用方法
 
@@ -17,10 +17,10 @@
 
 ## English
 
-Open the project site in a modern browser. Select EN or [start in English](https://xueliu0418.github.io/researchlab/?lang=en). The site includes all 66 workspace and reporting entries in this build. Computation runs on the device and components are fetched on demand. Use de-identified data only. Save exports before reloading or closing. External searches, optional source downloads and workflows that require licensed engines or separate model weights have their own prerequisites. For research use only. The poster studio includes 24 layouts. Original files are in a separate GitHub library. Personal poster libraries are opened on your device. The optional keep setting saves a browser copy of the templates for this site. Do not use that setting on a shared computer.
+Open the project site in a modern browser. Select EN or [start in English](https://xueliu0418.github.io/researchlab/?lang=en). The site includes all 67 workspace and reporting entries in this build. Computation runs on the device and components are fetched on demand. Use de-identified data only. Save exports before reloading or closing. External searches, optional source downloads and workflows that require licensed engines or separate model weights have their own prerequisites. For research use only. The poster studio includes 24 layouts. Original files are in a separate GitHub library. Personal poster libraries are opened on your device. The optional keep setting saves a browser copy of the templates for this site. Do not use that setting on a shared computer.
 
 ## Project Pages
 
 Publish the main branch at its root with the repository name `researchlab`. Keep the entire directory structure and `.nojekyll`. Direct file URLs cannot start Web Workers. The project URL path must be `/researchlab/`.
 
-Build `fcb0b43d787f82`. Third-party software, datasets and article references retain their respective licenses, attribution and terms. See [software notices](./web/vendor/THIRD-PARTY.txt), [method notices](./web/vendor/METHODS-NOTICES.txt), the original package notices and the in-app source lists.
+Build `75c45309f7193f`. Third-party software, datasets and article references retain their respective licenses, attribution and terms. See [software notices](./web/vendor/THIRD-PARTY.txt), [method notices](./web/vendor/METHODS-NOTICES.txt), the original package notices and the in-app source lists.

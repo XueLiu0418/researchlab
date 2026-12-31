@@ -1,7 +1,7 @@
-import './clinical/scoring.js?v=fcb0b43d787f82'
-import {t,sha} from './labkit.mjs?v=fcb0b43d787f82'
+import './clinical/scoring.js?v=75c45309f7193f'
+import {t,sha} from './labkit.mjs?v=75c45309f7193f'
 import {Papa,unzipSync,strFromU8} from './vendor/research.mjs'
-import {digest} from './validation-bank.mjs?v=fcb0b43d787f82'
+import {digest} from './validation-bank.mjs?v=75c45309f7193f'
 const S=(globalThis.window||globalThis).ResearchScore
 const need=(q,cn,en)=>{if(!q)throw Error(t(cn,en))}
 const sum=a=>a.reduce((s,x)=>s+x,0)

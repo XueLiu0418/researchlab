@@ -1,10 +1,10 @@
-import {h,n,save,zip,sha,items,styleSheet,field,select,table,useButtons,listenWhileMounted,t} from './labkit.mjs?v=fcb0b43d787f82'
-import {control as b,hint,flag,sources,stats,artButtons,artSection,artPackage,optionsChanged} from './analysis-plate.mjs?v=fcb0b43d787f82'
-import {openTable} from './sheet-in.mjs?v=fcb0b43d787f82'
-import {bank,frozen,importModels,checkSet,readCohort,evaluate} from './validation-core.mjs?v=fcb0b43d787f82'
-import {validationFigure,validationRefs} from './validation-plot.mjs?v=fcb0b43d787f82'
-import {toCSV} from './bio-parse.mjs?v=fcb0b43d787f82'
-import {receive} from './handoffs.mjs?v=fcb0b43d787f82'
+import {h,n,save,zip,sha,items,styleSheet,field,select,table,useButtons,listenWhileMounted,t} from './labkit.mjs?v=75c45309f7193f'
+import {control as b,hint,flag,sources,stats,artButtons,artSection,artPackage,optionsChanged} from './analysis-plate.mjs?v=75c45309f7193f'
+import {openTable} from './sheet-in.mjs?v=75c45309f7193f'
+import {bank,frozen,importModels,checkSet,readCohort,evaluate} from './validation-core.mjs?v=75c45309f7193f'
+import {validationFigure,validationRefs} from './validation-plot.mjs?v=75c45309f7193f'
+import {toCSV} from './bio-parse.mjs?v=75c45309f7193f'
+import {receive} from './handoffs.mjs?v=75c45309f7193f'
 const lbl=m=>t(...m.label)
 const values=()=>[['auc','AUROC'],['ap','AP'],['brier','Brier ↓'],['oe','O/E'],['citl','CITL'],['slope',t('校准斜率','Slope')],['nb',t('净获益','Net benefit')]]
 const inside=(x,ci)=>n(x)+(ci?' ['+n(ci[0])+', '+n(ci[1])+']':'')
@@ -183,7 +183,7 @@ export async function mount(main,ctx){
       if(cohort.rows.length<=300&&+q.repeats<=500||typeof Worker!=='function'){
         return done(await evaluate(models,cohort,q,progress,()=>!el.isConnected||id!==token))
       }
-      worker=new Worker(new URL('./validation-worker.mjs?v=fcb0b43d787f82',import.meta.url),{type:'module'})
+      worker=new Worker(new URL('./validation-worker.mjs?v=75c45309f7193f',import.meta.url),{type:'module'})
       worker.onerror=e=>fail(e.message||t('验证线程不可用，请重新载入。','Validation worker unavailable. Reload the page.'))
       worker.onmessage=e=>{
         if(id!==token)return

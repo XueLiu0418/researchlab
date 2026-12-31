@@ -185,5 +185,7 @@
   "数据预处理与多中心队列对齐": "Preprocessing and cohort harmonisation",
   "跨国调和、日期与单位映射、缺失诊断、MICE 及随机森林多重插补": "Harmonise sites, countries, units and time windows. Run MICE or forest imputation.",
   "基线特征表": "Baseline characteristics",
-  "自动生成表 1、分组描述、缺失分母、加权前后平衡与 Word 导出": "Table 1, missingness, weighted balance and editable tables"
+  "自动生成表 1、分组描述、缺失分母、加权前后平衡与 Word 导出": "Table 1, missingness, weighted balance and editable tables",
+  "技术路线与图形摘要": "Study diagrams",
+  "导入研究方案，生成可编辑的分支路线、图形摘要和 PPTX 图稿": "Turn a protocol into an editable workflow, graphical abstract or PowerPoint figure."
 }

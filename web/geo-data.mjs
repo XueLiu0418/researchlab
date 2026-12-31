@@ -1,5 +1,5 @@
-import {t,h,sha,csv,parseCSV,utf8} from './labkit.mjs?v=fcb0b43d787f82'
-import {sendTo} from './handoffs.mjs?v=fcb0b43d787f82'
+import {t,h,sha,csv,parseCSV,utf8} from './labkit.mjs?v=75c45309f7193f'
+import {sendTo} from './handoffs.mjs?v=75c45309f7193f'
 
 const path=name=>new URL('./samples/'+name,import.meta.url)
 export const seriesURL=code=>'https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc='+encodeURIComponent(code)

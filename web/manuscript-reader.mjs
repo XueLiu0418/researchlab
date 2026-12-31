@@ -1,5 +1,5 @@
-import {t,sha} from './labkit.mjs?v=fcb0b43d787f82'
-import {readPDF} from './study-agent.mjs?v=fcb0b43d787f82'
+import {t,sha} from './labkit.mjs?v=75c45309f7193f'
+import {readPDF} from './study-agent.mjs?v=75c45309f7193f'
 const rules=[
  ['abstract',/^(?:abstract|summary|摘\s*要|概述)$/i],
  ['question',/^(?:background(?: and (?:aims?|purpose|objectives?))?|objectives?|purpose|aims?|motivation|introduction|context|背景(?:及目的|与目的)?|研究背景|研究问题|研究目的|目的|前言|引言)$/i],
@@ -11,7 +11,7 @@ const rules=[
  ['sources',/^(?:references|bibliography|参考文献|acknowledg[e]?ments?|致谢)$/i]
 ]
 function clean(v){return String(v||'').replace(/[\u0000\u00ad]/g,'').replace(/[\t ]+/g,' ').trim()}
-const inline=/(?:^|\s|[。！？])((?:abstract|background|objectives?|purpose|aims?|methods?|design|results?|findings|conclusions?(?: and relevance)?|interpretation|limitations?|摘要|背景|研究目的|目的|研究方法|方法|主要结果|结果|研究结论|结论|局限性))[：:]\s*/gui
+const inline=/(?:^|\s|[。！？])((?:abstract|background|objectives?|purpose|aims?|methods?|design|results?|findings|conclusions?(?: and relevance)?|interpretation|limitations?|摘要|背景|研究问题|研究目的|目的|研究设计|研究方法|方法|主要结果|结果|研究结论|结论|局限性))[：:]\s*/gui
 const tag=s=>rules.find(([,pattern])=>pattern.test(s))?.[0]
 export const doiOf=txt=>(String(txt).match(/\b10\.\d{4,9}\/[A-Za-z0-9._;()/:+-]{3,}/i)?.[0]||'').replace(/[.;,:]+$/,'').replace(/\)+$/,x=>x)
 export async function manuscript(file){
@@ -19,8 +19,9 @@ export async function manuscript(file){
  const bytes=new Uint8Array(await file.arrayBuffer())
  let pages
  if(/\.pdf$/i.test(file.name))pages=await readPDF(bytes)
+ else if(/\.(docx|pptx)$/i.test(file.name))pages=(await import('./office-source.mjs?v=75c45309f7193f')).officeText(bytes,file.name)
  else if(/\.(md|txt|markdown)$/i.test(file.name))pages=new TextDecoder().decode(bytes).split('\f')
- else throw Error(t('支持带文字的 PDF、TXT 和 Markdown。','Use PDF with a text layer, TXT or Markdown.'))
+ else throw Error(t('支持 DOCX、PPTX、带文字的 PDF、TXT 和 Markdown。','Use DOCX, PPTX, a text PDF, TXT or Markdown.'))
  if(pages.join('').length>3000000)throw Error(t('文稿过长，请只导入正文及所需附录。','Import only the main text and relevant appendices.'))
  return {pages,source:file.name,hash:await sha(bytes),isPDF:/\.pdf$/i.test(file.name),bytes}
 }
