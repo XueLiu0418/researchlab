@@ -1,5 +1,5 @@
-import {t,h,sha,csv,parseCSV,utf8} from './labkit.mjs?v=76132d6224b2e7'
-import {sendTo} from './handoffs.mjs?v=76132d6224b2e7'
+import {t,h,sha,csv,parseCSV,utf8} from './labkit.mjs?v=6c2d9b324fe704'
+import {sendTo} from './handoffs.mjs?v=6c2d9b324fe704'
 
 const path=name=>new URL('./samples/'+name,import.meta.url)
 export const seriesURL=code=>'https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc='+encodeURIComponent(code)
@@ -11,10 +11,13 @@ export function geoKey(name){
  return v
 }
 export const regions={
- GSE79768:['paired','left','right','af','sr'],GSE66360:['discovery','validation'],GSE10072:['matched'],GSE52778:['airway']
+ GSE79768:['paired','left','right','af','sr'],GSE66360:['discovery','validation'],GSE10072:['matched'],GSE52778:['airway'],GSE60450:['luminal','basal','pLuminal','pBasal'],GSE45827:['basalA','basalB','her2A','luminalAB','basalNormal']
 }
 export const subjectKey='subject'
 export const regionName=k=>({
+ luminal:t('腔面细胞 · 泌乳期与未孕期','Luminal · lactating vs virgin'),basal:t('基底细胞 · 泌乳期与未孕期','Basal · lactating vs virgin'),
+ pLuminal:t('腔面细胞 · 妊娠期与未孕期','Luminal · pregnant vs virgin'),pBasal:t('基底细胞 · 妊娠期与未孕期','Basal · pregnant vs virgin'),
+ basalA:'Basal − Luminal A',basalB:'Basal − Luminal B',her2A:'Her2 − Luminal A',luminalAB:'Luminal B − Luminal A',basalNormal:'Basal − Normal',
  paired:t('左右心房 · 全部完整配对','Atria · all complete pairs'),
  af:t('仅房颤患者 · 左右配对','AF only · paired atria'),sr:t('仅窦律患者 · 左右配对','Sinus rhythm · paired atria'),
  left:t('仅左房 · 房颤与窦律','Left atrium · AF vs sinus'),right:t('仅右房 · 房颤与窦律','Right atrium · AF vs sinus'),
@@ -26,6 +29,8 @@ export function getPlan(code,k){
  case 'GSE79768':return ['left','right'].includes(k)?{column:'condition',ref:'SR',test:'AF',pair:'',ok:s=>s.side===(k==='left'?'LA':'RA')}:{column:'side',ref:'RA',test:'LA',pair:'subject',ok:s=>k==='paired'||s.condition===k.toUpperCase()}
  case 'GSE66360':return {column:'condition',ref:'control',test:'MI',pair:'',ok:s=>s.cohort===k}
  case 'GSE10072':return {column:'condition',ref:'normal',test:'tumor',pair:'subject',ok:s=>true}
+ case 'GSE60450':return {column:'stage',ref:'virgin',test:k.startsWith('p')?'pregnant':'lactating',pair:'',ok:s=>s.cell===(k.toLowerCase().includes('luminal')?'luminal':'basal')}
+ case 'GSE45827':return {column:'group',ref:k==='basalNormal'?'Normal':k==='basalB'?'LuminalB':'LuminalA',test:k==='her2A'?'Her2':k==='luminalAB'?'LuminalB':'Basal',pair:'',ok:s=>['normal','tumour'].includes(s.class)}
  case 'GSE52778':return {column:'group',ref:'control',test:'treated',pair:'pair',ok:s=>true}
  }
 }
@@ -99,6 +104,15 @@ function info(cache){
 }
 export async function example(code,region){
  const meta=await catalog()
+ if(code==='GSE60450'||code==='GSE45827'){
+   const {getPreview}=await import('./geo-compare.mjs?v=6c2d9b324fe704')
+   const d=await getPreview(code)
+   if(code==='GSE45827'){
+     d.map=await js(meta.platforms.GPL570)
+     d.gmt=txt(await block(meta.reactome));d.platformDigest=meta.inputs.GPL570.sha256
+   }
+   return info({...d,region,link:seriesURL(code)})
+ }
  if(code==='GSE52778'){
     const [matrix,text,ens]=await Promise.all([file('rna.csv').then(x=>x.text()),file('rna_meta.csv').then(x=>x.text()),js(meta.ensembl)])
     const samples=parseCSV(text),lines=matrix.trim().split(/\r?\n/),head=lines.shift().split(',').slice(1)
@@ -260,7 +274,7 @@ export function formTransfer(d,o,design,sel){
  ok(matrix.length<70000000,'表达矩阵超过 70 MB，请减少样本。','Matrix over 70 MB. Reduce selection.')
  const source=`${d.code} · ${d.gpl} · ${test} − ${ref}`
  return {matrix,metaTxt,ref,mode:d.mode,source,paired:pairs,gmt:bySymbol&&o.pathway?d.gmt||'':'',ensembl:raw&&d.code==='GSE52778'&&!d.custom,genes,rejected,
-   notes:{source:source+(d.link?' · '+d.link:''),species:d.custom?'':'Homo sapiens',
+   notes:{source:source+(d.link?' · '+d.link:''),species:d.custom?'':d.species||'Homo sapiens',
     upstream:(raw?t('原始整数计数','Raw counts'):bySymbol?t('标准化 log2 表达，同一基因的单义探针取算术均值','Normalized log2 expression. Arithmetic mean of unambiguous probes per symbol'):t('标准化 log2 表达，保留探针','Normalized log2 expression at probe level'))+' · '+t('剔除不完整特征','Incomplete features removed')+' '+rejected,
     independence:pairs?t('完整配对，每个配对编号每组一个样本。','Complete pairs, one sample per pair and group.'):t('非配对比较，请确认独立性。','Unpaired comparison. Verify independence.')}}
 }

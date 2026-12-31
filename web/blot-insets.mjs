@@ -1,6 +1,6 @@
-import {rect,clamp} from './blot-core.mjs?v=76132d6224b2e7'
-import {svgLine as line,svgText as text,svgFrame,t,h,csv} from './labkit.mjs?v=76132d6224b2e7'
-import {short} from './atlas-chart.mjs?v=76132d6224b2e7'
+import {rect,clamp} from './blot-core.mjs?v=6c2d9b324fe704'
+import {svgLine as line,svgText as text,svgFrame,t,h,csv} from './labkit.mjs?v=6c2d9b324fe704'
+import {short} from './atlas-chart.mjs?v=6c2d9b324fe704'
 // Whole-width, unchanged horizontal views with a reversible link to their source coordinates.
 export function windows(p,context=1.5){
  const out=[],marks=p.markers.map(m=>m.y).sort((a,b)=>a-b)

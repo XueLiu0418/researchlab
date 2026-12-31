@@ -1,2 +1,16 @@
 .geo-work p{font-size:14px;line-height:1.7;color:#526284}.geo-work summary{font-weight:650;color:#2a396d;cursor:pointer;margin:12px 0}.geo-work [data-design],.geo-work .ap-plate{scroll-margin-top:20px}.geo-work .geo-cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:17px 0}.geo-work .geo-cards button{display:flex;flex-direction:column;align-items:stretch;text-align:left;background:#f8f9fe;white-space:normal;padding:17px 14px 14px;border:1px solid #dfe4f1;border-radius:11px;color:#283965;min-width:0;gap:9px;transition:background-color .16s,border-color .16s}.geo-cards button>span{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;color:#3856b4;gap:5px;font-size:13px;letter-spacing:.015em}.geo-work .geo-cards button:hover,.geo-work .geo-cards button[aria-pressed=true]{border-color:#8393cf;background:#edf1ff;box-shadow:none}.geo-cards button>strong{font-weight:660;font-size:17px;line-height:1.28}.geo-cards button small{font-size:12.5px;line-height:1.4;color:#59678a;font-weight:480}.geo-work .lx-controls{align-items:flex-end;margin-top:14px}.geo-work .geo-own,.geo-samples{border-top:1px solid #dfe4f1;margin:17px 0 5px}.geo-samples .lx-scroll{max-height:355px}.geo-work .lx-counts{margin-bottom:12px}.geo-work .lx-field>input[type=text],.geo-work .lx-field>select{max-width:100%}.geo-work .lx-grid>.lx-field{min-width:0}
 @media(max-width:950px){.geo-work .geo-cards{grid-template-columns:repeat(2,1fr)}}@media(max-width:490px){.geo-work .geo-cards{grid-template-columns:1fr}}
+@media(min-width:951px){.geo-work .geo-cards{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.gc-check .gc-cards button>b{font:650 18px/1.32 var(--font,sans-serif);color:#1e315f}
+.gc-check .gc-groups{display:flex;align-items:center;flex-wrap:wrap;gap:10px 24px;padding:13px 3px;border-block:1px solid #dfe4f1;margin:14px 0;color:#41557b;font-size:14px}
+.gc-check .gc-groups b{color:#20376b;margin-inline-start:5px;font-variant-numeric:tabular-nums}
+.gc-check .gc-meta,.gc-check .gc-sessions>div,.gc-check .lx-panel,.gc-check .gc-reading,.gc-check .lx-head>div{min-width:0;overflow-wrap:anywhere}
+.gc-check .gc-drawing{overflow:auto;padding:8px 0 13px;border-block:1px solid #e2e6f2;margin-top:22px}
+.gc-check .gc-drawing svg{width:100%;min-width:678px;display:block;height:auto}
+.gc-check .gc-dscroll .lx-scroll{max-height:340px;overflow:auto}
+.gc-check .gc-reading p{margin:8px 0}
+.gc-check .gc-reading p>b{display:inline-block;min-width:4.5em;margin-right:.45em;color:#223971;font-weight:650}
+.gc-check .gc-sessions{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(290px,100%),1fr));gap:12px;margin:15px 0}
+.gc-check .gc-sessions pre{font-size:12px;line-height:1.6;max-height:250px;max-width:100%;overflow:auto;background:#f4f6fc;color:#293d67;padding:13px 14px;border-radius:5px}
+.gc-check [role=status]:not(:empty){font-weight:560;margin-top:14px;color:#294898}
+@media(max-width:600px){.gc-check .lx-panel .lx-counts{grid-template-columns:repeat(2,minmax(0,1fr))}.gc-check .gc-meta{font-size:14px}.gc-check .gc-groups{font-size:13px;gap:7px 17px}}

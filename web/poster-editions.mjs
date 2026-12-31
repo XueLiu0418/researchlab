@@ -1,5 +1,5 @@
 /* Only measured designs, image-free layout instructions and public study samples ship with the site. */
-import {english,t,sha,utf8,zip} from './labkit.mjs?v=76132d6224b2e7'
+import {english,t,sha,utf8,zip} from './labkit.mjs?v=6c2d9b324fe704'
 import {unzipSync,strFromU8} from './vendor/research.mjs'
 const error=()=>Error(t('海报素材校验未通过，请刷新后再试。','Poster files did not pass verification. Reload and try again.'))
 const expect=x=>{if(!x)throw error()}

@@ -1,10 +1,10 @@
-import {h} from './labkit.mjs?v=76132d6224b2e7'
-import {white,ink,muted,axis,labels,seq,box,seg,end,glyph,tip,g,label,pigments,cw,width} from './bio-draw.mjs?v=76132d6224b2e7'
-import {volcanoDraw,heatDraw,violinDraw} from './bio-fields.mjs?v=76132d6224b2e7'
-import {termDraw,rocDraw} from './bio-assess.mjs?v=76132d6224b2e7'
-import {chordDraw,setsDraw} from './bio-links.mjs?v=76132d6224b2e7'
-import {describePlot} from './bio-notes.mjs?v=76132d6224b2e7'
-import {readingFile} from './figure-reading.mjs?v=76132d6224b2e7'
+import {h} from './labkit.mjs?v=6c2d9b324fe704'
+import {white,ink,muted,axis,labels,seq,box,seg,end,glyph,tip,g,label,pigments,cw,width} from './bio-draw.mjs?v=6c2d9b324fe704'
+import {volcanoDraw,heatDraw,violinDraw} from './bio-fields.mjs?v=6c2d9b324fe704'
+import {termDraw,rocDraw} from './bio-assess.mjs?v=6c2d9b324fe704'
+import {chordDraw,setsDraw} from './bio-links.mjs?v=6c2d9b324fe704'
+import {describePlot} from './bio-notes.mjs?v=6c2d9b324fe704'
+import {readingFile} from './figure-reading.mjs?v=6c2d9b324fe704'
 const draw={volcano:volcanoDraw,heat:heatDraw,go:termDraw,kegg:termDraw,venn:setsDraw,roc:rocDraw,violin:violinDraw,chord:chordDraw}
 export function bioFigure(state){
  const {v,kind:k,model:r,input}=state

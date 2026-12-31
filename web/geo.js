@@ -1,12 +1,14 @@
-import {h,t,field,select,table,csv,save,zip,styleSheet,useButtons,listenWhileMounted,sha} from './labkit.mjs?v=76132d6224b2e7'
-import {control as b,flag,stats,hint,sources,artSection,artPackage,artButtons,optionsChanged} from './analysis-plate.mjs?v=76132d6224b2e7'
-import {geoKey,seriesURL,regions,regionName,chooseSamples,firstDesign,customSeries,example,geneTrace,quantiles,formTransfer,transfer,fetchR,catalog} from './geo-data.mjs?v=76132d6224b2e7'
-import {geoPlate,geoLinks} from './geo-figure.mjs?v=76132d6224b2e7'
-import {records} from './biomed-art.mjs?v=76132d6224b2e7'
+import {h,t,field,select,table,csv,save,zip,styleSheet,useButtons,listenWhileMounted,sha} from './labkit.mjs?v=6c2d9b324fe704'
+import {control as b,flag,stats,hint,sources,artSection,artPackage,artButtons,optionsChanged} from './analysis-plate.mjs?v=6c2d9b324fe704'
+import {geoKey,seriesURL,regions,regionName,chooseSamples,firstDesign,customSeries,example,geneTrace,quantiles,formTransfer,transfer,fetchR,catalog} from './geo-data.mjs?v=6c2d9b324fe704'
+import {geoPlate,geoLinks} from './geo-figure.mjs?v=6c2d9b324fe704'
+import {records} from './biomed-art.mjs?v=6c2d9b324fe704'
 const libs=()=>[
  ['GSE79768',t('房颤与左右心房','Atrial fibrillation'),t('13 位患者，左右房配对','13 patients, paired atria'),'GPL570','PITX2'],
  ['GSE66360',t('急性心梗','Acute myocardial infarction'),t('发现 43 · 验证 56','43 discovery · 56 validation'),'GPL570','IL1R2'],
  ['GSE10072',t('肺腺癌与正常组织','Lung adenocarcinoma'),t('107 份样本，33 对完整配对','107 samples, 33 complete pairs'),'GPL96','AGER'],
+ ['GSE60450',t('小鼠乳腺组织','Mouse mammary tissue'),t('2 类细胞，3 个阶段，12 份样本','2 cell types × 3 stages, 12 samples'),'RNA-seq','12545'],
+ ['GSE45827',t('乳腺组织亚型','Breast subtypes'),t('141 份组织，排除 14 份细胞系','141 tissues, 14 cell lines excluded'),'GPL570','ESR1'],
  ['GSE52778',t('气道平滑肌','Airway smooth muscle'),t('节选 4 对，地塞米松与对照','Four selected pairs, dexamethasone vs control'),'RNA-seq','DUSP1']
 ]
 const controls=html=>`<div class="lx-controls">${html}</div>`
@@ -15,6 +17,8 @@ const fInput=(id,label,accept)=>`<label class="lx-field"><span>${label}</span><i
 const openLabel=(url,title)=>`<a href="${h(url)}" target="_blank" rel="noopener noreferrer">${h(title)} ↗</a>`
 const values=(d,k)=>[...new Set(d.samples.map(s=>s[k]).filter(Boolean))].map(v=>[v,v])
 export async function mount(main,ctx){
+ const [,part]=location.hash.slice(1).split('/')
+ if(part==='reproduce')return (await import('./geo-compare.mjs?v=6c2d9b324fe704')).mount(main,ctx)
  styleSheet();styleSheet('clinical-art')
  main.innerHTML='<div class="lx geo-work" translate="no"></div>'
  const el=main.firstChild,$=k=>el.querySelector(k)
@@ -53,7 +57,7 @@ export async function mount(main,ctx){
  function library(){
     return `<header class="lx-head"><div><a href="#home">← ${t('工具库','All tools')}</a><h1>${t('GEO 公共数据','GEO public data')}</h1>
     <p>${t('先确定生物学问题与独立样本，复核探针注释，再进入 limma 或计数模型。','Define the biological contrast, check independent samples and review probe annotation before limma or count modelling.')}</p></div>
-    <a class="lx-button" href="#rnaseq">${t('转录组深度分析','RNA workbench')} →</a></header>
+    <div class="lx-controls"><a class="lx-button" href="#geo/reproduce">${t('三套 GEO 跨环境复算','Cross-check three GEO studies')} →</a><a class="lx-button" href="#rnaseq">${t('转录组深度分析','RNA workbench')} →</a></div></header>
     <section class="lx-panel"><div class="lx-between"><h2>01　${t('选择研究','Choose a series')}</h2>${openLabel('https://www.ncbi.nlm.nih.gov/geo/','NCBI GEO')}</div>
     <div class="geo-cards">${libs().map(([code,title,about,platform])=>`<button data-act="demo" data-code="${code}" aria-pressed="${d?.code===code&&!d?.custom}"><span>${code} <small>${platform}</small></span><strong>${title}</strong><small>${about}</small></button>`).join('')}</div>
     <p>${t('内置示例已缓存，可直接运行。其他 GSE 可打开 NCBI 记录，下载 Series Matrix 后导入，或使用下方 GEOquery 脚本。','Bundled datasets run directly. For other accessions, open the NCBI record, download and import a Series Matrix, or use the GEOquery script below.')}</p>
@@ -78,11 +82,13 @@ export async function mount(main,ctx){
        select('region',t('预设研究问题','Contrast'),regions[d.code].map(v=>[v,regionName(v)]),d.region)
     const raw=d.mode==='counts'
     const customNote=d.custom?hint(t('分组来自元数据的初选，请检查重复测量、对照和表达尺度。连续值、多因素与批次需在下一步明确设置。','Review the suggested contrast, repeated measures and expression scale. Specify covariates or batches in the design step.'),true):
+      d.code==='GSE60450'?hint(t('小鼠计数使用 Entrez ID，按同类细胞比较两个阶段，每组只有 2 份。六组交互对比请使用上方跨环境复算。','Mouse counts use Entrez IDs. Two samples per group in each cell type. Cross-checks cover the full six-group interaction.')):
+      d.code==='GSE45827'?hint(t('按 GEO 元数据排除 14 份细胞系，在 141 份组织中选择比较。使用已处理的 GC-RMA 数据。跨环境复算保留全部组织并按探针拟合五组模型。','Exclude 14 cell lines before tissue comparisons. The published matrix is GC-RMA processed. Cross-checks fit all five groups at the probe level.')):
       d.code==='GSE79768'?hint(t('左右心房比较使用同一患者配对。按节律分组时只取指定一侧，避免将每位患者重复计算。','Left–right contrasts are paired by patient. Rhythm contrasts use one prespecified side per patient.')):
       d.code==='GSE66360'?hint(t('发现和验证队列分开读取。若已查看验证队列，报告时请披露。','Discovery and validation cohorts are loaded separately. Disclose any inspection of validation data.')):
       d.code==='GSE10072'?hint(t('按原样本标题中的 GT 编号保留完整配对。其余 41 份不用于这项配对比较。','Match by GT identifier in sample titles. The other 41 samples are excluded from this paired comparison.')):
       hint(t('气道示例仅覆盖四对指定样本。保留原始计数供 edgeR 等计数模型使用。','Four selected airway pairs only. Original counts remain available for count models.'))
-    return `<section data-design class="lx-panel"><div class="lx-between"><h2>02　${h(d.code)}　·　${h(d.gpl)}</h2><small>${raw?'Integer counts':(d.custom?'log2':'RMA · log2')}</small></div>
+    return `<section data-design class="lx-panel"><div class="lx-between"><h2>02　${h(d.code)}　·　${h(d.gpl)}</h2><small>${raw?'Integer counts':(d.custom?'log2':d.code==='GSE45827'?'GC-RMA · log2':'RMA · log2')}</small></div>
     ${stats([[t('来源样本','Series samples'),d.sourceSize],[t('纳入样本','Selected'),sel.length],[raw?t('基因','Genes'):t('输入探针','Input probes'),d.probes.length],[plan.pair?t('完整配对','Pairs'):t('未纳入','Omitted'),plan.pair?sel.length/2:d.sourceSize-sel.length]])}
     ${controls1}${customNote}${sampleTable()}
     ${!raw&&d.mapping.matched?`<h3>${t('注释与分析层级','Annotation and feature level')}</h3>
@@ -117,7 +123,7 @@ export async function mount(main,ctx){
  }
  const pack=()=>task(t('整理表达表与溯源','Packaging expression and provenance'),async()=>{
     const x=out()
-    const q={code:d.code,region:d.region,gpl:d.gpl,original_sha256:d.sourceDigest,platform_sha256:d.platformDigest,selection:plan,excluded,group1:plan.ref,group2:plan.test,
+    const q={code:d.code,region:d.region,gpl:d.gpl,benchmark:d.sourceInfo,original_sha256:d.sourceDigest,platform_sha256:d.platformDigest,selection:plan,excluded,group1:plan.ref,group2:plan.test,
        mode:x.mode,level:o.level,rows:x.genes,incomplete_removed:x.rejected,selected:sel.map(q=>q.id),size:d.sourceSize,table_sha256:await sha(x.matrix),metadata_sha256:await sha(x.metaTxt),notes:x.notes}
     const files={...(fig?artPackage(fig):{}),'expression.csv':x.matrix,'metadata.csv':x.metaTxt,'source.json':JSON.stringify(q,null,2),'samples.csv':csv(records(d.samples))}
     if(d.code!=='custom')files['retrieve.R']=fetchR(d.code)
@@ -177,5 +183,6 @@ export async function mount(main,ctx){
  listenWhileMounted(el,render)
  listenWhileMounted(el,()=>{if(d)redraw()},'lab-palette')
  render()
+ if(Object.hasOwn(regions,part))await choose(part)
 }
 

@@ -1,9 +1,9 @@
-import {english,t,h,items,sha,styleSheet,useButtons,listenWhileMounted,save,slug} from './labkit.mjs?v=76132d6224b2e7'
-import {receive,sendTo,packageFigure} from './handoffs.mjs?v=76132d6224b2e7'
-import {formats,abstractLayouts,mapLayouts,studies,themes,example,buildStudy,reviewStudy,routes} from './roadmap-plan.mjs?v=76132d6224b2e7'
-import {routeScene,drawScene} from './roadmap-art.mjs?v=76132d6224b2e7'
-import {manuscript} from './manuscript-reader.mjs?v=76132d6224b2e7'
-import {loadPanel} from './figure-files.mjs?v=76132d6224b2e7'
+import {english,t,h,items,sha,styleSheet,useButtons,listenWhileMounted,save,slug} from './labkit.mjs?v=6c2d9b324fe704'
+import {receive,sendTo,packageFigure} from './handoffs.mjs?v=6c2d9b324fe704'
+import {formats,abstractLayouts,mapLayouts,studies,themes,example,buildStudy,reviewStudy,routes} from './roadmap-plan.mjs?v=6c2d9b324fe704'
+import {routeScene,drawScene} from './roadmap-art.mjs?v=6c2d9b324fe704'
+import {manuscript} from './manuscript-reader.mjs?v=6c2d9b324fe704'
+import {loadPanel} from './figure-files.mjs?v=6c2d9b324fe704'
 
 let memory
 const isAbstract=p=>abstractLayouts.includes(p.layout)
@@ -105,7 +105,7 @@ export async function mount(main,ctx){
  }
  async function open(file){
    if(file.size>60*1024*1024)throw Error(t('工程包超过 60 MB。','Project exceeds 60 MB.'))
-   const {restoreBundle}=await import('./roadmap-export.mjs?v=76132d6224b2e7')
+   const {restoreBundle}=await import('./roadmap-export.mjs?v=6c2d9b324fe704')
    const data=await restoreBundle(new Uint8Array(await file.arrayBuffer()))
    install(data,'',null)
    tab=abs?'story':'edit'
@@ -338,7 +338,7 @@ export async function mount(main,ctx){
    ev.preventDefault();ev.shiftKey?restore(redo,undo):restore(undo,redo)
  })
  const performExport=async fmt=>{
-    const io=await import('./roadmap-export.mjs?v=76132d6224b2e7')
+    const io=await import('./roadmap-export.mjs?v=6c2d9b324fe704')
     const filename=slug(state.title||'ResearchLab')+'-'+state.layout
     const formats={pptx:['pptx','application/vnd.openxmlformats-officedocument.presentationml.presentation',io.drawingPptx],drawio:['drawio','application/xml',io.drawingXml],pdf:['pdf','application/pdf',io.drawingPdf],zip:['zip','application/zip',io.projectBundle],svg:['svg','image/svg+xml',io.drawingSvg],png:['png','image/png',io.drawingPng],png600:['png','image/png',(v,sc)=>io.drawingPng(v,sc,600)]}
     const [suffix,type,method]=formats[fmt]
@@ -407,7 +407,7 @@ export async function mount(main,ctx){
     close:()=>$('dialog').close(),
     export:btn=>run(()=>performExport(btn.dataset.v)),
     handoff:btn=>run(async()=>{
-       const {drawingSvg}=await import('./roadmap-export.mjs?v=76132d6224b2e7')
+       const {drawingSvg}=await import('./roadmap-export.mjs?v=6c2d9b324fe704')
        const figure=packageFigure(drawingSvg(state,scene),state.title,state.source.name,'',scene.description)
        const key=btn.dataset.v
        if(key==='poster')sendTo('poster',{...figure,project:{title:state.title,...Object.fromEntries(Object.entries(state.content).filter(([k,v])=>k!=='population'&&v))}})

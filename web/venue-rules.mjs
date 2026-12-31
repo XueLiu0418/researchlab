@@ -1,6 +1,6 @@
 // Explicit constraints and conservative typesetting defaults have different labels in the UI.
 // Limits apply to the listed article type. No remote calls are used for formatting.
-import {t,english} from './labkit.mjs?v=76132d6224b2e7'
+import {t,english} from './labkit.mjs?v=6c2d9b324fe704'
 export const loc=pair=>pair[Number(english())]
 const natureFig='https://research-figure-guide.nature.com/figures/building-and-exporting-figure-panels/'
 const natureFinal='https://www.nature.com/nature/for-authors/final-submission'

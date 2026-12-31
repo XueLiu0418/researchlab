@@ -1,5 +1,5 @@
-import {seq,ink,white,muted,light,axis,box,glyph,end,mid,seg,mark,tip,g,trace,area,turns,mix,axisRange,axes,placeLabels,scale,fmt,dotsColor,tick,colors,dash,proof,label,width,shorten,cw,count,prob,frac,ramp,lin,shortnum,strip,dashed} from './bio-draw.mjs?v=76132d6224b2e7'
-import {extent,absmax} from './bio-parse.mjs?v=76132d6224b2e7'
+import {seq,ink,white,muted,light,axis,box,glyph,end,mid,seg,mark,tip,g,trace,area,turns,mix,axisRange,axes,placeLabels,scale,fmt,dotsColor,tick,colors,dash,proof,label,width,shorten,cw,count,prob,frac,ramp,lin,shortnum,strip,dashed} from './bio-draw.mjs?v=6c2d9b324fe704'
+import {extent,absmax} from './bio-parse.mjs?v=6c2d9b324fe704'
 export function volcanoDraw(r,v,C,L){
  const Lx=86,R=cw-38,T=88,B=552
  const xEnd=Math.max(.15,absmax(r.rows,a=>a.x),r.lfc)*1.07

@@ -1,4 +1,4 @@
-import {gelRead} from './research-reading.mjs?v=76132d6224b2e7'
+import {gelRead} from './research-reading.mjs?v=6c2d9b324fe704'
 // Local-only image annotation. No image or survey file is sent to the server.
 const STATUS=['待复核','检出','未检出','不确定'], ROLES=['样本','参照','对照']
 const limit=(v,a,b)=>Math.min(b,Math.max(a,v))

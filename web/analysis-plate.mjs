@@ -1,7 +1,7 @@
-import {chartStyle,chartView,chartMeta,artExtras,chartActions,addArt} from './clinical-art-controls.mjs?v=76132d6224b2e7'
-import {h,t,save,slug,table,styleSheet} from './labkit.mjs?v=76132d6224b2e7'
-import {sendTo,packageFigure} from './handoffs.mjs?v=76132d6224b2e7'
-import {figureGuide,readingFile,readNote} from './figure-reading.mjs?v=76132d6224b2e7'
+import {chartStyle,chartView,chartMeta,artExtras,chartActions,addArt} from './clinical-art-controls.mjs?v=6c2d9b324fe704'
+import {h,t,save,slug,table,styleSheet} from './labkit.mjs?v=6c2d9b324fe704'
+import {sendTo,packageFigure} from './handoffs.mjs?v=6c2d9b324fe704'
+import {figureGuide,readingFile,readNote} from './figure-reading.mjs?v=6c2d9b324fe704'
 export const control=(key,label,primary=false,extra='')=>`<button type="button" data-act="${key}" ${primary?'class="lx-primary"':''} ${extra}>${label}</button>`
 export const flag=(key,label,yes,attr='')=>`<label class="lx-check"><input type="checkbox" name="${key}" ${yes?'checked':''} ${attr}>${h(label)}</label>`
 export const stats=rows=>`<div class="lx-grid lx-counts" style="--n:${rows.length}">${rows.map(([label,num])=>`<div class="lx-stat"><small>${h(label)}</small><b>${h(num)}</b></div>`).join('')}</div>`

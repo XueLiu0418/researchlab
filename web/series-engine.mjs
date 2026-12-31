@@ -1,4 +1,4 @@
-import {t,parseCSV,sha} from './labkit.mjs?v=76132d6224b2e7'
+import {t,parseCSV,sha} from './labkit.mjs?v=6c2d9b324fe704'
 import {unzipSync,strFromU8} from './vendor/research.mjs'
 const ok=(v,z,e)=>{if(!v)throw Error(t(z,e))}
 const range=n=>Array.from({length:n},(_,i)=>i),sum=y=>y.reduce((s,v)=>s+v,0)

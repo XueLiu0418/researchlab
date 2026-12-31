@@ -1,8 +1,8 @@
-import {t,h,zip,utf8,sha} from './labkit.mjs?v=76132d6224b2e7'
-import {readWord,officeXML,wordAttr} from './office-source.mjs?v=76132d6224b2e7'
-import {editableDoc,wordNs} from './table-files.mjs?v=76132d6224b2e7'
-import {sectionNames,venues,names,loc} from './venue-rules.mjs?v=76132d6224b2e7'
-import {manuscript} from './manuscript-reader.mjs?v=76132d6224b2e7'
+import {t,h,zip,utf8,sha} from './labkit.mjs?v=6c2d9b324fe704'
+import {readWord,officeXML,wordAttr} from './office-source.mjs?v=6c2d9b324fe704'
+import {editableDoc,wordNs} from './table-files.mjs?v=6c2d9b324fe704'
+import {sectionNames,venues,names,loc} from './venue-rules.mjs?v=6c2d9b324fe704'
+import {manuscript} from './manuscript-reader.mjs?v=6c2d9b324fe704'
 import {strFromU8} from './vendor/research.mjs'
 
 const valid=(ok,cn,en)=>{if(!ok)throw Error(t(cn,en))}

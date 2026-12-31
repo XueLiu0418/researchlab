@@ -1,4 +1,4 @@
-import {locale,dec as f,pct,extent,describe,finite,direction,interval,readNote as note,figureGuide} from './figure-reading.mjs?v=76132d6224b2e7'
+import {locale,dec as f,pct,extent,describe,finite,direction,interval,readNote as note,figureGuide} from './figure-reading.mjs?v=6c2d9b324fe704'
 export function populationGuide(d,key,caption,label,limit){
  const t=locale(),a=d.tables,z=d.stats||{},m=d.method
  const span=d.start+'–'+d.end

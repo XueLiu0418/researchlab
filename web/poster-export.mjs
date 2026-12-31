@@ -1,9 +1,9 @@
-import {artFor,layoutPoster,drawPoster,initialPoster,posterFields} from './poster-layout.mjs?v=76132d6224b2e7'
-import {withEditablePlates} from './poster-editions.mjs?v=76132d6224b2e7'
-import {openFrame} from './poster-collection.mjs?v=76132d6224b2e7'
-import {verifyMaterial} from './poster-materials.mjs?v=76132d6224b2e7'
-import {loadPanel} from './figure-files.mjs?v=76132d6224b2e7'
-import {t,h,asPNG,utf8,zip,sha} from './labkit.mjs?v=76132d6224b2e7'
+import {artFor,layoutPoster,drawPoster,initialPoster,posterFields} from './poster-layout.mjs?v=6c2d9b324fe704'
+import {withEditablePlates} from './poster-editions.mjs?v=6c2d9b324fe704'
+import {openFrame} from './poster-collection.mjs?v=6c2d9b324fe704'
+import {verifyMaterial} from './poster-materials.mjs?v=6c2d9b324fe704'
+import {loadPanel} from './figure-files.mjs?v=6c2d9b324fe704'
+import {t,h,asPNG,utf8,zip,sha} from './labkit.mjs?v=6c2d9b324fe704'
 import {pptxgen} from './vendor/publisher.mjs'
 import {strFromU8,unzipSync} from './vendor/research.mjs'
 const invalid=(cn,en)=>{throw Error(t(cn,en))}
@@ -135,7 +135,7 @@ export async function toPDF(p,m=layoutPoster(p),rasterize,fontBytes,symbolBytes)
  if(missing.size)invalid('印刷字体未收录这些字符，请替换后重试 '+[...missing].slice(0,14).join(' '),'Missing font glyphs. Replace these characters and retry '+[...missing].slice(0,14).join(' '))
  return doc.save()
 }
-import {publishText,safeReading} from './publishing-reading.mjs?v=76132d6224b2e7'
+import {publishText,safeReading} from './publishing-reading.mjs?v=6c2d9b324fe704'
 const panelMeta=(a,i)=>({reading:safeReading(a.reading),stats:a.stats||'',name:a.name,hash:a.hash,ext:a.ext,caption:a.caption,label:a.label,source:a.source,file:'figures/'+i+'.'+a.ext})
 export const projectData=p=>({...p,frame:p.frame?.info,figures:p.figures.map(panelMeta),logo:p.logo?panelMeta(p.logo,'logo'):null})
 export function projectContents(p,m=layoutPoster(p),posterSVG=true){

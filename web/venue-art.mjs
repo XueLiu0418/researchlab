@@ -1,6 +1,6 @@
-import {h,t,asPNG} from './labkit.mjs?v=76132d6224b2e7'
-import {venues} from './venue-rules.mjs?v=76132d6224b2e7'
-import {renderFile} from './figure-layout.mjs?v=76132d6224b2e7'
+import {h,t,asPNG} from './labkit.mjs?v=6c2d9b324fe704'
+import {venues} from './venue-rules.mjs?v=6c2d9b324fe704'
+import {renderFile} from './figure-layout.mjs?v=6c2d9b324fe704'
 
 const near=v=>Math.round(v*100)/100
 const number=(s,unit=1)=>{
@@ -131,7 +131,7 @@ export async function exportPlate(plate,ext){
  c.width=bitmap.width;c.height=bitmap.height
  const ctx=c.getContext('2d')
  ctx.drawImage(bitmap,0,0);bitmap.close()
- const {rgbTIFF}=await import('./figure-layout.mjs?v=76132d6224b2e7')
+ const {rgbTIFF}=await import('./figure-layout.mjs?v=6c2d9b324fe704')
  const data=rgbTIFF(ctx.getImageData(0,0,c.width,c.height).data,c.width,c.height,plate.physical.dpi)
  c.width=0;c.height=0
  return new Blob([await compressTIFF(data)],{type:'image/tiff'})

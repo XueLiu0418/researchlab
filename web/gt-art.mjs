@@ -1,7 +1,7 @@
-import {plate,labels,seq,pigments,ink,axis,muted,white,light,mark,tip,glyph,box,end,mid,seg,trace,ci,axes,axisRange,width,label,shorten,dash,tick,fmt,shortnum,prob,count,frac,mix,ramp,dashed,lin,turns,placeLabels} from './bio-draw.mjs?v=76132d6224b2e7'
-import {extent,mean} from './bio-parse.mjs?v=76132d6224b2e7'
-import {attachNotes} from './analysis-plate.mjs?v=76132d6224b2e7'
-import {title,studyRefs,tissueName,atlasName} from './gt-core.mjs?v=76132d6224b2e7'
+import {plate,labels,seq,pigments,ink,axis,muted,white,light,mark,tip,glyph,box,end,mid,seg,trace,ci,axes,axisRange,width,label,shorten,dash,tick,fmt,shortnum,prob,count,frac,mix,ramp,dashed,lin,turns,placeLabels} from './bio-draw.mjs?v=6c2d9b324fe704'
+import {extent,mean} from './bio-parse.mjs?v=6c2d9b324fe704'
+import {attachNotes} from './analysis-plate.mjs?v=6c2d9b324fe704'
+import {title,studyRefs,tissueName,atlasName} from './gt-core.mjs?v=6c2d9b324fe704'
 const panel=(name,h,note,caption,draw,w=0)=>({name,h,note,caption,draw,w})
 const detail=(read,conclusion,limit)=>({read,conclusion,limit})
 const tag=(L,key)=>key==='sex'?L('性别编码 1 对 0','Sex code 1 vs 0'):L('每增加 1 岁','Per year of age')
