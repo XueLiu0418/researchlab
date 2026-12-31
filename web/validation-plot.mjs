@@ -1,7 +1,7 @@
-import {n} from './labkit.mjs?v=6c2d9b324fe704'
-import {plate,labels,colors,axes,axisRange,trace,mark,mid,end,seg,box,glyph,ink,white,muted,light,wash,rule,dash,tip,short} from './clinical-art.mjs?v=6c2d9b324fe704'
-import {readNote} from './figure-reading.mjs?v=6c2d9b324fe704'
-import {attachNotes} from './analysis-plate.mjs?v=6c2d9b324fe704'
+import {n} from './labkit.mjs?v=177c2bbdd63b0f'
+import {plate,labels,colors,axes,axisRange,trace,mark,mid,end,seg,box,glyph,ink,white,muted,light,wash,rule,dash,tip,short} from './clinical-art.mjs?v=177c2bbdd63b0f'
+import {readNote} from './figure-reading.mjs?v=177c2bbdd63b0f'
+import {attachNotes} from './analysis-plate.mjs?v=177c2bbdd63b0f'
 export const validationRefs=[
  ['Riley et al. · External validation, BMJ','https://www.bmj.com/content/384/bmj-2023-074820'],
  ['TRIPOD+AI · Prediction models','https://www.bmj.com/content/385/bmj-2023-078378'],

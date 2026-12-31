@@ -1,11 +1,11 @@
-import {h,t,asPNG,zip,utf8,sha} from './labkit.mjs?v=6c2d9b324fe704'
+import {h,t,asPNG,zip,utf8,sha} from './labkit.mjs?v=177c2bbdd63b0f'
 import {pptxgen} from './vendor/publisher.mjs'
 import {strFromU8,unzipSync} from './vendor/research.mjs'
-import {routeScene,drawScene,tipPoints} from './roadmap-art.mjs?v=6c2d9b324fe704'
-import {reviewStudy,validateStudy,abstractLayouts,formats} from './roadmap-plan.mjs?v=6c2d9b324fe704'
-import {loadPanel} from './figure-files.mjs?v=6c2d9b324fe704'
-import {readZip} from './poster-export.mjs?v=6c2d9b324fe704'
-import {pdfSurface} from './pdf-press.mjs?v=6c2d9b324fe704'
+import {routeScene,drawScene,tipPoints} from './roadmap-art.mjs?v=177c2bbdd63b0f'
+import {reviewStudy,validateStudy,abstractLayouts,formats} from './roadmap-plan.mjs?v=177c2bbdd63b0f'
+import {loadPanel} from './figure-files.mjs?v=177c2bbdd63b0f'
+import {readZip} from './poster-export.mjs?v=177c2bbdd63b0f'
+import {pdfSurface} from './pdf-press.mjs?v=177c2bbdd63b0f'
 
 const round=x=>Math.round(x*1000)/1000
 const hex=q=>q.replace('#','').toUpperCase()

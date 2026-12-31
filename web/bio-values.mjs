@@ -1,6 +1,6 @@
-import {t} from './labkit.mjs?v=6c2d9b324fe704'
-import {index,need,uniq,list,mean,sd,range,number,bh,extent,absmax,distinct,grid,guess,blank} from './bio-parse.mjs?v=6c2d9b324fe704'
-import {quantile} from './bio-roc.mjs?v=6c2d9b324fe704'
+import {t} from './labkit.mjs?v=177c2bbdd63b0f'
+import {index,need,uniq,list,mean,sd,range,number,bh,extent,absmax,distinct,grid,guess,blank} from './bio-parse.mjs?v=177c2bbdd63b0f'
+import {quantile} from './bio-roc.mjs?v=177c2bbdd63b0f'
 
 export function volcano(d,v){
  distinct([v.id,v.effect,v.p])

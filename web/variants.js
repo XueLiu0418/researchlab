@@ -1,9 +1,9 @@
-import {t,h,field,select,table,save,zip,styleSheet,listenWhileMounted,useButtons,items} from './labkit.mjs?v=6c2d9b324fe704'
-import {cleanCSV} from './fabric-engine.mjs?v=6c2d9b324fe704'
-import {variantPlate,variantRefs} from './variant-figure.mjs?v=6c2d9b324fe704'
-import {variants,variantDemo,inputVariants,variantExports,negLog,showP} from './variant-stats.mjs?v=6c2d9b324fe704'
-import {control as b,flag,stats,sources,hint,artSection,artPackage,artButtons,optionsChanged} from './analysis-plate.mjs?v=6c2d9b324fe704'
-import {dec} from './figure-reading.mjs?v=6c2d9b324fe704'
+import {t,h,field,select,table,save,zip,styleSheet,listenWhileMounted,useButtons,items} from './labkit.mjs?v=177c2bbdd63b0f'
+import {cleanCSV} from './fabric-engine.mjs?v=177c2bbdd63b0f'
+import {variantPlate,variantRefs} from './variant-figure.mjs?v=177c2bbdd63b0f'
+import {variants,variantDemo,inputVariants,variantExports,negLog,showP} from './variant-stats.mjs?v=177c2bbdd63b0f'
+import {control as b,flag,stats,sources,hint,artSection,artPackage,artButtons,optionsChanged} from './analysis-plate.mjs?v=177c2bbdd63b0f'
+import {dec} from './figure-reading.mjs?v=177c2bbdd63b0f'
 
 const presets=type=>({source:type,scale:'p',gap:type==='sim'?'25':'250000',span:type==='sim'?'80':'500000',top:type==='cad'?'42':'',cutoff:'5e-8',full:type==='sim',df1:type==='sim',search:'',build:'',title:''})
 const cadSources=[['GCST90132314','https://www.ebi.ac.uk/gwas/studies/GCST90132314'],['Aragam et al. · Nature Genetics','https://www.nature.com/articles/s41588-022-01233-6'],['GRCh38.p14 · GWAS Catalog','https://www.ebi.ac.uk/gwas/docs/methods/curation/']]

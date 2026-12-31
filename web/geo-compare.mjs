@@ -1,7 +1,7 @@
-import {english,h,t,sha,utf8,n,csv,save,zip,parseCSV,items,table,styleSheet,listenWhileMounted,useButtons,asPNG} from './labkit.mjs?v=6c2d9b324fe704'
+import {english,h,t,sha,utf8,n,csv,save,zip,parseCSV,items,table,styleSheet,listenWhileMounted,useButtons,asPNG} from './labkit.mjs?v=177c2bbdd63b0f'
 import {unzipSync,strFromU8} from './vendor/research.mjs'
-import {sendTo,packageFigure} from './handoffs.mjs?v=6c2d9b324fe704'
-import {runTemplate,closeR} from './r-runtime.mjs?v=6c2d9b324fe704'
+import {sendTo,packageFigure} from './handoffs.mjs?v=177c2bbdd63b0f'
+import {runTemplate,closeR} from './r-runtime.mjs?v=177c2bbdd63b0f'
 const manifest={"GSE52778":{"sha":"853a22c09eb4fe4ec5a21777525d092b9b344f27f164538dd828d8c74ddac67e","size":643497},"GSE60450":{"sha":"cd8da7683043be1e485a08a27afa361ff7c0d42c3ac7f08438612f149a55b344","size":1065369},"GSE45827":{"sha":"0572dc10f9e3a84d8a2c16e72345767fc177f5609d05d53cc6e3eee671243626","size":15409320}}
 const codes=Object.keys(manifest)
 const assert=(ok,cn,en)=>{if(!ok)throw Error(t(cn,en))}
@@ -132,7 +132,7 @@ export async function runStudy(input){
  return {stats,elapsed,versions,script,log:r.text,data}
 }
 
-import {svgFrame,svgText as T,svgLine as L,palette} from './labkit.mjs?v=6c2d9b324fe704'
+import {svgFrame,svgText as T,svgLine as L,palette} from './labkit.mjs?v=177c2bbdd63b0f'
 const sci=x=>x===0?'0':Math.abs(x)<.001?x.toExponential(2):Number(x.toPrecision(5)).toString()
 const label=id=>({
  GSE52778:[t('人气道平滑肌','Human airway smooth muscle'),t('供体内处理与对照','Treatment versus control within donor'),t('按供体校正，只含 4 组完整配对。不能据此推断其他条件或临床获益。','Four paired donors only. Effects cannot be generalised to other conditions or clinical benefit.')],
@@ -250,7 +250,7 @@ export async function mount(main,ctx){
    <div class="gc-reading"><p><b>${t('图注','Legend')}</b>${t('a，所有检验特征的 log₂FC，虚线为完全一致，颜色深浅表示重叠数量。b，网页 R 按原始 P 值选出的前十项与桌面 R 排名。','a, log₂FC for all tested features. Dashed line marks equality. Darker points indicate denser overlap. b, first ten WebR features by raw P and their desktop ranks.')}</p>
    <p><b>${t('解读','Reading')}</b>${h(comparisonText(active,s))}</p><p><b>${t('结论','Conclusion')}</b>${h(interpretation(s))}</p>
    <p><b>${t('边界','Limits')}</b>${h(label(active)[2])} ${t('排名相同不代表结果已在独立队列验证。','Rank agreement does not establish external validity.')}</p></div>
-   <div class="lx-controls">${btn('pack',t('复现包 ZIP','Reproduction ZIP'),true)}${btn('svg','SVG ↓')}${btn('png','PNG ↓')}${btn('submit',t('期刊适配','Journal prep'))}${btn('poster',t('放入海报','To poster'))}${btn('diagram',t('图形摘要','Graphical abstract'))}</div>
+   <div class="lx-controls">${btn('pack',t('复现包 ZIP','Reproduction ZIP'),true)}${btn('svg','SVG ↓')}${btn('png','PNG ↓')}${btn('project',t('加入研究项目','Add to project'))}${btn('submit',t('期刊适配','Journal prep'))}${btn('poster',t('放入海报','To poster'))}${btn('diagram',t('图形摘要','Graphical abstract'))}</div>
    <details open><summary>${t('数值误差与统计环境','Numerical differences and environments')}</summary>
     ${table([t('指标','Statistic'),t('数值','Value')],[['max |Δlog₂FC|',sci(s.maxFC)],['max |Δt|',sci(s.maxT)],['max |ΔP|',sci(s.maxP)],['max |ΔFDR|',sci(s.maxFdr)],['WebR · BH < 0.05',s.web],['Desktop · BH < 0.05',s.desktop]])}
     <div class="gc-sessions"><div><b>WebR</b><pre>${h(result.versions)}</pre></div><div><b>${t('桌面参考','Desktop reference')}</b><pre>${h(duo.text['session.txt'])}</pre></div></div></details>
@@ -302,6 +302,10 @@ export async function mount(main,ctx){
    if(!result)return
    const title=active+' · '+t('表达分析数值复核','Expression analysis check')
    const f=packageFigure(agreementFigure(active,result.stats),title,href(active))
+   if(k==='workspace'){
+     const m=result.stats
+     return sendTo('workspace',{...f,stats:comparisonText(active,m),run:{agent:'geo',title,source:href(active),question:t('两种 R 环境在固定对比上的结果是否吻合？','How closely do two R environments agree on this contrast?'),methods:[optionsName(active),contrastText(active)],warnings:[label(active)[2]],versions:result.versions,seconds:result.elapsed,params:{series:active,contrast:contrastText(active)},hashes:duo.details.digest,metrics:[['N · features',m.features],['Top 100 · shared',m.shared],['Spearman ρ · P',m.rho],['Δ BH · 0.05',m.swaps],['max |Δlog₂FC|',sci(m.maxFC)],['max |ΔP|',sci(m.maxP)]].map(([label,value])=>({label,value}))}})
+   }
    if(k==='submission')sendTo(k,{figures:[f]})
    else sendTo(k,{...f,mode:'abstract',project:{title,question:t('两套执行环境的估计值是否吻合？','Do the environments produce consistent estimates?'),methods:optionsName(active)+' · '+contrastText(active),results:comparisonText(active,result.stats),takeaway:interpretation(result.stats),sources:href(active),limits:label(active)[2]}})
  }
@@ -311,7 +315,7 @@ export async function mount(main,ctx){
     pack:()=>save(active+'-reproduction.zip',zip(packageReport(duo,result)),'application/zip'),
     svg:()=>save(active+'-comparison.svg',agreementFigure(active,result.stats),'image/svg+xml'),
     png:async()=>save(active+'-comparison.png',await asPNG(agreementFigure(active,result.stats),4323),'image/png'),
-    submit:()=>send('submission'),poster:()=>send('poster'),diagram:()=>send('roadmap')
+    project:()=>send('workspace'),submit:()=>send('submission'),poster:()=>send('poster'),diagram:()=>send('roadmap')
  })
  root.addEventListener('input',e=>{if(e.target.name==='search'){query=e.target.value;$('#gcRows').innerHTML=rows()}})
  listenWhileMounted(root,view);listenWhileMounted(root,view,'lab-palette')

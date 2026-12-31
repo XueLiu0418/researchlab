@@ -1,5 +1,5 @@
-import {t,h,n,svgLine as line,svgText as text,palette} from './labkit.mjs?v=6c2d9b324fe704'
-import {domain,frame,manuscript,interval,nice,path,xy,matrix,scale,tick,valid,short,dot,muted,c0} from './atlas-chart.mjs?v=6c2d9b324fe704'
+import {t,h,n,svgLine as line,svgText as text,palette} from './labkit.mjs?v=177c2bbdd63b0f'
+import {domain,frame,manuscript,interval,nice,path,xy,matrix,scale,tick,valid,short,dot,muted,c0} from './atlas-chart.mjs?v=177c2bbdd63b0f'
 const label=g=>g.replace(/^ENSG0+(\d{7})(?:\.\d+)?$/,'ENSG…$1')
 const point=(z,k)=>k===0?[z.log2FC,-Math.log10(Math.max(z.FDR||1e-300,1e-300))]:k===1?[z.mean_expression,z.log2FC]:[z.edgeR_log2FC,z.limma_log2FC]
 function cloud(a,k){

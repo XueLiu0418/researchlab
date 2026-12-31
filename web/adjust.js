@@ -1,9 +1,9 @@
-import {snapshot} from './publishing-reading.mjs?v=6c2d9b324fe704'
-import {withFigures} from './reading-visual.mjs?v=6c2d9b324fe704'
-import {adjustment} from './research-reading.mjs?v=6c2d9b324fe704'
-import {styleSheet,t,h,n,field,area,select,items,table,csv,parseCSV,sha,save,zip,listenWhileMounted,useButtons,palette,asPNG,svgText,svgFrame,svgLine} from './labkit.mjs?v=6c2d9b324fe704'
-import {analysisNote,refs,loadText,sampleFile} from './paper-pipeline.mjs?v=6c2d9b324fe704'
-import {sendTo,receive,packageFigure} from './handoffs.mjs?v=6c2d9b324fe704'
+import {snapshot} from './publishing-reading.mjs?v=177c2bbdd63b0f'
+import {withFigures} from './reading-visual.mjs?v=177c2bbdd63b0f'
+import {adjustment} from './research-reading.mjs?v=177c2bbdd63b0f'
+import {styleSheet,t,h,n,field,area,select,items,table,csv,parseCSV,sha,save,zip,listenWhileMounted,useButtons,palette,asPNG,svgText,svgFrame,svgLine} from './labkit.mjs?v=177c2bbdd63b0f'
+import {analysisNote,refs,loadText,sampleFile} from './paper-pipeline.mjs?v=177c2bbdd63b0f'
+import {sendTo,receive,packageFigure} from './handoffs.mjs?v=177c2bbdd63b0f'
 const number=x=>x==null?'—':n(x,3),pval=x=>!Number.isFinite(x)?'—':x<.001?'<0.001':n(x,3)
 const act=(k,label,primary=false,v='')=>`<button class="lx-button ${primary?'lx-primary':''}" data-act="${k}" data-v="${h(v)}">${label}</button>`
 const families=()=>[['logit',t('Logistic 回归 · OR','Logistic · OR')],['poisson',t('改良 Poisson · 稳健 RR / PR','Modified Poisson · robust RR / PR')],['linear',t('线性回归 · β (HC3)','Linear · β (HC3)')],['cox',t('Cox 回归 · HR','Cox PH · HR')]]

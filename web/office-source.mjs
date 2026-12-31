@@ -1,6 +1,6 @@
 // Bounded, read-only extraction from current Office Open XML documents. Never resolves remote references.
 import {unzipSync,strFromU8} from './vendor/research.mjs'
-import {t} from './labkit.mjs?v=6c2d9b324fe704'
+import {t} from './labkit.mjs?v=177c2bbdd63b0f'
 const XMLNS='http://schemas.openxmlformats.org/wordprocessingml/2006/main'
 const WORD_STRICT='http://purl.oclc.org/ooxml/wordprocessingml/main'
 const bad=(message,english)=>{throw Error(t(message,english))}

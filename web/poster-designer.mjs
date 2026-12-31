@@ -1,12 +1,12 @@
-import {initialPoster,posterFields,formats,themes,themeNames,drawPoster,layoutPoster,demoText} from './poster-layout.mjs?v=6c2d9b324fe704'
-import {toPDF,toPPTX,restoreProject,paper2PosterKit,projectContents} from './poster-export.mjs?v=6c2d9b324fe704'
-import {manuscript,structuredExcerpt,pageCanvas} from './manuscript-reader.mjs?v=6c2d9b324fe704'
-import {loadPanel} from './figure-files.mjs?v=6c2d9b324fe704'
-import {receive,sendTo} from './handoffs.mjs?v=6c2d9b324fe704'
-import {styleSheet,h,t,english,field,select,area,listenWhileMounted,useButtons,save,zip,asPNG,palette,sha} from './labkit.mjs?v=6c2d9b324fe704'
-import {posterShelf} from './poster-shelf.mjs?v=6c2d9b324fe704'
-import {collectionLabel} from './poster-collection.mjs?v=6c2d9b324fe704'
-import {presets,applyMaterial,materialLabel,materialPack,filesToMaterials} from './poster-materials.mjs?v=6c2d9b324fe704'
+import {initialPoster,posterFields,formats,themes,themeNames,drawPoster,layoutPoster,demoText} from './poster-layout.mjs?v=177c2bbdd63b0f'
+import {toPDF,toPPTX,restoreProject,paper2PosterKit,projectContents} from './poster-export.mjs?v=177c2bbdd63b0f'
+import {manuscript,structuredExcerpt,pageCanvas} from './manuscript-reader.mjs?v=177c2bbdd63b0f'
+import {loadPanel} from './figure-files.mjs?v=177c2bbdd63b0f'
+import {receive,sendTo} from './handoffs.mjs?v=177c2bbdd63b0f'
+import {styleSheet,h,t,english,field,select,area,listenWhileMounted,useButtons,save,zip,asPNG,palette,sha} from './labkit.mjs?v=177c2bbdd63b0f'
+import {posterShelf} from './poster-shelf.mjs?v=177c2bbdd63b0f'
+import {collectionLabel} from './poster-collection.mjs?v=177c2bbdd63b0f'
+import {presets,applyMaterial,materialLabel,materialPack,filesToMaterials} from './poster-materials.mjs?v=177c2bbdd63b0f'
 let kept=null,books=[]
 const fileHref=name=>new URL('./samples/'+name,import.meta.url).href
 const symbol=(name,d=17)=>`<svg class="pd-icon" width="${d}" height="${d}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${({
@@ -24,7 +24,7 @@ const names=()=>({templates:t('模板','Templates'),source:t('导入','Import'),
 const sectionKeys=['question','methods','results','conclusion','limits']
 const showType=k=>k==='logo'||k.startsWith('fig')?'figure':k==='colors'?'design':'text'
 const limit=(v,m,M)=>Math.max(m,Math.min(M,v))
-import {airway,publishGuide,safeReading} from './publishing-reading.mjs?v=6c2d9b324fe704'
+import {airway,publishGuide,safeReading} from './publishing-reading.mjs?v=177c2bbdd63b0f'
 export async function posterDemo(){
  const files=await Promise.all(['heat','effects','pca'].map(async(k,i)=>{
     const res=await fetch(fileHref('poster-'+k+'.svg'))
@@ -73,14 +73,16 @@ export async function mount(main,ctx){
  }
  const stylesFrom=q=>({frame:q.frame,material:q.material,format:q.format,landscape:q.landscape,base:q.base,accent:q.accent,theme:q.theme,type:q.type,body:q.body,heading:q.heading,gutter:q.gutter,emphasis:q.emphasis,grid:q.grid})
  async function handed(a){
-   const q=kept&&!kept.demo&&kept.figures.length+(a.figures?.length||1)<=6?copy(kept):initialPoster()
+   const separate=!!a.fresh||!!(a.project?.title&&kept?.text?.title&&a.project.title!==kept.text.title)
+   const q=!separate&&kept&&!kept.demo&&kept.figures.length+(a.figures?.length||1)<=6?copy(kept):initialPoster()
+   if(separate&&kept)Object.assign(q,stylesFrom(copy(kept)))
    if(a.project)Object.assign(q.text,a.project)
    if(!q.text.title)q.text.title=a.label||a.source||''
    q.origin=a.source||q.origin
-   for(const f of a.figures||[a]){
+   for(const f of a.figures||(a.file?[a]:[])){
       const image=await loadPanel(f.file,f.label,f);image.caption=(f.caption||f.reading?.caption||f.label||'').slice(0,440);image.stats=f.stats||'';q.figures.push(image)
    }
-   q.demo=false;tab='figure';enter(q)
+   q.demo=false;tab=q.figures.length?'figure':'text';enter(q)
  }
  try{
    if(seed)await runImport(seed.run,seed.blob,seed.label,false,seed.reading)
@@ -502,7 +504,7 @@ export async function mount(main,ctx){
    },
    figstudio:async()=>{
       if(!p.figures.length)throw Error(t('请先添加图表。','Add figures first.'))
-      const r=await fetch(new URL('./figstudio.js?v=6c2d9b324fe704',import.meta.url),{method:'HEAD'})
+      const r=await fetch(new URL('./figstudio.js?v=177c2bbdd63b0f',import.meta.url),{method:'HEAD'})
       if(!r.ok||!r.headers.get('content-type')?.includes('javascript')){tab='quality';inspector();throw Error(t('请先导出 SVG 或工程。','Export SVG or the project first.'))}
       sendTo('figstudio',{panels:p.figures,title:p.text.title})
    }

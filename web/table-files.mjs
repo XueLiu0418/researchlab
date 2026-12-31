@@ -1,6 +1,6 @@
 // Small editable OpenXML tables. All user text is escaped. No formulas, macros or external relationships.
-import {h,t,zip} from './labkit.mjs?v=6c2d9b324fe704'
-import {cleanCSV} from './fabric-engine.mjs?v=6c2d9b324fe704'
+import {h,t,zip} from './labkit.mjs?v=177c2bbdd63b0f'
+import {cleanCSV} from './fabric-engine.mjs?v=177c2bbdd63b0f'
 const esc=x=>h(x).replace(/[\x00-\x08\x0b\x0c\x0e-\x1f]/g,'')
 const xml='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
 const ns='http://schemas.openxmlformats.org/officeDocument/2006/relationships'

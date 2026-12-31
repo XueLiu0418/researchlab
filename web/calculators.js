@@ -1,5 +1,5 @@
-import {t,h,english,styleSheet,listenWhileMounted} from './labkit.mjs?v=6c2d9b324fe704'
-import {models,demo,liveLink,buildLink} from './calculators/samples.mjs?v=6c2d9b324fe704'
+import {t,h,english,styleSheet,listenWhileMounted} from './labkit.mjs?v=177c2bbdd63b0f'
+import {models,demo,liveLink,buildLink} from './calculators/samples.mjs?v=177c2bbdd63b0f'
 const topics=()=>[
  [t('列线图','Nomogram'),t('核对各项分数与总分，比较积分换算和模型直接预测。','Check points, total and agreement with direct prediction.'),'BMJ · TRIPOD+AI','https://www.bmj.com/content/385/bmj-2023-078378'],
  [t('概率简报','Probability report'),t('同页展示个体概率、预设阈值、开发样本范围和留出校准。','Review a single estimate, cut-off, input bounds and held-out calibration.'),'Circulation · PREVENT','https://professional.heart.org/en/guidelines-and-statements/prevent-calculator'],
@@ -27,7 +27,7 @@ export async function mount(main,ctx){
  styleSheet();styleSheet('calculators')
  main.innerHTML='<div class="lx rc-catalog" translate="no"></div>'
  const root=main.firstChild
- await import('./clinical/scoring.js?v=6c2d9b324fe704');await import('./clinical/figure.js?v=6c2d9b324fe704');await import('./clinical/attribution.js?v=6c2d9b324fe704');await import('./clinical/views.js?v=6c2d9b324fe704')
+ await import('./clinical/scoring.js?v=177c2bbdd63b0f');await import('./clinical/figure.js?v=177c2bbdd63b0f');await import('./clinical/attribution.js?v=177c2bbdd63b0f');await import('./clinical/views.js?v=177c2bbdd63b0f')
  let run=0
  async function render(){
    const id=++run,lang=english()

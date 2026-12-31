@@ -1,4 +1,4 @@
-import {t,h,n,field,select,area,table,save,csv} from './labkit.mjs?v=6c2d9b324fe704'
+import {t,h,n,field,select,area,table,save,csv} from './labkit.mjs?v=177c2bbdd63b0f'
 const addr='https://www-users.york.ac.uk/~mb55/meas/ba.htm'
 const doc='https://search.r-project.org/CRAN/refmans/blandr/html/bland.altman.PEFR.1986.html'
 export const pefrDigest='4f2e11a45c22701c7368a3099287735eec1562ad1c4e51d247fefef2729c43db'

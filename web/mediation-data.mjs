@@ -1,5 +1,5 @@
-import {t} from './labkit.mjs?v=6c2d9b324fe704'
-import {roleKey,allKeys,check,missing,isnum,isbin} from './clinical-core.mjs?v=6c2d9b324fe704'
+import {t} from './labkit.mjs?v=177c2bbdd63b0f'
+import {roleKey,allKeys,check,missing,isnum,isbin} from './clinical-core.mjs?v=177c2bbdd63b0f'
 export const variables=c=>c.fields.filter(f=>f.numeric&&f.unique>1&&!['id','collider','time','vary','eligible','censor'].includes(f.role))
 export const canAdjust=(x,o)=>!['id','collider','time','vary','eligible','censor','post','mediator'].includes(x.role)&&![o.w,o.m,o.y,o.id].includes(x.key)&&x.unique>1
 const med=(a,q=.5)=>{const z=a.slice().sort((x,y)=>x-y),u=(z.length-1)*q,k=Math.floor(u);return (1-u+k)*z[k]+(u-k)*z[Math.ceil(u)]}

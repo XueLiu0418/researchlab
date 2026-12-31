@@ -1,9 +1,9 @@
-import {csv,zip,sha,t} from './labkit.mjs?v=6c2d9b324fe704'
-import {checkManuscript,restyleWord,textDoc} from './manuscript-style.mjs?v=6c2d9b324fe704'
-import {venues,loc,lineNames} from './venue-rules.mjs?v=6c2d9b324fe704'
-import {exportPlate,reframe} from './venue-art.mjs?v=6c2d9b324fe704'
-import {example,checkPlot} from './roadmap-plan.mjs?v=6c2d9b324fe704'
-import {loadPanel} from './figure-files.mjs?v=6c2d9b324fe704'
+import {csv,zip,sha,t} from './labkit.mjs?v=177c2bbdd63b0f'
+import {checkManuscript,restyleWord,textDoc} from './manuscript-style.mjs?v=177c2bbdd63b0f'
+import {venues,loc,lineNames} from './venue-rules.mjs?v=177c2bbdd63b0f'
+import {exportPlate,reframe} from './venue-art.mjs?v=177c2bbdd63b0f'
+import {example,checkPlot} from './roadmap-plan.mjs?v=177c2bbdd63b0f'
+import {loadPanel} from './figure-files.mjs?v=177c2bbdd63b0f'
 
 export async function demoPanel(){
  const {rows}=checkPlot(example('heart').plot)

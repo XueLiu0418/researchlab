@@ -30,7 +30,7 @@ export async function mount(main,ctx){
  </form>
  <div class="actions space"><label class="btn" style="position:relative;overflow:hidden">导入 NBIB / RIS / JSON<input type="file" multiple id="evImport" accept=".nbib,.ris,.json,.bib,.csv,.tsv" style="position:absolute;inset:0;opacity:0;cursor:pointer" aria-label="导入题录"></label><a class="btn" href="#review">系统综述工作台</a></div><div id="evReport"></div></section>
  <section class="box"><div class="evTop"><h2>筛选工作区</h2><div class="evGroup"><button id="evCSV">${ic('down')} 去重题录 CSV</button><button id="evLog">检索与筛选记录</button></div></div>
- <div class="evTop evFilter"><div class="evGroup"><select id="evView" aria-label="筛选范围">${options(['本次检索','累计全部','待筛选','纳入','排除'],'累计全部')}</select><span id="evCount"></span></div><button id="evAttach" class="main">暂存勾选证据 ${ic('right')}</button></div>
+ <div class="evTop evFilter"><div class="evGroup"><select id="evView" aria-label="筛选范围">${options(['本次检索','累计全部','待筛选','纳入','排除'],'累计全部')}</select><span id="evCount"></span></div><button id="evProject">纳入研究项目</button><button id="evAttach" class="main">暂存勾选证据 ${ic('right')}</button></div>
  <div id="evNote" role="status"></div><div id="evRows"></div>
  <div class="evTop"><small>数据只保留到本页刷新。请在刷新前下载记录。筛选结果和纳入数仅用于工作记录，不能替代系统综述的全文复核。</small><button id="evClear" class="text">清空工作区</button></div></section>`;
  let source='local',latest=[],lastQuery={local:'',pubmed:''},confirmClear=0;
@@ -92,7 +92,7 @@ export async function mount(main,ctx){
   });
  }
  $('#evImport').onchange=ev=>work('正在导入文献题录',async()=>{
-    const {fromText}=await import('./study-agent.mjs?v=6c2d9b324fe704')
+    const {fromText}=await import('./study-agent.mjs?v=177c2bbdd63b0f')
     const files=Array.from(ev.target.files||[])
     if(!files.length)return
     const cand=[]
@@ -145,6 +145,7 @@ export async function mount(main,ctx){
  $('#evForm').onsubmit=ev=>{ev.preventDefault();search()};$('#evView').onchange=display;
  $('#evCSV').onclick=()=>download(new Blob([csv(papers)],{type:'text/csv;charset=utf-8'}),'evidence_records.csv');
  $('#evLog').onclick=()=>download(new Blob([JSON.stringify({queries:logs,records:papers},null,2)],{type:'application/json'}),'evidence_screening.json');
+ $('#evProject').onclick=async()=>{const v=checked();if(!v.length||v.length>20)return warn('请先勾选 1 至 20 条候选证据，排除条目不参与关联。');const {sendTo}=await import('./handoffs.mjs?v=177c2bbdd63b0f');sendTo('workspace',{sources:v.map(q=>({...q}))})};
  $('#evAttach').onclick=()=>{
    const rows=checked();if(!rows.length||rows.length>20)return warn('请先勾选 1 至 20 条候选证据，排除条目不参与关联。');
    if(rows.some(p=>p.status==='已核对'&&(!p.locator.trim()||!p.summary.trim()||/^PMID \d+$/.test(p.locator)||p.summary.startsWith('仅检索到题录'))))return warn('标注“已核对”的文献需要具体原文位置和证据备注。仅有 PMID 时请保持待核对。');

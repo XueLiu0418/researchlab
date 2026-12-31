@@ -1,5 +1,5 @@
-import {seq,ink,white,muted,light,axis,box,glyph,end,mid,seg,mark,tip,g,trace,area,turns,mix,axisRange,axes,placeLabels,scale,fmt,dotsColor,tick,colors,dash,proof,label,width,shorten,twoLines,cw,count,prob,frac,ramp,signalPal,lin,shortnum,strip,dashed,curveKey,timeName} from './bio-draw.mjs?v=6c2d9b324fe704'
-import {extent,uniq} from './bio-parse.mjs?v=6c2d9b324fe704'
+import {seq,ink,white,muted,light,axis,box,glyph,end,mid,seg,mark,tip,g,trace,area,turns,mix,axisRange,axes,placeLabels,scale,fmt,dotsColor,tick,colors,dash,proof,label,width,shorten,twoLines,cw,count,prob,frac,ramp,signalPal,lin,shortnum,strip,dashed,curveKey,timeName} from './bio-draw.mjs?v=177c2bbdd63b0f'
+import {extent,uniq} from './bio-parse.mjs?v=177c2bbdd63b0f'
 
 export const metricTitle=(k,L)=>k==='fold'?L('富集倍数','Fold enrichment'):k==='count'?L('命中基因数','Gene count'):L('命中基因比例','Gene ratio')
 export function termDraw(r,v,C,L){

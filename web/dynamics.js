@@ -1,4 +1,4 @@
-import {researchPlots} from './plot-reading.mjs?v=6c2d9b324fe704'
+import {researchPlots} from './plot-reading.mjs?v=177c2bbdd63b0f'
 // Orthographic playback of saved 3-D frames. No interpolation or inferred bonds.
 const fmt=x=>Number(x.toPrecision(5)).toString()
 const modes={fit:'刚体对齐',center:'去平移',raw:'原坐标'}

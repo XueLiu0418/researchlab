@@ -1,12 +1,12 @@
-import {t,h,items,styleSheet,useButtons,listenWhileMounted,save} from './labkit.mjs?v=6c2d9b324fe704'
-import {sendTo,receive,packageFigure} from './handoffs.mjs?v=6c2d9b324fe704'
-import {loadPanel} from './figure-files.mjs?v=6c2d9b324fe704'
-import {venues,loc,defaults,lineNames,sectionNames,helpLinks} from './venue-rules.mjs?v=6c2d9b324fe704'
-import {sourceFor,sourceText,checkManuscript,demoText,textDoc} from './manuscript-style.mjs?v=6c2d9b324fe704'
-import {reframe,exportPlate} from './venue-art.mjs?v=6c2d9b324fe704'
-import {demoPanel,checklist,prepareBundle,outputWord,submissionLetter,replyTemplate} from './submission-package.mjs?v=6c2d9b324fe704'
+import {t,h,items,styleSheet,useButtons,listenWhileMounted,save} from './labkit.mjs?v=177c2bbdd63b0f'
+import {sendTo,receive,packageFigure} from './handoffs.mjs?v=177c2bbdd63b0f'
+import {loadPanel} from './figure-files.mjs?v=177c2bbdd63b0f'
+import {venues,loc,defaults,lineNames,sectionNames,helpLinks} from './venue-rules.mjs?v=177c2bbdd63b0f'
+import {sourceFor,sourceText,checkManuscript,demoText,textDoc} from './manuscript-style.mjs?v=177c2bbdd63b0f'
+import {reframe,exportPlate} from './venue-art.mjs?v=177c2bbdd63b0f'
+import {demoPanel,checklist,prepareBundle,outputWord,submissionLetter,replyTemplate} from './submission-package.mjs?v=177c2bbdd63b0f'
 
-let cache
+let cache,priorDraft
 const dict='application/vnd.openxmlformats-officedocument.wordprocessingml.document'
 const msg=x=>`<p class="vn-tip">${h(x)}</p>`
 const button=(key,text,v='',cls='',extra='')=>`<button type="button" class="${cls}" data-act="${key}" data-v="${h(v)}" ${extra}>${h(text)}</button>`
@@ -63,10 +63,16 @@ export async function mount(main,ctx){
       revise()
    }
    if(hand){
+     if(hand.fresh){
+        const profile=id()
+        if(!state.demo&&(state.figures?.length||state.source))priorDraft=state
+        state={...settings(profile),source:null,figures:[],demo:false};revise()
+     }
      if(hand.profile&&Object.hasOwn(venues,hand.profile)){state.options=defaults(hand.profile);resetAttest()}
      if(hand.file&&!/\.(png|jpg|jpeg|svg)$/i.test(hand.file.name))setSource(await sourceFor(hand.file))
      if(hand.text||hand.project)setSource(await sourceText(hand.text||joinWords(hand.project),hand.source||t('研究材料','Study material')))
      if(hand.figures||hand.file&&/\.(png|jpg|jpeg|svg)$/i.test(hand.file.name))await addFigures(hand.figures||[hand])
+     if(hand.fresh&&state.source)tab='doc'
      if(hand.question){
         const match=Object.keys(venues).sort((a,b)=>venues[b].name.length-venues[a].name.length).find(k=>hand.question.toLowerCase().includes(venues[k].name.toLowerCase())||new RegExp('\\b'+k+'\\b','i').test(hand.question))
         if(match){state.options=defaults(match);resetAttest();revise()}
@@ -214,7 +220,7 @@ export async function mount(main,ctx){
    plate=state.figures[selected]?reframe(state.figures[selected],state.options):null
    const tabs=[['doc',t('文稿排版','Manuscript')],['art',t('图稿适配','Figures')+(state.figures.length?' · '+state.figures.length:'')],['review',t('投稿核查','Checklist')]]
    root.innerHTML=`<header class="vn-head"><div><div class="vn-path"><a href="#tools">${t('工具库','Tools')}</a> / <a href="#standards">${t('报告规范','Reporting standards')}</a></div><h1>${t('投稿适配','Journal preparation')}</h1></div>
-    <div class="vn-buttons">${button('sample',t('载入示例','Load example'))}${button('package',t('下载投稿资料包','Download package'),'','vn-primary',state.figures.length||state.source?'':'disabled')}</div></header>
+    <div class="vn-buttons">${priorDraft?button('prior',t('切换上一稿','Switch to previous draft')):''}${button('sample',t('载入示例','Load example'))}${button('package',t('下载投稿资料包','Download package'),'','vn-primary',state.figures.length||state.source?'':'disabled')}</div></header>
     <div id="vnNotice" role="status" data-danger="${fault}" ${notice?'':'hidden'}>${h(notice)}</div>
     <div class="vn-tabs">${tabs.map(([k,n])=>button('tab',n,k,'',press(k===tab))).join('')}</div>
     <div class="vn-grid2"><aside>${rightPanel()}</aside><section class="vn-content">${tab==='doc'?manuscriptTab():tab==='art'?artTab():checklistTab()}</section></div>
@@ -277,6 +283,7 @@ export async function mount(main,ctx){
  useButtons(root,ctx,{
    tab:btn=>{tab=btn.dataset.v;setNews('');render()},
    reset:()=>{const cfg=defaults(id());if(tab==='art')state.options.graphic=cfg.graphic;else state.options.doc=cfg.doc;resetAttest();render()},
+   prior:()=>execute(async()=>{if(!priorDraft)return;[state,priorDraft]=[priorDraft,state];tab=state.source?'doc':'art';selected=0;openText=false;original=false;pasted='';render()}),
    sample:()=>execute(async()=>{state={...settings(id()),...await sample()};revise();selected=0;openText=false;pasted='';original=false;render()}),
    paste:()=>{openText=!openText;render();if(openText)$('[name="paste"]').focus()},
    applyText:()=>execute(async()=>{setSource(await sourceText(pasted));openText=false;render()}),

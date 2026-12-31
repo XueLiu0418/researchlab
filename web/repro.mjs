@@ -1,4 +1,4 @@
-import {t,h,save,styleSheet,listenWhileMounted} from './labkit.mjs?v=6c2d9b324fe704'
+import {t,h,save,styleSheet,listenWhileMounted} from './labkit.mjs?v=177c2bbdd63b0f'
 const names=()=>({
  cleveland:'Cleveland',hungarian:'Budapest',va:'Long Beach VA',switzerland:'Switzerland',
  total:t('四中心合计','All four sites'),age_mean:t('年龄均值（岁）','Mean age (y)'),age_sd:t('年龄标准差（岁）','Age SD (y)'),
@@ -56,7 +56,7 @@ export function mountVerification(el){
    const read=async path=>{const q=await fetch(new URL(path,import.meta.url),{signal:run.controller.signal});if(!q.ok)throw Error('HTTP '+q.status);return q}
    const [ref,bytes]=await Promise.all([read('./repro-spec.json').then(r=>r.json()),read('./samples/fabric/heart4.zip').then(r=>r.arrayBuffer())])
    if(handle!==run||!el.isConnected)return
-   const worker=run.worker=new Worker(new URL('./repro-worker.mjs?v=6c2d9b324fe704',import.meta.url),{type:'module'})
+   const worker=run.worker=new Worker(new URL('./repro-worker.mjs?v=177c2bbdd63b0f',import.meta.url),{type:'module'})
    worker.onerror=e=>fail(run,e)
    worker.onmessage=({data})=>{if(handle!==run)return
      if(data.message)return fail(run,Error(data.message))

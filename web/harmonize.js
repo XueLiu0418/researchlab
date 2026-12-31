@@ -1,15 +1,15 @@
-import {t,h,select,field,save,zip,english,listenWhileMounted,useButtons} from './labkit.mjs?v=6c2d9b324fe704'
-import {control as b,flag,artSection,artButtons,artPackage,optionsChanged,sources} from './analysis-plate.mjs?v=6c2d9b324fe704'
-import {shell,grid,gridOf,metrics,picker,tick,section,input,warning,no,intake} from './cohort-ui.mjs?v=6c2d9b324fe704'
-import {ok,tabFile,sorted,absent,number,toCSV,displayField,sourceCredit,unique,centerRx,ctrRx} from './cohort-data.mjs?v=6c2d9b324fe704'
-import {activeCohort,setCohort,makeCohort} from './clinical-core.mjs?v=6c2d9b324fe704'
-import {cleanCSV,sourceTable} from './fabric-engine.mjs?v=6c2d9b324fe704'
-import {units,target,sample,align,propose,planFile,importPlan,reasons,statusOptions,auditFiles} from './harmonize-engine.mjs?v=6c2d9b324fe704'
-import {miDefaults,impute,combine,miFiles,rowsFile} from './imputation.mjs?v=6c2d9b324fe704'
-import {receive,sendTo} from './handoffs.mjs?v=6c2d9b324fe704'
-import {qualityPlate,chainPlate,miRefs} from './cohort-fig.mjs?v=6c2d9b324fe704'
+import {t,h,select,field,save,zip,english,listenWhileMounted,useButtons} from './labkit.mjs?v=177c2bbdd63b0f'
+import {control as b,flag,artSection,artButtons,artPackage,optionsChanged,sources} from './analysis-plate.mjs?v=177c2bbdd63b0f'
+import {shell,grid,gridOf,metrics,picker,tick,section,input,warning,no,intake} from './cohort-ui.mjs?v=177c2bbdd63b0f'
+import {ok,tabFile,sorted,absent,number,toCSV,displayField,sourceCredit,unique,centerRx,ctrRx} from './cohort-data.mjs?v=177c2bbdd63b0f'
+import {activeCohort,setCohort,makeCohort} from './clinical-core.mjs?v=177c2bbdd63b0f'
+import {cleanCSV,sourceTable} from './fabric-engine.mjs?v=177c2bbdd63b0f'
+import {units,target,sample,align,propose,planFile,importPlan,reasons,statusOptions,auditFiles} from './harmonize-engine.mjs?v=177c2bbdd63b0f'
+import {miDefaults,impute,combine,miFiles,rowsFile} from './imputation.mjs?v=177c2bbdd63b0f'
+import {receive,sendTo} from './handoffs.mjs?v=177c2bbdd63b0f'
+import {qualityPlate,chainPlate,miRefs} from './cohort-fig.mjs?v=177c2bbdd63b0f'
 import {Papa} from './vendor/research.mjs'
-import {workbookFile,records} from './table-files.mjs?v=6c2d9b324fe704'
+import {workbookFile,records} from './table-files.mjs?v=177c2bbdd63b0f'
 let memory=null
 const option=(arr,unset='—')=>[['',unset],...arr.map(k=>[k,k])]
 const num=(n,d=3)=>Number.isFinite(n)?(Math.abs(n)>1e5?n.toPrecision(4):n.toFixed(d)):'—'
@@ -273,7 +273,7 @@ export async function mount(main,ctx){
   }
   try{
    if(typeof Worker==='undefined'){done(impute(cohort,options,progress));return}
-   worker=new Worker(new URL('./mi-worker.mjs?v=6c2d9b324fe704',import.meta.url),{type:'module'})
+   worker=new Worker(new URL('./mi-worker.mjs?v=177c2bbdd63b0f',import.meta.url),{type:'module'})
    worker.onmessage=({data:x})=>{if(x.error)reject(Error(x.error));else if(x.result)done(x.result);else progress(x.progress)}
    worker.onerror=e=>reject(Error(e.message||t('请重新载入计算组件。','Reload the imputation worker.')))
    worker.postMessage({cohort,options,lang})

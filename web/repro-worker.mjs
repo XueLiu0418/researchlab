@@ -1,9 +1,9 @@
 // This worker is deliberately restricted to two bundled, non-user fixtures.
-import {sample} from './harmonize-engine.mjs?v=6c2d9b324fe704'
-import {miDefaults,impute,combine} from './imputation.mjs?v=6c2d9b324fe704'
-import {describe} from './table-one.mjs?v=6c2d9b324fe704'
-import {tableFiles} from './table-files.mjs?v=6c2d9b324fe704'
-import {zip,sha} from './labkit.mjs?v=6c2d9b324fe704'
+import {sample} from './harmonize-engine.mjs?v=177c2bbdd63b0f'
+import {miDefaults,impute,combine} from './imputation.mjs?v=177c2bbdd63b0f'
+import {describe} from './table-one.mjs?v=177c2bbdd63b0f'
+import {tableFiles} from './table-files.mjs?v=177c2bbdd63b0f'
+import {zip,sha} from './labkit.mjs?v=177c2bbdd63b0f'
 
 export async function runChecks(heart,ref,send=()=>{}){
 const files=Object.create(null)

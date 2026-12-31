@@ -443,7 +443,7 @@ function trainingFields(){
    try{
      const msg={table,params:read()}
      const r=typeof Worker==='undefined'?T.train(table,msg.params):await new Promise((resolve,reject)=>{
-       const worker=new Worker('train.js?v=6c2d9b324fe704')
+       const worker=new Worker('train.js?v=177c2bbdd63b0f')
        const timer=setTimeout(()=>{worker.terminate();reject(Error(t('计算超时。','Training timed out.')))},msg.params.tune.enabled?600000:180000)
        function end(){clearTimeout(timer);worker.terminate()}
        worker.onmessage=ev=>{if(ev.data.tuneProgress){const [i,n,f,k]=ev.data.tuneProgress;status(t('调参组 ','Trial ')+i+' / '+n+t('　验证折 ',' · Fold ')+f+' / '+k,true);return}end();ev.data.error?reject(Error(ev.data.error)):resolve(ev.data)}

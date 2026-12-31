@@ -1,4 +1,4 @@
-import {styleSheet,h,t,listenWhileMounted} from './labkit.mjs?v=6c2d9b324fe704'
+import {styleSheet,h,t,listenWhileMounted} from './labkit.mjs?v=177c2bbdd63b0f'
 const glyphs={
  moe:'<path d="M4 16h5l8-10h7M9 16h15M9 16l8 10h7" stroke-width="1.7"/><path d="M9 12l4 4-4 4-4-4Z" fill="currentColor"/><circle cx="26" cy="6" r="3"/><circle cx="26" cy="16" r="3" fill="currentColor" fill-opacity=".28"/><circle cx="26" cy="26" r="3"/>',
  proteome:'<path d="M6 26h22M6 26V5M10 23v-6m4 6V8m4 15v-8m4 8V6m4 17v-3"/><circle cx="14" cy="6" r="1.7"/><circle cx="22" cy="4" r="1.7" fill="currentColor"/>',
@@ -40,7 +40,7 @@ const stageIcons={
 const paths={
  clinic:[['harmonize','队列预处理','Preprocessing','fabric'],['baseline','基线特征表','Baseline table','grid'],['clinic','临床研究','Clinical studies','population'],['fabric','多表连接','Link records'],['calculators','网页计算器','Calculators','points'],['models','模型库','Model library','tree'],['adjust','分层调整','Adjustment'],['trial','目标试验模拟','Target trials','effect'],['causal','因果推断','Causal inference','effect'],['forest','因果森林','Causal forests','tree'],['mediation','中介分析','Mediation','network'],['causalml','因果机器学习','Causal ML','moe'],['trajectory','群组轨迹','Trajectories','series'],['clpm','交叉滞后','Cross-lagged','moe'],['growth','潜增长模型','Latent growth','points'],['gbdpub','GBD 研究','GBD studies']],
  basic:[['geo','GEO 数据库','GEO explorer'],['rnaseq','转录组分析','Transcriptomics'],['spatial','单细胞与空间','Single-cell & spatial','cell'],['proteome','蛋白组','Proteomics'],['genes','单细胞分群','Single-cell clusters','tree'],['variants','GWAS 探索','GWAS explorer','rnaseq'],['biofig','生信绘图','Bioinformatics figures'],['blots','凝胶定量','Gel analysis'],['ihc','免疫组化','Immunohistochemistry','cell'],['pathomics','病理组学','Pathomics','radiomics'],['multiomics','多组学','Multi-omics','network'],['multimodal','多模态','Multimodal','fabric'],['docking','分子对接图','Docking figures','network'],['dynamics','分子动力学','Dynamics','series'],['cellfig','科研统计绘图','Statistical figures'],['figstudio','科研组图','Figure studio']],
- report:[['paperagent','论文复现','Paper replication','grid'],['standards','研究规范','Reporting guides','points'],['review','系统综述与 Meta','Systematic review'],['reading','图注集','Figure legends','segscale'],['roadmap','技术路线与摘要图','Study diagrams','tree'],['submission','投稿适配','Submission','grid'],['figstudio','科研组图','Figure studio'],['poster','海报设计室','Poster studio']]
+ report:[['workspace','研究项目','Research projects','fabric'],['paperagent','论文复现','Paper replication','grid'],['standards','研究规范','Reporting guides','points'],['review','系统综述与 Meta','Systematic review'],['reading','图注集','Figure legends','segscale'],['roadmap','技术路线与摘要图','Study diagrams','tree'],['submission','投稿适配','Submission','grid'],['figstudio','科研组图','Figure studio'],['poster','海报设计室','Poster studio']]
 }
 
 export function launch(el,routes){
@@ -50,6 +50,7 @@ export function launch(el,routes){
  const draw=()=>{
    const all=new Set(routes.map(x=>x[0]))
    const items=(paths[mode]||[
+    ['workspace','研究项目','Research projects','fabric'],['harmonize','队列预处理','Preprocessing','grid'],['roadmap','技术路线与摘要图','Study diagrams','tree'],['submission','投稿适配','Journal preparation','points'],
     ['radiomics','影像组学图谱','Radiomics atlas'],['reconstruct','三维重建','3D reconstruction'],['segscale','分割与评估','Segmentation'],['geo','GEO 数据库','GEO explorer'],
     ['rnaseq','转录组分析','Transcriptomics'],['blots','凝胶定量','Gel analysis'],['adjust','分层调整模型','Sequential models'],['review','系统综述与 Meta','Review & meta-analysis'],
     ['proteome','GTEx 蛋白组','GTEx proteomics'],['biofig','生信绘图','Bioinformatics figures'],['cellfig','科研统计绘图','Statistical figures'],['moe','MoE 混合专家','Mixture of experts'],

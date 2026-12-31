@@ -1,5 +1,5 @@
-import {h} from './labkit.mjs?v=6c2d9b324fe704'
-import {ink,white,wash,muted,rule,light,seq,fmt,mix,box,seg,glyph,mid,end,g,tip,trace,area,mark,axisRange,axes,scale,short} from './clinical-art.mjs?v=6c2d9b324fe704'
+import {h} from './labkit.mjs?v=177c2bbdd63b0f'
+import {ink,white,wash,muted,rule,light,seq,fmt,mix,box,seg,glyph,mid,end,g,tip,trace,area,mark,axisRange,axes,scale,short} from './clinical-art.mjs?v=177c2bbdd63b0f'
 
 export const imageTag=(src,x,y,w,h,alpha=1)=>/^data:image\/(png|jpeg);base64,[A-Za-z0-9+/]+=*$/.test(src||'')?`<image href="${src}" x="${x}" y="${y}" width="${w}" height="${h}" opacity="${alpha}" preserveAspectRatio="none"/>`:''
 export function fitFrame(shape,x,y,w,h){

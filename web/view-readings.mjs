@@ -1,6 +1,6 @@
 // Readings for compact charts, native projections and 3D scenes.
 // Derived from the same bins, current layers and cursor as the rendering.
-import {locale,readNote as note,figureGuide as guide,dec as f,pct,finite} from './figure-reading.mjs?v=6c2d9b324fe704'
+import {locale,readNote as note,figureGuide as guide,dec as f,pct,finite} from './figure-reading.mjs?v=177c2bbdd63b0f'
 
 export function calibrationReading(id,bins,holdout=true){
  const t=locale()

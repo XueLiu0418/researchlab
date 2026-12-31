@@ -1,6 +1,6 @@
-import {h,t,field,area,select,n,items} from './labkit.mjs?v=6c2d9b324fe704'
-import {allKeys,roleKey,check,cohorts} from './clinical-core.mjs?v=6c2d9b324fe704'
-import {targets} from './causal-figures.mjs?v=6c2d9b324fe704'
+import {h,t,field,area,select,n,items} from './labkit.mjs?v=177c2bbdd63b0f'
+import {allKeys,roleKey,check,cohorts} from './clinical-core.mjs?v=177c2bbdd63b0f'
+import {targets} from './causal-figures.mjs?v=177c2bbdd63b0f'
 export const methodInfo=()=>({
  causal:[t('因果推断与平衡诊断','Causal inference and balance'),t('比较两组之前，先看哪些人真的可比。','Inspect covariate balance before comparing two strategies.'),'WeightIt · cobalt · MatchIt','nhefs'],
  causalml:[t('因果机器学习','Causal machine learning'),t('交叉拟合治疗与结局模型，估计平均效应或探索异质性。','Cross-fit nuisance models to estimate an average effect or explore heterogeneity.'),'DoubleML · scikit-learn','nhefs'],

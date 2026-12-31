@@ -1,6 +1,6 @@
-import {frameLayout} from './poster-frame.mjs?v=6c2d9b324fe704'
-import {h,t,english} from './labkit.mjs?v=6c2d9b324fe704'
-import {rekey} from './figure-files.mjs?v=6c2d9b324fe704'
+import {frameLayout} from './poster-frame.mjs?v=177c2bbdd63b0f'
+import {h,t,english} from './labkit.mjs?v=177c2bbdd63b0f'
+import {rekey} from './figure-files.mjs?v=177c2bbdd63b0f'
 import {QRCode} from './vendor/publisher.mjs'
 export const formats={A1:[594,841],A0:[841,1189],US:[914.4,1219.2],A2:[420,594],square:[900,900]}
 export const themes=[['folio','#134b60','#b84e30'],['ink','#26395d','#0a746f'],['gallery','#3e3642','#99425d'],['eclipse','#0d263a','#176e72'],['botany','#104e43','#94601e'],['editorial','#472437','#a83829'],['harbor','#154989','#006b69'],['slate','#242834','#3759a9']]
