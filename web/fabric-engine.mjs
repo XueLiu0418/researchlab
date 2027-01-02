@@ -1,6 +1,6 @@
 // In-memory, anchor-preserving, many-source linkage. No implicit fuzzy match,
 // row multiplication, post-index substitution, or train/test imputation.
-import {t,sha,parseCSV} from './labkit.mjs?v=2828c03623818f'
+import {t,sha,parseCSV} from './labkit.mjs?v=e0e05098b7eaa4'
 import {Papa} from './vendor/research.mjs'
 const miss=v=>v==null||/^(?:|NA|n\/a|null|NaN|none|\.)$/i.test(String(v).trim())
 const number=v=>/^[+-]?(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?$/i.test(String(v))&&Number.isFinite(+v)
@@ -21,10 +21,10 @@ export function cleanCSV(rows){
  return '\ufeff'+Papa.unparse(rows.map(row=>row.map(clean)),{newline:'\r\n',quotes:true})
 }
 export async function sourceTable(text,index,meta={}){
- requireOk(text.length<=20e6,'每个文件限 20 MB。','File limit 20 MB.')
+ requireOk(text.length<=104857600,'每个文件限 100 MB。','File limit 100 MB.')
  const rows=parseCSV(text)
  const headers=Object.keys(rows[0]||{}),label=String.fromCharCode(65+index)
- requireOk(rows.length>0&&rows.length<=60000&&headers.length>=2&&headers.length<=160&&rows.length*headers.length<=1600000,'每表 1–60000 行、2–160 列，不超过 160 万格。','Each source accepts 1–60,000 rows, 2–160 columns and up to 1.6 million cells.')
+ requireOk(rows.length>0&&rows.length<=250000&&headers.length>=2&&headers.length<=500&&rows.length*headers.length<=5000000,'每表 1–25 万行、2–500 列，不超过 500 万格。','Each table accepts 1–250,000 rows, 2–500 fields and up to 5 million cells.')
  requireOk(headers.every(good),'表头含直接标识符、危险字符或保留字，请先去标识并检查字段名。','Remove direct identifiers and check for unsafe or reserved column names.')
  const key=headers.find(k=>/^(study_id|patient_id|record_id|id|编号|个体编号|研究编号|sample_id|受试者编号)$/i.test(k))||headers[0]
  const fields=headers.map(from=>{
@@ -105,7 +105,7 @@ function validate(tables){
    requireOk(!(i&&['x','w'].includes(f.role)&&c.mode!=='none'&&(c.end===''||+c.end>0)),'基线或暴露字段须将时间窗上限设为 0 或更早。请核对 '+f.alias,'For baseline or exposure fields set the upper bound at or before day zero. Check '+f.alias)
   }
  }
- requireOk(used>0&&used<=150&&used*tables[0].rows.length<=1700000,'结果字段限 1–150 个，最多 170 万格。','Allow 1–150 fields, up to 1.7 million cells.')
+ requireOk(used>0&&used<=500&&used*tables[0].rows.length<=5000000,'结果字段限 1–500 个，最多 500 万格。','Allow 1–500 fields, up to 5 million cells.')
 }
 function transform(row,field){
  const v=row[field.from]

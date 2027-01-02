@@ -29,7 +29,7 @@ function progress(p,d){
 const failure=s=>new Response(JSON.stringify({error:s}),{status:503,headers:{'Content-Type':'application/json'}})
 function launch(){
  if(worker)return
- worker=new Worker(new URL('compute.mjs?v=2828c03623818f',root),{type:'module',name:'ResearchLab'})
+ worker=new Worker(new URL('compute.mjs?v=e0e05098b7eaa4',root),{type:'module',name:'ResearchLab'})
  worker.onmessage=({data})=>{
    const {id,phase,detail,status,bytes,mime,disposition,error}=data
    if(!pending.has(id))return
@@ -56,7 +56,7 @@ async function local(url,options){
    for(const [key,v] of value.entries()){
     if(v instanceof Blob){
      if(!v.size&&!v.name)continue
-     if(v.size>52*1024**2)return failure(t('单个文件请控制在 50 MB 内。','Keep individual files below 50 MB.'))
+     if(v.size>100*1024**2)return failure(t('单个文件请控制在 100 MB 内。','Keep individual files below 100 MB.'))
      msg.form.push({key,name:v.name||'image.png',i:files.length,type:v.type})
      files.push(new Uint8Array(await v.arrayBuffer()))
     }else msg.form.push({key,value:v})
@@ -103,20 +103,99 @@ function linkTo(url){
  url.searchParams.set('lang',en()?'en':'zh')
  return url
 }
-function offer(value,mode){
- if(!/^[a-f0-9]{24}$/.test(value)||!window.BroadcastChannel)return
- const ch=new BroadcastChannel('researchlab-full-'+mode+'-'+value)
- const close=()=>ch.close()
- const limit=setTimeout(close,150000)
- ch.onmessage=async ev=>{
-   if(ev.data!=='request-model')return
-   try{
-    const r=await local(new URL('/api/scorecard/model/'+mode+'/'+value,location.href),{})
-    const obj=await r.json()
-    ch.postMessage(r.ok?{spec:obj}:{error:obj.error})
-   }catch(e){ch.postMessage({error:e.message})}
-   clearTimeout(limit);setTimeout(close,500)
+// Keep the originating compute worker alive even on mobile browsers without shared popups.
+// The frame gets a one-time in-memory reference. The template never contains a row or model value.
+let attached
+function takeStudio(child){
+ const view=attached
+ if(!view?.panel.open||child!==view.frame.contentWindow||!view.data)return null
+ const data=view.data
+ view.data=null
+ return data
+}
+function studioReady(child,error){
+ const view=attached
+ if(!view||child!==view.frame.contentWindow)return
+ clearTimeout(view.timer)
+ if(error){view.fail(error);return}
+ view.message.hidden=true
+ view.frame.hidden=false
+ view.frame.focus()
+}
+async function openStudio({mode,id,key,sample}){
+ const hasFit=mode==='run'||mode==='bench'
+ if(hasFit&&!/^[a-f0-9]{24}$/.test(id))throw Error(t('无法识别此模型，请重新选择训练记录。','Choose a valid run.'))
+ if(attached?.panel.open){attached.frame.focus();return}
+ const before=document.activeElement
+ const panel=document.createElement('dialog')
+ panel.className='rs-studio'
+ panel.id='rs-studio'
+ panel.setAttribute('aria-labelledby','rs-studio-title')
+ panel.setAttribute('translate','no')
+ panel.innerHTML='<div class="rs-calc-head"><button type="button" data-back>← '+t('返回分析','Back to analysis')+'</button><span id="rs-studio-title">'+t('临床网页计算器','Clinical calculator')+'</span><button data-save hidden>'+t('保存模型','Save model')+'</button></div><div class="rs-calc-load" role="status"><p></p><button data-retry hidden>'+t('重新读取','Reload')+'</button></div><iframe title="'+t('临床网页计算器','Clinical calculator')+'" referrerpolicy="no-referrer" hidden></iframe>'
+ const back=panel.querySelector('[data-back]'),again=panel.querySelector('[data-retry]'),save=panel.querySelector('[data-save]'),frame=panel.querySelector('iframe'),message=panel.querySelector('[role=status]')
+ const note=msg=>{message.querySelector('p').textContent=msg;message.hidden=false}
+ let round=0,fit
+ const view=attached={panel,frame,message,fail(error){frame.hidden=true;again.hidden=false;note(error)}}
+ const old=document.documentElement.style.overflow
+ document.body.append(panel)
+ const leave=()=>panel.close()
+ back.onclick=leave
+ panel.addEventListener('close',()=>{
+   window.removeEventListener('hashchange',leave)
+   clearTimeout(view.timer);view.data=null;fit=null;sample=null
+   if(attached===view)attached=undefined
+   document.documentElement.style.overflow=old;panel.remove()
+   before?.focus?.({preventScroll:true})
+ },{once:true})
+ panel.showModal()
+ document.documentElement.style.overflow='hidden'
+ window.addEventListener('hashchange',leave)
+ save.onclick=()=>{
+    if(!fit)return
+    const url=URL.createObjectURL(new Blob([JSON.stringify(fit)],{type:'application/json'}))
+    const a=document.createElement('a')
+    a.href=url;a.download='ResearchLab-calculator.json'
+    panel.append(a);a.click();a.remove()
+    setTimeout(()=>URL.revokeObjectURL(url),30000)
  }
+ const retry=again.onclick=async()=>{
+   clearTimeout(view.timer)
+   const turn=++round
+   again.hidden=true
+   note(hasFit?t('正在读取本次分析的模型参数…','Reading your fitted model…'):t('正在载入已核对的变量…','Reading the selected features…'))
+   try{
+     const url=studio(key)
+     if(key==='fit')url.searchParams.set('new','fit')
+     if(hasFit&&!fit){
+       const response=await local(new URL('/api/scorecard/model/'+mode+'/'+id,location.href),{})
+       const data=await response.json()
+       if(!response.ok)throw Error(data.error||t('当前页面找不到该模型。请在导入模型中打开已保存的配置。','Model unavailable. Import a previously saved configuration.'))
+       fit=data;save.hidden=false
+     }
+     if(turn!==round||!panel.open)return
+     note(t('正在载入计算器…','Opening calculator…'))
+     // Read a fixed, same-origin public template, retaining its versioned assets and CSP.
+     const source=new URL('index.html',url)
+     const r=await network(source,{cache:'no-cache',redirect:'error',referrerPolicy:'no-referrer'})
+     if(!r.ok)throw Error(t('计算器资源加载失败，请检查网络。','Please check the connection and retry.'))
+     const doc=new DOMParser().parseFromString(await r.text(),'text/html')
+     if(!doc.querySelector('body[data-score-host="browser"] #studio')||!doc.querySelector('script[src*="studio.js"]'))throw Error(t('未能读取计算器模板。','Calculator template not found.'))
+     for(const node of doc.querySelectorAll('script[src],link[href],img[src]')){
+       const attr=node.hasAttribute('src')?'src':'href'
+       const asset=new URL(node.getAttribute(attr),source)
+       if(asset.origin!==root.origin||!asset.pathname.startsWith(root.pathname+'web/'))throw Error('Invalid calculator asset.')
+       node.setAttribute(attr,asset.href)
+     }
+     for(const node of doc.querySelectorAll('a[href]'))node.setAttribute('href',new URL(node.getAttribute('href'),source).href)
+     if(turn!==round||!panel.open)return
+     view.data={url:url.href,mode,fit,sample}
+     frame.dataset.rsStudio='active'
+     frame.srcdoc='<!doctype html>'+doc.documentElement.outerHTML
+     view.timer=setTimeout(()=>{if(message.hidden||!panel.open)return;again.hidden=false;note(t('加载时间较长。可重试或先保存模型，原分析仍在本页。','Still loading. Retry or save your model. The analysis is still open.'))},30000)
+   }catch(e){if(turn===round&&panel.open)view.fail(e.message)}
+ }
+ return retry()
 }
 const pages={nomogram:'',stack:'stack',deep:'deep',tuning:'fit',moe:'moe'}
 function studio(key){
@@ -125,7 +204,7 @@ function studio(key){
  if(key==='tuning')url.searchParams.set('tune','1')
  return url
 }
-window.FullResearch={root,studio,alert:alertUser,compute:local,get started(){return !!worker}}
+window.FullResearch={root,studio,openStudio,takeStudio,studioReady,alert:alertUser,compute:local,get started(){return !!worker}}
 document.addEventListener('click',ev=>{
  const a=ev.target.closest?.('a[href]')
  if(!a)return
@@ -139,7 +218,11 @@ document.addEventListener('click',ev=>{
     a.href=studio(hash).href
     a.target='_blank';a.rel='noopener noreferrer'
  }else if(url.pathname===new URL(studioPath,root).pathname){
-    for(const k of ['run','bench'])if(url.searchParams.has(k))offer(url.searchParams.get(k),k)
+    for(const mode of ['run','bench'])if(a.dataset.calculator===mode||url.searchParams.has(mode)){
+      ev.preventDefault();ev.stopImmediatePropagation()
+      openStudio({mode,id:a.dataset.fit||url.searchParams.get(mode)}).catch(e=>alertUser(e.message))
+      return
+    }
     a.href=linkTo(url).href
     a.target='_blank';a.rel='noopener noreferrer'
  }

@@ -79,3 +79,14 @@ html body .ch-work .ch-tabs button[aria-pressed=true]{color:#153b85;background:#
 .ch-work .ch-split>*{flex:1 1 270px}
 @media(max-width:850px){.ch-work .ch-sources{grid-template-columns:1fr}.ch-work .ch-load{padding:13px}.ch-nav{column-gap:20px}.ch-work .ch-rail th:first-child{max-width:135px}.ch-work .bt-table tr>:first-child{min-width:134px}.ch-work .ch-metrics{grid-template-columns:1fr 1fr;gap:8px 16px}}
 @media(max-width:520px){.ch-work .ch-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.ch-work .lx-panel{padding:13px}.ch-work .bt-table :is(th,td){padding:6px 8px;font-size:12px}.ch-work .bt-table tr>:first-child{min-width:114px}.ch-work .ch-grid .lx-field>span{font-size:12px;overflow-wrap:anywhere}.ch-work .ch-line{gap:8px 12px}.ch-work .ch-dock button{white-space:normal}.ch-nav{column-gap:15px}html body .lx .ch-nav a{font-size:13px}.ch-work .ch-rail th:first-child{max-width:115px}.ch-work input,.ch-work select{max-width:100%}}
+
+/* Workbench navigation must not inherit the fixed header's height at narrow widths. */
+html body .lx nav.ch-nav{height:auto;min-height:0;max-height:none;flex:0 0 auto;display:flex;flex-wrap:wrap;gap:0 22px;align-items:stretch;justify-content:flex-start;margin:0 0 20px;padding:0;overflow:visible}
+html body .lx nav.ch-nav a{height:auto;min-height:42px;line-height:1.45;margin:0 0 -1px;white-space:normal;overflow-wrap:anywhere}
+@media(max-width:680px){
+ html body .lx nav.ch-nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 9px;margin-bottom:21px}
+ html body .lx nav.ch-nav a{display:flex;justify-content:center;text-align:center;padding:8px 1px;font-size:13px}
+ html body .lx nav.ch-nav a[aria-current=page]{background:#f2f5fc}
+ html[lang^=en] body .lx nav.ch-nav{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+

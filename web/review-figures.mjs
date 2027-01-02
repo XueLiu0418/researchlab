@@ -1,5 +1,5 @@
-import {h,n,t,palette,svgFrame as frame,svgLine as ln,svgText as txt} from './labkit.mjs?v=2828c03623818f'
-import {original,ratios} from './review-core.mjs?v=2828c03623818f'
+import {h,n,t,palette,svgFrame as frame,svgLine as ln,svgText as txt} from './labkit.mjs?v=e0e05098b7eaa4'
+import {original,ratios} from './review-core.mjs?v=e0e05098b7eaa4'
 export const fnum=(v,k=2)=>n(v,k)
 export function interval(a,key,k=2){
  const fmt=x=>fnum(original(x,key),k)

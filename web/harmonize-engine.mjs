@@ -1,6 +1,6 @@
-import {t,sha} from './labkit.mjs?v=2828c03623818f'
-import {ok,number,absent,idrx,timeRx,inferRole,inferred,unique,sorted,heartInfo,heartTables,multinational,toCSV,sourceCredit} from './cohort-data.mjs?v=2828c03623818f'
-import {cleanCSV} from './fabric-engine.mjs?v=2828c03623818f'
+import {t,sha} from './labkit.mjs?v=e0e05098b7eaa4'
+import {ok,number,absent,idrx,timeRx,inferRole,inferred,unique,sorted,heartInfo,heartTables,multinational,toCSV,sourceCredit} from './cohort-data.mjs?v=e0e05098b7eaa4'
+import {cleanCSV} from './fabric-engine.mjs?v=e0e05098b7eaa4'
 export const units={same:['','',1],lbkg:['lb','kg',0.45359237],gkg:['g','kg',.001],incm:['in','cm',2.54],mcm:['m','cm',100],cmm:['cm','m',.01],month:['mo','y',1/12],dayyear:['d','y',1/365.25],pct:['1','%',100],proportion:['%','1',.01],mgdl:['mg/dL','g/L',.01],gdl:['g/dL','g/L',10],kpa:['kPa','mmHg',7.50061683],temp:['°F','°C',5/9,-32*5/9],linear:['','',1,0]}
 export const format='ResearchLab.cohorts/1'
 export const reasons=()=>({missing:t('零星缺失','Item missing'),unavailable:t('未采集','Not collected'),incompatible:t('定义不兼容','Incompatible'),unconfirmed:t('整列无有效值','No valid values at site'),partial:t('部分可比，隔离','Partial, excluded'),out_of_range:t('超出范围','Out of range'),invalid:t('格式异常','Invalid value'),unknown_code:t('未映射代码','Unmapped code'),excluded:t('不适用','Not applicable')})
@@ -123,7 +123,7 @@ export const planFile=(tables,plan)=>JSON.stringify({format,sources:tables.map(s
 export function importPlan(str,tables,updated=false){
  ok(str.length<5e6,'映射文件过大。','Mapping file is too large.')
  const j=JSON.parse(str),p=j.plan
- ok(j.format===format&&p.format===format&&tables.length===j.sources?.length&&Array.isArray(p.fields)&&p.fields.length<=400&&p.profiles?.length===tables.length&&tables.every((s,i)=>(updated||s.sha256===j.sources[i][0])&&JSON.stringify(s.headers)===JSON.stringify(j.sources[i][1])),'源表顺序、列名或内容指纹不符。','Check source order, headers and hashes.')
+ ok(j.format===format&&p.format===format&&tables.length===j.sources?.length&&Array.isArray(p.fields)&&p.fields.length<=1500&&p.profiles?.length===tables.length&&tables.every((s,i)=>(updated||s.sha256===j.sources[i][0])&&JSON.stringify(s.headers)===JSON.stringify(j.sources[i][1])),'源表顺序、列名或内容指纹不符。','Check source order, headers and hashes.')
  const clean=(shape,src)=>Object.fromEntries(Object.entries(shape).map(([k,v])=>{
    ok(src&&own(src,k)&&typeof src[k]===typeof v&&(typeof v!=='string'||validText(src[k],4096)),'字段规则格式不符。','Invalid mapping format.')
    return [k,src[k]]
@@ -137,8 +137,8 @@ export function importPlan(str,tables,updated=false){
 export async function align(tables,plan){
  const {profiles,source}=plan,fields=plan.fields.filter(f=>f.enabled)
  ok(profiles.length===tables.length&&tables.length>=1&&tables.length<=32&&new Set(profiles.map(p=>token(p.name))).size===profiles.length,'每个中心名称须唯一。','Use a unique name for each site.')
- ok(fields.length>0&&fields.length<=150&&new Set(fields.map(f=>token(f.key))).size===fields.length,'选择 1–150 个不同的目标变量。','Select 1–150 distinct target fields.')
- ok(tables.reduce((v,s)=>v+s.rows.length,0)*fields.length<=3e6,'对齐后超过 300 万格，请减少列数。','Reduce to at most 3 million aligned cells.')
+ ok(fields.length>0&&fields.length<=500&&new Set(fields.map(f=>token(f.key))).size===fields.length,'选择 1–500 个不同的目标变量。','Select 1–500 distinct target fields.')
+ ok(tables.reduce((v,s)=>v+s.rows.length,0)*fields.length<=5e6,'对齐后超过 500 万格，请减少列数。','Reduce to at most 5 million aligned cells.')
  for(const f of fields)ok(keyOk(f.key)&&['number','category'].includes(f.kind)&&['x','y','w','time','weight','post','ignore','center','country','mediator','collider','vary','eligible','censor'].includes(f.role)&&[f.min,f.max].every(x=>x===''||number(x))&&(f.min===''||f.max===''||+f.min<=+f.max),f.key+' 名称、角色、类型或范围无效。','Invalid name, role, type or bounds for '+f.key+'.')
  const rows=[],why=[],flow=[],qc=[],lineage=[]
  for(const [i,s] of tables.entries()){

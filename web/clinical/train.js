@@ -1,7 +1,7 @@
 /* Train-only preprocessing, model fitting and one shared internal test set. */
 (function(global){
 'use strict'
-if(typeof WorkerGlobalScope!=='undefined'&&self instanceof WorkerGlobalScope)importScripts('scoring.js?v=2828c03623818f','methods.js?v=2828c03623818f','advanced.js?v=2828c03623818f','moe.js?v=2828c03623818f','tuning.js?v=2828c03623818f')
+if(typeof WorkerGlobalScope!=='undefined'&&self instanceof WorkerGlobalScope)importScripts('scoring.js?v=e0e05098b7eaa4','methods.js?v=e0e05098b7eaa4','advanced.js?v=e0e05098b7eaa4','moe.js?v=e0e05098b7eaa4','tuning.js?v=e0e05098b7eaa4')
 if(typeof module!=='undefined'&&module.exports&&typeof require==='function'){require('./scoring.js');require('./methods.js');require('./advanced.js');require('./moe.js');require('./tuning.js')}
 const M=global.ClinicalMethods,S=global.ResearchScore
 const missing=v=>v===undefined||/^(?:\s*|na|n\/a|null|nan|\?)$/i.test(String(v).trim())
@@ -12,7 +12,7 @@ const target=/outcome|label|death|mortality|target|event|diagnosis|disease|^y$|�
 const yes=/^(1|yes|true|positive|event|death|是|阳性|死亡|患病|发生|有)$/i
 const err=(zh,en)=>{throw Error(zh+' '+en)}
 function parse(text){
- if(typeof text!=='string'||text.length>6*1024*1024)err('请选择不超过 6 MB 的 UTF-8 病例表。','Use a UTF-8 file up to 6 MB.')
+ if(typeof text!=='string'||text.length>100*1024*1024)err('请选择不超过 100 MB 的 UTF-8 病例表。','Use a UTF-8 file up to 100 MB.')
  text=text.replace(/^\uFEFF/,'').replace(/\r\n?/g,'\n')
  const sep=text.split('\n',1)[0].includes('\t')?'\t':','
  let rows=[],cells=[],part='',quoted=false
@@ -25,11 +25,11 @@ function parse(text){
    }else if(c==='"'&&part==='')quoted=true
    else if(c===sep||c==='\n'){
      cells.push(part.trim());part=''
-     if(cells.length>180)err('最多 180 列。','Use at most 180 columns.')
+     if(cells.length>500)err('最多 500 列。','Use at most 500 columns.')
      if(c==='\n'){if(cells.some(x=>x!==''))rows.push(cells);cells=[]}
    }else part+=c
  }
- if(quoted||rows.length<21||rows.length>6001)err('请提供 20–6,000 条记录和完整表头。','Provide 20–6,000 records plus a header.')
+ if(quoted||rows.length<21||rows.length>100001||(rows.length-1)*rows[0]?.length>5000000)err('请提供 20–100,000 条记录和完整表头，不超过 500 万格。','Provide 20–100,000 records plus a header, up to 5 million cells.')
  const names=rows.shift()
  if(names.length<2||names.some(s=>!s||s.length>80||/[\n\r\t]/.test(s))||new Set(names).size!==names.length||rows.some(r=>r.length!==names.length))err('请检查列名、列数和分隔符。','Check column names, widths and delimiters.')
  const cols=names.map((name,i)=>{
@@ -38,7 +38,7 @@ function parse(text){
  })
  const binary=cols.filter(c=>!c.id&&c.levels.length)
  if(!binary.length)err('需要两种非空取值的结局列。','A two-level outcome is required.')
- const outcome=[...binary].reverse().find(c=>target.test(c.name))||binary.at(-1)
+ const outcome=binary.find(c=>/^(?:院内死亡|outcome|target|label|in_hospital_death)$/i.test(c.name))||[...binary].reverse().find(c=>target.test(c.name))||binary.at(-1)
  return {rows,cols,outcome:outcome.i,ident:cols.find(c=>c.id&&c.unique>1&&c.unique<rows.length-c.missing)?.i??cols.find(c=>c.id)?.i??-1,positive:outcome.levels.find(s=>yes.test(s))||outcome.levels[1]}
 }
 function partition(y,g,seed,ratio){
@@ -151,7 +151,7 @@ function train(table,q){
    return {name,type:'number',unit:'',mean,scale,fill,lo:Math.min(...a),hi:Math.max(...a)}
  })
  const nEncoded=features.reduce((s,f)=>s+(f.levels?.length||1),0)
- if(nEncoded>100||nEncoded*train.length>260000)err('编码后规模过大，请减少变量或使用本机工作台。','Reduce dimensions or use the desktop application.')
+ if(nEncoded>100||nEncoded*train.length>2000000)err('训练集编码后最多 100 列、200 万格，请减少候选变量。','Training accepts at most 100 encoded columns and 2 million encoded cells.')
  let unknown=0
  function row(j){
    const vals=[]

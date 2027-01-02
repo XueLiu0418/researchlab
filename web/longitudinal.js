@@ -1,17 +1,17 @@
-import {snapshot,panelTransfers} from './publishing-reading.mjs?v=2828c03623818f'
-import {longitudinalReading} from './clinical-reading.mjs?v=2828c03623818f'
-import {chartStyle,chartView,artExtras,chartActions,chartMeta,keepArt} from './clinical-art-controls.mjs?v=2828c03623818f'
-import {t,n,h,field,select,items,area,table,save,styleSheet,listenWhileMounted,useButtons,asPNG,sha} from './labkit.mjs?v=2828c03623818f'
-import {receive,sendTo,packageFigure} from './handoffs.mjs?v=2828c03623818f'
-import {activeCohort,setCohort,readFile,check,roleKey} from './clinical-core.mjs?v=2828c03623818f'
-import {mean,sum} from './causal-data.mjs?v=2828c03623818f'
-import {stats} from './causal-report.mjs?v=2828c03623818f'
-import {longMethods,labelsLong,clinicalDemos,loadPanelExample,initLong,longitudinalDesign,fitLong} from './longitudinal-data.mjs?v=2828c03623818f'
-import {setName,modelName,codeText,fitLabel,isUsable,longFigures} from './longitudinal-figures.mjs?v=2828c03623818f'
-import {notes,b,opt,flag,auditPanel,auditRows,subjectCSV,initView,current,semResult,classResult,summarize,longBundle} from './longitudinal-report.mjs?v=2828c03623818f'
-import {xy,manuscript,short} from './atlas-chart.mjs?v=2828c03623818f'
+import {snapshot,panelTransfers} from './publishing-reading.mjs?v=e0e05098b7eaa4'
+import {longitudinalReading} from './clinical-reading.mjs?v=e0e05098b7eaa4'
+import {chartStyle,chartView,artExtras,chartActions,chartMeta,keepArt} from './clinical-art-controls.mjs?v=e0e05098b7eaa4'
+import {t,n,h,field,select,items,area,table,save,styleSheet,listenWhileMounted,useButtons,asPNG,sha} from './labkit.mjs?v=e0e05098b7eaa4'
+import {receive,sendTo,packageFigure} from './handoffs.mjs?v=e0e05098b7eaa4'
+import {activeCohort,setCohort,readFile,check,roleKey} from './clinical-core.mjs?v=e0e05098b7eaa4'
+import {mean,sum} from './causal-data.mjs?v=e0e05098b7eaa4'
+import {stats} from './causal-report.mjs?v=e0e05098b7eaa4'
+import {longMethods,labelsLong,clinicalDemos,loadPanelExample,initLong,longitudinalDesign,fitLong} from './longitudinal-data.mjs?v=e0e05098b7eaa4'
+import {setName,modelName,codeText,fitLabel,isUsable,longFigures} from './longitudinal-figures.mjs?v=e0e05098b7eaa4'
+import {notes,b,opt,flag,auditPanel,auditRows,subjectCSV,initView,current,semResult,classResult,summarize,longBundle} from './longitudinal-report.mjs?v=e0e05098b7eaa4'
+import {xy,manuscript,short} from './atlas-chart.mjs?v=e0e05098b7eaa4'
 const sessions=new Map()
-import * as cohortStore from './clinical-core.mjs?v=2828c03623818f'
+import * as cohortStore from './clinical-core.mjs?v=e0e05098b7eaa4'
 cohortStore.watchCohort?.(sessions)
 const note=(cn,en)=>`<p class="lx-note">${t(cn,en)}</p>`
 const compact=(v,i)=>v.map(([k,s])=>[k,s||k])
@@ -150,7 +150,7 @@ export async function longitudinal(main,ctx,key){
   const [title,badge,sub]=longMethods()[key]
   return `<div class="ce-nav"><a href="#clinic">← ${t('临床研究','Clinical studies')}</a><div>${Object.entries(labelsLong()).map(([k,l])=>`<a href="#${k}" ${key===k?'aria-current="page"':''}>${l}</a>`).join('')}</div></div>
   <div class="lx-head"><div><div class="lx-kicker">${badge}</div><h1>${title}</h1><p>${sub}</p></div>
-  <div class="lx-controls">${b('demo',t('运行五期示例','Run five-wave demo'))}${b('import',t('导入数据','Import data')+' ↑',true)}<input id="lg-in" hidden type="file" accept=".csv,.tsv,.txt"></div></div>
+  <div class="lx-controls">${b('demo',t('运行五期示例','Run five-wave demo'))}${b('import',t('导入数据','Import data')+' ↑',true)}<input id="lg-in" hidden type="file" accept=".csv,.tsv,.txt,.xlsx"></div></div>
   <div class="lx-stepbar">${[t('数据与时间','Data and time'),t('质控与模型','Review and model'),t('结果与图版','Results and figures')].map((q,i)=>b('stage','<b>0'+(i+1)+'</b> '+q,false,`data-i="${i}" ${step===i?'aria-current="step"':''} ${i===2&&!r?'disabled':''}`)).join('')}</div>${error?`<div class="lx-warning">${h(error)}</div>`:''}`
  }
  function render(){

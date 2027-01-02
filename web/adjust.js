@@ -1,9 +1,9 @@
-import {snapshot} from './publishing-reading.mjs?v=2828c03623818f'
-import {withFigures} from './reading-visual.mjs?v=2828c03623818f'
-import {adjustment} from './research-reading.mjs?v=2828c03623818f'
-import {styleSheet,t,h,n,field,area,select,items,table,csv,parseCSV,sha,save,zip,listenWhileMounted,useButtons,palette,asPNG,svgText,svgFrame,svgLine} from './labkit.mjs?v=2828c03623818f'
-import {analysisNote,refs,loadText,sampleFile} from './paper-pipeline.mjs?v=2828c03623818f'
-import {sendTo,receive,packageFigure} from './handoffs.mjs?v=2828c03623818f'
+import {snapshot} from './publishing-reading.mjs?v=e0e05098b7eaa4'
+import {withFigures} from './reading-visual.mjs?v=e0e05098b7eaa4'
+import {adjustment} from './research-reading.mjs?v=e0e05098b7eaa4'
+import {styleSheet,t,h,n,field,area,select,items,table,csv,parseCSV,sha,save,zip,listenWhileMounted,useButtons,palette,asPNG,svgText,svgFrame,svgLine} from './labkit.mjs?v=e0e05098b7eaa4'
+import {analysisNote,refs,loadText,sampleFile} from './paper-pipeline.mjs?v=e0e05098b7eaa4'
+import {sendTo,receive,packageFigure} from './handoffs.mjs?v=e0e05098b7eaa4'
 const number=x=>x==null?'—':n(x,3),pval=x=>!Number.isFinite(x)?'—':x<.001?'<0.001':n(x,3)
 const act=(k,label,primary=false,v='')=>`<button class="lx-button ${primary?'lx-primary':''}" data-act="${k}" data-v="${h(v)}">${label}</button>`
 const families=()=>[['logit',t('Logistic 回归 · OR','Logistic · OR')],['poisson',t('改良 Poisson · 稳健 RR / PR','Modified Poisson · robust RR / PR')],['linear',t('线性回归 · β (HC3)','Linear · β (HC3)')],['cox',t('Cox 回归 · HR','Cox PH · HR')]]
@@ -82,9 +82,9 @@ export async function mount(main,ctx){
  }
  async function loadData(text,file,cfg,demo=false){
    const rows=parseCSV(text)
-   errors(rows.length>=12&&rows.length<=50000,'需 12–50,000 行。','Use 12–50,000 rows.')
+   errors(rows.length>=12&&rows.length<=100000,'需 12–100,000 行。','Use 12–100,000 rows.')
    const keys=Object.keys(rows[0])
-   errors(keys.length>=3&&keys.length<=140&&!keys.some(reserved),'请使用 3–140 个有效列名。','Use 3–140 valid columns.')
+   errors(keys.length>=3&&keys.length<=500&&keys.length*rows.length<=5000000&&!keys.some(reserved),'请使用 3–500 个有效列名，上限 500 万格。','Use 3–500 valid columns, up to 5 million cells.')
    const profile=keys.map(k=>{
       const valid=rows.map(row=>String(row[k]??'').trim()).filter(v=>!ignore(v))
       const vals=[...new Set(valid)].sort()
@@ -205,8 +205,8 @@ export async function mount(main,ctx){
    el.innerHTML=`<div class="lx-head"><div><div class="lx-kicker"><a href="#tools">ResearchLab</a>　/　STROBE</div>
     <h1>${t('分层调整回归','Sequential adjustment')}</h1><small>${t('根据临床依据逐层加入变量，在共同样本中比较暴露关联。','Prespecify covariate blocks and compare exposure estimates on a common sample.')}</small></div>
     <div class="lx-controls"><a href="#paperagent">${t('论文复现与分析','Paper replication')} ↗</a><a href="#open/clinical">${t('临床预测','Prediction')} ↗</a></div></div>
-    <section class="lx-panel"><div class="lx-between"><div><strong>${h(state.file||t('导入研究数据','Import observations'))}</strong><div class="lx-note">${state.hash?'SHA-256 '+state.hash.slice(0,17):'CSV · TSV'}</div></div>
-    <div class="lx-controls"><label class="adj-file">${t('加载表格','Import table')}<input type="file" accept=".csv,.tsv,.txt" name="file"></label>
+    <section class="lx-panel"><div class="lx-between"><div><strong>${h(state.file||t('导入研究数据','Import observations'))}</strong><div class="lx-note">${state.hash?'SHA-256 '+state.hash.slice(0,17):'CSV · TSV · XLSX'}</div></div>
+    <div class="lx-controls"><label class="adj-file">${t('加载表格','Import table')}<input type="file" accept=".csv,.tsv,.txt,.xlsx" name="file"></label>
     <label class="adj-file">${t('读取方案','Load plan')}<input type="file" name="restore" accept=".json"></label>
     ${act('demo',t('围术期模拟示例','Perioperative simulation'))}</div></div>
     ${planCards()}</section>
@@ -229,9 +229,14 @@ export async function mount(main,ctx){
  }
  async function importFile(file,kind){
    if(!file)return
+   if(kind==='file'){
+     const {openTable}=await import('./sheet-in.mjs?v=e0e05098b7eaa4')
+     const data=await openTable(file)
+     return loadData(data.text,data.label+'.csv')
+   }
    errors(file.size<=12000000,'文件超过 12 MB。','File exceeds 12 MB.')
    const text=await file.text()
-   if(kind==='file')return loadData(text,file.name)
+
    errors(!!state.text,'请先载入匹配的数据表。','Import the matching table first.')
    const doc=JSON.parse(text),c=doc.plan
    errors(doc.version==='researchlab.adjust.v1'&&doc.data===state.hash&&c&&JSON.stringify(c).length<55000,'方案与当前数据不匹配。','This plan does not match the data.')

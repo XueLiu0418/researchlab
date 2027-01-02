@@ -1,10 +1,10 @@
-import {t,h,n,table,select,area,field,csv,save,zip,sha,styleSheet,listenWhileMounted,useButtons} from './labkit.mjs?v=2828c03623818f'
-import {readFile,activeCohort,example,check,setCohort} from './clinical-core.mjs?v=2828c03623818f'
-import {receive} from './handoffs.mjs?v=2828c03623818f'
-import {control as b,stats,hint,flag,artPackage,artSection,artButtons,optionsChanged,sources} from './analysis-plate.mjs?v=2828c03623818f'
-import {initial,prepareMediation,confirmPlan,variables,canAdjust,updateContrast} from './mediation-data.mjs?v=2828c03623818f'
-import {effectKeys,effectNames,identity,mediationPlot,refs} from './mediation-plot.mjs?v=2828c03623818f'
-import {interval,pct,dec} from './figure-reading.mjs?v=2828c03623818f'
+import {t,h,n,table,select,area,field,csv,save,zip,sha,styleSheet,listenWhileMounted,useButtons} from './labkit.mjs?v=e0e05098b7eaa4'
+import {readFile,activeCohort,example,check,setCohort} from './clinical-core.mjs?v=e0e05098b7eaa4'
+import {receive} from './handoffs.mjs?v=e0e05098b7eaa4'
+import {control as b,stats,hint,flag,artPackage,artSection,artButtons,optionsChanged,sources} from './analysis-plate.mjs?v=e0e05098b7eaa4'
+import {initial,prepareMediation,confirmPlan,variables,canAdjust,updateContrast} from './mediation-data.mjs?v=e0e05098b7eaa4'
+import {effectKeys,effectNames,identity,mediationPlot,refs} from './mediation-plot.mjs?v=e0e05098b7eaa4'
+import {interval,pct,dec} from './figure-reading.mjs?v=e0e05098b7eaa4'
 const decimal='type="number" step="any"'
 const names=()=>[[t('确定角色','Assign variables'),1],[t('核查假设','Review assumptions'),2],[t('效应分解','Decompose effects'),3]]
 const defaults=o=>({layout:'journal',estimand:o.primary,diagnostics:true})
@@ -86,7 +86,7 @@ export async function mount(main,ctx){
     root.innerHTML=`<div class="lx-head"><div><div class="lx-kicker">CLINICAL STUDIES　 /　 MEDIATION</div><h1>${t('中介分析','Mediation analysis')}</h1>
       <p>${t('将总效应分为直接与间接路径，比较两种分解，并检查结论依赖的假设。','Decompose a total effect along direct and indirect paths, compare two decompositions and review assumptions.')}</p>
       <a href="#clinic">← ${t('临床研究','Clinical studies')}</a></div>
-      <div class="lx-controls">${b('demo',t('运行围术期示例','Run surgical example'),true)}${b('import',t('导入队列','Import cohort'))}<input hidden type="file" accept=".csv,.tsv,.txt"></div></div>
+      <div class="lx-controls">${b('demo',t('运行围术期示例','Run surgical example'),true)}${b('import',t('导入队列','Import cohort'))}<input hidden type="file" accept=".csv,.tsv,.txt,.xlsx"></div></div>
     <div class="med-steps">${names().map(([label,i],k)=>`<button type="button" data-act="stage" data-index="${k}" aria-pressed="${step===k}" ${k>0&&!d||k===2&&!r?'disabled':''}><b>0${i}</b>${label}</button>`).join('')}</div>
     ${o.demo?hint(t('当前为围术期模拟队列。示例中的时序假设和所有估计仅供方法学习。','Simulated surgical cohort. Timing and estimates are for method demonstration only.')):''}
     ${step===0?inputs():step===1?plan():results()}

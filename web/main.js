@@ -28,7 +28,16 @@ async function api(path,data,blob=false){
  const opts=data?{method:'POST',headers:{'X-Lab':'1'}}:{};
  if(path==='meta/paper'&&data instanceof FormData)data.set('palette',FigTheme.value);
  if(path==='benchmark/paper')data.palette=FigTheme.value;
- if(data instanceof FormData)opts.body=data;
+ if(data instanceof FormData){
+   if(/\/(?:predict|validate)$/.test(path)){
+     const {prepareTableFile}=await import('/researchlab/web/sheet-in.mjs?v=e0e05098b7eaa4')
+     for(const k of ['file','cal']){
+       const file=data.get(k)
+       if(file?.size&&file.name)data.set(k,await prepareTableFile(file))
+     }
+   }
+   opts.body=data
+ }
  else if(data){opts.headers['Content-Type']='application/json';opts.body=JSON.stringify(data)}
  const r=await fetch('/api/'+path,opts);
  if(!r.ok){const j=await r.json().catch(()=>({}));throw Error(j.error||'请求失败，请检查本机服务是否正常。')}
@@ -37,7 +46,9 @@ async function api(path,data,blob=false){
  return answer
 }
 async function work(label,fn){busy(label);try{await fn()}catch(err){warn(err.message==='Failed to fetch'?'请检查网络连接，重试加载计算组件。':err.message)}finally{busy()}}
-function go(hash){if(location.hash==='#'+hash)render();else location.hash=hash}
+const topicURLs=new Map([['gbd','population'],['burden','population/map'],['gbdpub','population/trends']])
+const publicURL=x=>topicURLs.get(x)||x
+function go(hash){hash=publicURL(hash);if(location.hash==='#'+hash)render();else location.hash=hash}
 function option(v,l,selected){return `<option value="${e(v)}" ${String(v)===String(selected)?'selected':''}>${e(l)}</option>`}
 function options(o,s){return Object.entries(o).map(([k,l])=>option(k,l,s)).join('')}
 function agentOptions(s){return options({auto:'自动匹配',...Object.fromEntries(Object.entries(agents).map(([k,v])=>[k,v.title]))},s)}
@@ -82,7 +93,7 @@ function home(){
  <section class="section"><div class="line"><h2>专题分析</h2><a href="#tools">全部工具</a></div>${toolGrid(true)}</section><section class="section"><div class="line"><h2>公开数据集</h2><small>下载表格可查看所需格式</small></div>${datasetRows()}</section>`;
  bindCollection();
  const quick=main.querySelector('[data-full-shortcuts]')
- import('/researchlab/web/lab-launch.mjs?v=2828c03623818f').then(m=>m.launch(quick,extraRoutes)).catch(()=>{})
+ import('/researchlab/web/lab-launch.mjs?v=e0e05098b7eaa4').then(m=>m.launch(quick,extraRoutes)).catch(()=>{})
  listen('#prompt',ev=>prompt=ev.target.value,'input');listen('#prompt',ev=>{if(ev.key==='Enter'&&!ev.isComposing&&!ev.shiftKey){ev.preventDefault();$('#start').click()}},'keydown');
  listen('#agent',ev=>{chosen=ev.target.value},'change');listen('#import',()=>importDialog(chosen));
  listen('#start',()=>{if(!uploads.file&&!prompt.trim()&&chosen==='auto')return warn('请描述研究问题、导入数据，或选择下方智能体。');begin(chosen,prompt.trim()||(!uploads.file&&agents[chosen]?.q)||'',uploads)});
@@ -94,21 +105,31 @@ function importDialog(a,previous){
  <div class="stack space"><label class="field">分析智能体<select id="pick">${agentOptions(a)}</select></label><div class="hint" id="guide"></div>
  <label class="field"><span id="type">数据表</span><input id="file" type="file" accept=".csv,.tsv,.txt,.xlsx"></label>
  <label class="field" id="metabox">样本分组表<input id="meta" type="file" accept=".csv,.tsv,.txt,.xlsx"></label>
- <small>支持 CSV、TSV、TXT 或 XLSX 首个工作表，合计不超过 50 MB。请先去除可识别个人身份的信息。结果和模型仅保留在本页，关闭前请导出。</small>
+ <small>支持 CSV、TSV、TXT 和可选工作表的 XLSX，合计不超过 100 MB。请核对列名并去除身份信息。结果和模型仅保留在本页，关闭前请导出。</small>
  <div class="line"><button class="text" id="clear">移除已选文件</button><button class="main" id="attach">读取并生成方案 ${ic('right')}</button></div><small class="danger" id="error"></small></div>`);
  const update=()=>{const a=$('#pick').value;$('#guide').textContent=agents[a]?.guide||'根据问题自动匹配。转录组请手动选择智能体，并导入两张表。';$('#metabox').hidden=a!=='rna';$('#type').textContent=a==='rna'?'表达矩阵':'数据表'};
  update();listen('#pick',update,'change');listen('#close',()=>popup.close());
  listen('#clear',()=>{uploads={};popup.close();go('home')});
- listen('#attach',()=>{const a=$('#pick').value,f=$('#file').files[0],m=$('#meta').files[0];
+ listen('#attach',async()=>{const a=$('#pick').value,f=$('#file').files[0],m=$('#meta').files[0];
  if(!f||(a==='rna'&&!m)){ $('#error').textContent='请先选择所需表格。';return }
- if(f.size+(m?.size||0)>50*1024**2){$('#error').textContent='文件超过 50 MB。';return}
- chosen=a;uploads={file:f,meta:a==='rna'?m:null};popup.close();
+ if(f.size+(a==='rna'?m.size:0)>100*1024**2){$('#error').textContent=LabLang.t('文件合计超过 100 MB。');return}
+ const error=$('#error'),btn=$('#attach')
+ error.textContent='';btn.disabled=true
+ try{
+   const {prepareTableFile}=await import('/researchlab/web/sheet-in.mjs?v=e0e05098b7eaa4')
+   const file=await prepareTableFile(f)
+   const meta=a==='rna'?await prepareTableFile(m):null
+   if(!error.isConnected||!popup.open)return
+   if(file.size+(meta?.size||0)>100*1024**2)throw Error(LabLang.t('转换后表格合计超过 100 MB，请在预览中减少列数。'))
+   chosen=a;uploads={file,meta};popup.close()
+ }catch(err){error.textContent=err.message;return}
+ finally{btn.disabled=false}
  if(!location.hash||location.hash==='#home')home();
  begin(a,previous?.question||prompt,uploads,previous)
  })
 }
 async function routeClinic(name,file,question){
- if(file){const {sendTo}=await import('/researchlab/web/handoffs.mjs?v=2828c03623818f');sendTo(name,{file,question})}else go(name)
+ if(file){const {sendTo}=await import('/researchlab/web/handoffs.mjs?v=e0e05098b7eaa4');sendTo(name,{file,question})}else go(name)
 }
 async function begin(a,q,files,prior=null){
  if(a==='auto'){
@@ -116,8 +137,8 @@ async function begin(a,q,files,prior=null){
    if(/GSE(?:45827|60450|52778)\b/i.test(q)&&!files.file&&!/路线|摘要图|投稿|海报|abstract|roadmap|poster/i.test(q))return go('geo/'+q.match(/GSE(?:45827|60450|52778)\b/i)[0].toUpperCase());
    const wanted=/投稿适配|期刊适配|期刊格式|调整.{0,6}期刊|投稿期刊|论文排版|投稿格式|图稿适配|作者指南|按期刊|投稿信|审稿回复|journal (?:format|preparation)|submission (?:format|package)|cover letter/i.test(q)?'submission':/图形摘要|技术路线|技术路径|研究流程图|路线图|图文摘要|摘要图|可视化摘要|study roadmap|roadmap|visual abstract|graphical abstract|workflow diagram/i.test(q)?'roadmap':/基线(?:特征|表|资料)|table\s*(?:1|one)\b|baseline (?:table|characteristics)/i.test(q)?'baseline':null;
    const route=extraRoutes.find(x=>wanted?x[0]===wanted:x[3].test(q));
-   if(route?.[0]==='models'){const {sendTo}=await import('/researchlab/web/handoffs.mjs?v=2828c03623818f');sendTo('models',{file:files.file,question:q},false);return go('models/validate')}
-   if(route&&['biofig','cellfig','proteome','baseline','harmonize','roadmap','submission','workspace'].includes(route[0])){const {sendTo}=await import('/researchlab/web/handoffs.mjs?v=2828c03623818f');return sendTo(route[0],{file:files.file,question:q})}
+   if(route?.[0]==='models'){const {sendTo}=await import('/researchlab/web/handoffs.mjs?v=e0e05098b7eaa4');sendTo('models',{file:files.file,question:q},false);return go('models/validate')}
+   if(route&&['biofig','cellfig','proteome','baseline','harmonize','roadmap','submission','workspace','gbd','gbdpub','burden'].includes(route[0])){const {sendTo}=await import('/researchlab/web/handoffs.mjs?v=e0e05098b7eaa4');return sendTo(route[0],{file:files.file,question:q})}
    if(route){if(['clinic','causal','forest','causalml','trial','benchmark','clpm','growth','trajectory','kmeans'].includes(route[0]))return routeClinic(route[0],files.file,q);go(route[0]);return}
  }
  if(a==='auto'&&files.file&&/表达谱|转录组|基因|rna|火山图/i.test(q)&&!files.meta)return importDialog('rna');
@@ -223,7 +244,7 @@ async function historyView(models,id){
  main.innerHTML=`<div class="pagehead line"><div><h1>${models?'模型库':'分析记录'}</h1><p>${models?'打开已训练的模型，导入新病例进行本地批量预测。':'按运行时间排序。每条记录对应独立的参数、图表和结果文件。'}</p></div><a href="#home" class="btn main">${ic('plus')} 新建分析</a></div>
  <div class="sheet">${rows.length?rows.map(r=>`<div class="row listitem"><div><div class="muted">${e(date(r.created))}　·　${e(r.source)}</div><h3>${e(r.title)}${models?'　·　'+e(r.params.target):''}</h3>
  <small>${r.metrics.map(m=>e(m.label)+' '+e(m.value)).join('　')}</small></div>
- <div class="actions">${r.agent==='clinical'?'<a class="btn" href="/researchlab/web/clinical/?run='+r.key+'">网页计算器</a>':''}<a class="btn" href="/api/results/${r.key}/bundle" download>${ic('down')} 结果包</a><a class="btn main" href="#result/${r.key}${models?'/predict':''}">${models?'使用模型':'查看结果'}</a><button class="text danger" data-remove="${r.key}" aria-label="删除本次记录">删除</button></div></div>`).join(''):`<div class="empty"><h2>${models?'还没有保存的模型':'还没有分析记录'}</h2><p>${models?'运行临床预测示例后，模型会自动保存在这里。':'使用公开数据或导入自己的表格，完成首次分析。'}</p><a class="btn" href="#home">前往工作台</a></div>`}</div>`;
+ <div class="actions">${r.agent==='clinical'?'<a class="btn" href="/researchlab/web/clinical/" data-calculator="run" data-fit="'+r.key+'">网页计算器</a>':''}<a class="btn" href="/api/results/${r.key}/bundle" download>${ic('down')} 结果包</a><a class="btn main" href="#result/${r.key}${models?'/predict':''}">${models?'使用模型':'查看结果'}</a><button class="text danger" data-remove="${r.key}" aria-label="删除本次记录">删除</button></div></div>`).join(''):`<div class="empty"><h2>${models?'还没有保存的模型':'还没有分析记录'}</h2><p>${models?'运行临床预测示例后，模型会自动保存在这里。':'使用公开数据或导入自己的表格，完成首次分析。'}</p><a class="btn" href="#home">前往工作台</a></div>`}</div>`;
  bind('[data-remove]',el=>{
     const k=el.dataset.remove;
     modal(`<h2>删除这次分析？</h2><p class="space">本页的结果表、图表、参数和关联模型会一并删除，无法恢复。已下载的文件不受影响。</p><div class="actions right space"><button id="cancel">取消</button><button class="danger" id="remove">确认删除</button></div>`);
@@ -239,7 +260,7 @@ function downloadBlob(blob,name){
  document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),30000)
 }
 function prediction(r){
- return `<section class="box" id="predict"><div class="line"><h2>使用已保存的模型</h2><div class="actions"><a class="btn main" href="/researchlab/web/clinical/?run=${r.key}">列线图与网页计算器 ${ic('right')}</a><a href="/api/results/${r.key}/download/input_template.csv" download>${ic('down')} 病例模板</a></div></div>
+ return `<section class="box" id="predict"><div class="line"><h2>使用已保存的模型</h2><div class="actions"><a class="btn main" href="/researchlab/web/clinical/" data-calculator="run" data-fit="${r.key}">列线图与网页计算器 ${ic('right')}</a><a href="/api/results/${r.key}/download/input_template.csv" download>${ic('down')} 病例模板</a></div></div>
  <p class="details space">结局为「${e(r.params.target)}」，阳性取值为 ${e(r.params.positive)}，分类阈值为 ${e(r.params.threshold)}。请核实单位和分类编码，每行一例，无需填写结局。模型不会重新训练。</p>
  <details class="space"><summary>${r.params.features.length} 个预测变量</summary>${r.params.features.map(e).join('、')}</details>
  <details id="single" class="space"><summary>输入单个病例</summary><div id="manual"></div></details>
@@ -275,7 +296,7 @@ async function results(k,id,focus){
  showReview(r);listen('#manuscript',()=>downloadBlob(new Blob([LabLang.t(makePaper(r))],{type:'text/markdown;charset=utf-8'}),'methods-'+r.key.slice(0,8)+'.md'));
  if(r.agent==='clinical') setupPrediction(r);
  updateReportLink();
- listen('#projectBridge',async()=>{const {sendTo}=await import('/researchlab/web/handoffs.mjs?v=2828c03623818f');let priorReview;try{priorReview=await api(path+'/review')}catch{}sendTo('workspace',{run:r,priorReview})});
+ listen('#projectBridge',async()=>{const {sendTo}=await import('/researchlab/web/handoffs.mjs?v=e0e05098b7eaa4');let priorReview;try{priorReview=await api(path+'/review')}catch{}sendTo('workspace',{run:r,priorReview})});
  listen('#poster',()=>{posterSeed={run:r};go('poster')});listen('#paper',()=>paperDialog(r));listen('#edit',()=>{
    if(activePlan?.key===r.key)go('plan');else if(r.demo)begin(r.agent,r.question,{},r);else importDialog(r.agent,r)
  });
@@ -325,16 +346,19 @@ async function help(){
  <h3>能识别哪些问题？</h3><p>${state.semantic?'本机 MiniLM 语义匹配已启用。':'当前使用离线规则匹配。'}工作台会识别任务、关键参数和表格列名。提问时尽量写出原列名，运行前核对建议。结果页可追问方法、指标或局限。</p>
  <p>支持的例子包括“比较不同物种的体重”“把 FDR 改为 0.01”“用年龄和性别预测心脏病”。暂不提供自由对话或任意代码执行。</p>
  ${Object.entries(agents).map(([k,d])=>`<h3>${d.title}</h3><p>${d.guide} <a href="/api/sample/${k}.md" download>下载示例数据说明</a></p>`).join('')}
- <h3>数据格式</h3><p>CSV、TSV、制表符 TXT、XLSX（首张工作表），首行是唯一列名，建议 UTF-8 编码。空白、NA、N/A、NaN、NULL、? 等视为缺失。文件合计限 50 MB，单表限 25 万行、1,000 列、700 万个单元格。不要上传未脱敏表格。</p></section>
+ <h3>数据格式</h3><p>CSV、TSV、制表符 TXT、XLSX（可选工作表及表头行），文本文件建议 UTF-8 编码。空白、NA、N/A、NaN、NULL、? 等视为缺失。首页导入合计限 100 MB，单表限 50 万行、1,000 列、1,000 万格。各分析按算法及内存另有限制。不要上传未脱敏表格。</p></section>
  <section class="box"><h2>论文图与开源组件</h2><p>交互图使用 Plotly。点击“论文图导出”，选择版宽并预览后，可下载 PDF、SVG、300 dpi PNG、600 dpi TIFF 或带检查记录的 ZIP。排版使用 Matplotlib 和 <a href="https://github.com/garrettj403/SciencePlots" target="_blank" rel="noreferrer">SciencePlots</a> 的 Nature 样式，并参考 <a href="https://github.com/lex8777/nature-skill/tree/main/skills/nature-figure" target="_blank" rel="noreferrer">Nature Figure</a> 实现图幅与输出检查。选用该风格并不表示已经通过期刊审查。</p><p>常规统计使用 SciPy，临床模型使用 scikit-learn。转录组采用 Python 实现的两组检验，示例已用 R limma 独立复算，通路注释来自 Reactome。各次计算的参数与版本见运行清单。</p></section><section class="box"><h2>如何保存与复核</h2><p>分析记录可重新打开图表、检索结果表、下载离线 HTML 或 ZIP。结果包包含方法、参数、输入文件 SHA-256、软件版本及结果表。临床结果包还包含模型、预测脚本与病例模板。</p>
  <h3>隐私和适用范围</h3><p>所有计算组件来自本站，按需载入。输入数据、模型和分析记录存放在当前标签页内存中，刷新或关闭后清除。导出文件可能包含敏感记录，请妥善保管。</p>
  <h3>工作流与专题工具</h3><p>方案中的意图、证据、质控、方法、计算与整合由本地模块协作完成。展开专家设置可以补充人群定义、单位与时点。打开外部检索页时只带上已确认的检索词。主工作台五类分析写入记录，专题模块请在各自页面导出结果。交互图下方可直接生成海报。</p><p>本版适合研究演示。转录组只处理两组 bulk 矩阵，富集限人类 Ensembl 编号。临床分析预测引擎以二分类为主，生存分析另设工具。重复查看留出结果并选优会产生偏差，须另备独立验证集。工作台未配置多用户权限，不可用于诊断或治疗决策。</p><button class="danger space" id="shutdown">清空本页分析记录</button></section></div>`;
  listen('#shutdown',()=>{if(confirm(LabLang.t('关闭或刷新页面会释放本页数据，离开前请导出结果。')))location.reload()})
  const rv=main.querySelector('#rvChecks')
- try{const {mountVerification}=await import('/researchlab/web/repro.mjs?v=2828c03623818f');mountVerification(rv)}catch{if(rv)rv.hidden=true}
+ try{const {mountVerification}=await import('/researchlab/web/repro.mjs?v=e0e05098b7eaa4');mountVerification(rv)}catch{if(rv)rv.hidden=true}
 }
 async function render(){
- const id=++seq;const [route,k,flag]=location.hash.slice(1).split('/');
+ const id=++seq;const path=location.hash.slice(1)
+ const [key,k,flag]=path.split('/')
+ const route=key==='population'?(k==='map'?'burden':k==='trends'?'gbdpub':'gbd'):key
+ if(topicURLs.has(key))history.replaceState(null,'','#'+publicURL(key))
  if(popup.open)popup.close();
  $('#alert').hidden=true;
  if($('#plot')&&window.Plotly)Plotly.purge($('#plot'));
@@ -403,7 +427,7 @@ const extraRoutes=[
  ['reading','图注集','汇总图注、解读、结论与适用边界，复核后导出 Word',/图表解读|图注集|图表结论|figure (legend|notebook)|caption book/i],
  ['standards','论文规范与核查','各模块的方法依据、核查清单与复现记录',/报告规范|论文规范|研究规范|方法学核查|reporting standard|投稿检查/i],
  ['rnaseq','转录组深度分析','配对与批次设计、edgeR、voom、通路检验及投稿图版',/转录组深度|差异表达|批次效应|edgeR|voom|DESeq|RNA.seq|配对转录|通路富集/i],
- ['gbdpub','GBD 研究与发表','分段趋势、人口学分解、不平等、QCI 效度和不确定区间',/GBD.*(发表|分解|不平等|效度|断点|抽样)|AAPC|健康不平等|年龄标化|分段趋势|Das.Gupta|SII\b|浓度指数|QCI.*验证|集中指数|burden research|health inequali/i],
+ ['gbdpub','趋势分解与健康公平','分段趋势、人口学分解、不平等、QCI 效度和不确定区间',/人群健康.*(分解|不平等)|健康公平|GBD.*(发表|分解|不平等|效度|断点|抽样)|AAPC|健康不平等|年龄标化|分段趋势|Das.Gupta|SII\b|浓度指数|QCI.*验证|集中指数|burden research|health inequali/i],
  ['review','系统综述与自动 Meta','PICOS、逐篇提取、冲突裁决、偏倚风险与定量合并',/系统综述|系统评价|自动\s*meta|macama|autometa|systematic review|prisma|证据综合/i],
  ['tuning','自动调参','开发集内交叉验证、搜索记录和独立留出评估',/调参|超参数|hyperparameter|model tuning/i],
  ['blots','胶图定量与投稿','泳道识别、人工校正、归一化和原图证据包',/胶图|条带|免疫印迹|blot|凝胶|跑胶/i],
@@ -421,7 +445,7 @@ const extraRoutes=[
  ['registry','研究模型库','检索预训练模型，查阅模型卡与验证记录',/模型库|模型仓库|model library|model registry/i],
  ['docking','分子对接图','期刊四联图、二维接触图与已有构象',/分子对接|接触图|口袋表面|结合口袋|配体|vina|分子结合|pymol|docking|pdbqt|ligand|binding pocket/i],
  ['benchmark','临床多模型比较','在相同数据划分下比较 17 种算法的区分度、校准和净获益',/临床多模型|模型对比|模型比较|多个模型|多模型|benchmark|compare models|ROC.*比较|特征工程/i],
- ['burden','GBD 地图与预测','疾病负担地图、空间聚集、QCI 指数与贝叶斯 APC 预测',/BAPC|Moran|LISA|QCI|疾病地图|GBD.*地图|GBD.*预测|choropleth/i],
+ ['burden','人群健康地图与预测','疾病负担地图、空间聚集、QCI 指数与贝叶斯 APC 预测',/人群健康地图|健康地图|BAPC|Moran|LISA|QCI|疾病地图|GBD.*地图|GBD.*预测|choropleth/i],
  ['vascular','变径血管与 COMSOL','顺应性血管、出口负载和 COMSOL 结果对照',/comsol|变径|血管顺应|windkessel|vascular model/i],
  ['poster','学术海报','论文导入、多图排版、PPTX、PDF 与可复用工程',/学术海报|academic poster|制作海报|poster|成果海报/i],
  ['synthesis','Meta 文献提取','筛选题录、提取效应量与原文定位，复核后合并',/study extraction|systematic review|提取效应量|文献提取|meta.*提取|系统综述|prisma/i],
@@ -432,7 +456,7 @@ const extraRoutes=[
  ['cfd','CFD 流体模拟','二维流场与数值基准，衔接脉动血流模拟',/cfd|流体|流场模拟|顶盖驱动/i],
  ['gel','凝胶图像标注','泳道与条带标注、灰度定量、人工复核和问卷关联',/凝胶|跑胶|泳道|条带|gel\b/i],
  ['radiomics','影像组学','叠加分割掩膜，提取形状、强度和纹理特征',/影像组学|nifti|radiomics|分割掩膜|影像特征/i],
- ['gbd','GBD 疾病负担','筛选人群与病因，比较地区趋势、变化率和 EAPC',/gbd|disease burden|疾病负担|eapc|伤残调整|daly/i],
+ ['gbd','人群健康与疾病负担','筛选人群与病因，比较地区趋势、变化率和 EAPC',/人群健康|公共卫生|population health|gbd|disease burden|疾病负担|eapc|伤残调整|daly/i],
  ['multiomics','多组学整合','匹配样本，联合降维与跨组学相关分析',/多组学|跨组学|multi.?omics/i],
  ['multimodal','多模态融合','对齐两个数据视图，比较单模态和融合模型',/多模态|融合模型|multimodal|双视图/i],
  ['dynamics','分子动力学','查看 XYZ 轨迹，分析结构变化和粒子运动',/molecular dynamics|分子动力学|xyz轨迹|rmsd|rmsf|分子轨迹/i],
@@ -440,7 +464,7 @@ const extraRoutes=[
 ];
 function toolGrid(short=false){
  const choices=[...Object.entries(agents).filter(([a])=>!short||['survival','advanced'].includes(a)).map(([a,v])=>[a,v.title,v.summary]),...extraRoutes];
- return `<div class="toolgrid">${choices.map(([k,name,desc])=>`<article class="toolcell" data-tool="${k}"><a href="#${agents[k]?'open/':''}${k==='models'?'models/validate':k}" class="toolitem">${plate(k)}<span><b>${name}</b><small>${desc}</small></span>${ic('right')}</a><button class="pin" data-pin="${k}" aria-label="收藏工具" aria-pressed="${stars.has(k)}" title="收藏工具"><svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="1.55" fill="none" stroke-linejoin="round"><path d="M5 3h14v18l-7-5-7 5Z"/></svg></button></article>`).join('')}</div>`
+ return `<div class="toolgrid">${choices.map(([k,name,desc])=>`<article class="toolcell" data-tool="${k}"><a href="#${agents[k]?'open/':''}${k==='models'?'models/validate':publicURL(k)}" class="toolitem">${plate(k)}<span><b>${name}</b><small>${desc}</small></span>${ic('right')}</a><button class="pin" data-pin="${k}" aria-label="收藏工具" aria-pressed="${stars.has(k)}" title="收藏工具"><svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="1.55" fill="none" stroke-linejoin="round"><path d="M5 3h14v18l-7-5-7 5Z"/></svg></button></article>`).join('')}</div>`
 }
 function plate(k){
  const figure=window.labPlate?.(k);if(figure)return figure;
@@ -490,8 +514,8 @@ async function moduleView(name,id){
      main.innerHTML=back()+'<div class="box"><h2>'+e(extraRoutes.find(r=>r[0]===name)[1])+'</h2><p>新窗口打开，原页结果仍可查看。</p><a class="btn main" target="_blank" rel="noopener noreferrer" href="'+e(FullResearch.studio(name).href)+'">进入工具</a></div>';return
  }
  const cssKey=['harmonize','baseline'].includes(name)?'cohort':['forest','causalml','trial'].includes(name)?'causal':['clpm','trajectory','growth','kmeans'].includes(name)?'longitudinal':name
- if(!$('link[href="/researchlab/web/'+cssKey+'.css?v=2828c03623818f"]')){const l=document.createElement('link');l.rel='stylesheet';l.href='/researchlab/web/'+cssKey+'.css?v=2828c03623818f';if(name==='radiomics')l.id='radio-style';document.head.append(l)}
- const mod=await import('/researchlab/web/'+name+'.js?v=2828c03623818f');
+ if(!$('link[href="/researchlab/web/'+cssKey+'.css?v=e0e05098b7eaa4"]')){const l=document.createElement('link');l.rel='stylesheet';l.href='/researchlab/web/'+cssKey+'.css?v=e0e05098b7eaa4';if(name==='radiomics')l.id='radio-style';document.head.append(l)}
+ const mod=await import('/researchlab/web/'+name+'.js?v=e0e05098b7eaa4');
  if(id!==seq)return;
  main.innerHTML='';
  await mod.mount(main,{api,work,warn,e,ic,go,plot:getPlotly,takeEvidence:()=>evidenceQueue.slice(),takeMeta:()=>{const v=metaSeed;metaSeed=null;return v},sendMeta:(file,metric)=>{metaSeed={file,metric};go('meta')},attachEvidence:items=>{evidenceQueue=items.slice(0,20);if(activePlan&&!activePlan.key)warn('已带入证据，使用浏览器返回键回到方案。')},takePoster:()=>{const data=posterSeed;posterSeed=null;return data},table:dataTable,download:downloadBlob,analyze:(a,file,question='',lineage=null)=>{

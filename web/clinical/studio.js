@@ -3,7 +3,15 @@
 const F=ResearchFigure,C=ResearchCalculator,S=ResearchScore,E=ResearchExport,T=ResearchTrain,V=ResearchEvaluation,M=ClinicalMethods,e=F.esc
 const $=q=>document.querySelector(q),all=q=>Array.from(document.querySelectorAll(q))
 const inApp=document.body.dataset.scoreHost==='local'
-const here=new URL(location.href),params=here.searchParams
+const host=location.href==='about:srcdoc'&&window.frameElement?.dataset.rsStudio==='active'?window.parent.FullResearch:null
+const handoff=host?.takeStudio(window)
+const here=new URL(handoff?.url||location.href),params=here.searchParams
+const previousLink=!inApp&&!handoff&&(params.has('bench')||params.has('run'))
+if(handoff){
+ document.body.classList.add('st-embedded')
+ const home=document.querySelector('.st-home')
+ if(home)home.onclick=ev=>{ev.preventDefault();window.frameElement?.closest('dialog')?.close()}
+}
 let en=params.get('lang')==='en'
 if(!params.has('lang'))try{en=localStorage.getItem('rl-full-lang')==='en'}catch{}
 let kind='demo',ref='',spec=null,options={},mounted=null,busy=false,revision=0,tab='demo',recent=[],table=null,training=null,manual=null,activeSource=null
@@ -23,7 +31,7 @@ const trainingTab=v=>['fit','stack','deep','moe'].includes(v)
 const cloud=()=>typeof window.ResearchShell==='object'
 const linkLang=()=>en?'en':'zh'
 const idOf=(source,k)=>source+'_'+k
-const libraryPath=id=>new URL('demos/'+(id.startsWith('heart_')?id.slice(6):id)+'.json',location.href)
+const libraryPath=id=>new URL('demos/'+(id.startsWith('heart_')?id.slice(6):id)+'.json',here)
 const store=$('#studio'),calc=$('#calculator')
 let methods=[]
 async function json(url,body){
@@ -38,6 +46,7 @@ function status(msg='',loading=false){
 }
 function guard(fn){return async ev=>{try{status();await fn(ev)}catch(ex){status(ex.message);$('#st-status')?.scrollIntoView({block:'nearest'})}}}
 function syncPage(){
+ if(handoff)return
  const url=new URL(location.href)
  url.searchParams.set('lang',linkLang())
  if(options.layout)url.searchParams.set('layout',options.layout)
@@ -46,7 +55,7 @@ function syncPage(){
  if(tab==='portfolio')url.searchParams.set('example','outcomes');else url.searchParams.delete('example')
  if(trainingTab(tab)||tab==='manual')url.searchParams.set('new',tab)
  else if(kind==='demo')url.searchParams.set('model',ref)
- else if(['run','bench'].includes(kind))url.searchParams.set(kind,ref)
+ else if(inApp&&['run','bench','site'].includes(kind))url.searchParams.set(kind,ref)
  history.replaceState(null,'',url)
 }
 function renderChrome(){
@@ -59,7 +68,8 @@ function renderChrome(){
    $('#st-saved').textContent=t('训练记录','Saved models')
    $('#language').textContent=t('EN','中文')
  }
- const tabs=[['demo',t('公开模型','Public models')],['portfolio',t('多结局示例','Multiple outcomes')],['fit',t('表格建模','Train from CSV')],['stack',t('堆叠模型','Stacking')],['deep',t('深度学习','Deep learning')],['moe',t('混合专家 MoE','Mixture of experts')],['manual',t('输入回归系数','Enter coefficients')]]
+ const tabs=[['demo',t('公开模型','Public models')],['portfolio',t('多结局示例','Multiple outcomes')],['fit',t('表格建模','Train from table')],['stack',t('堆叠模型','Stacking')],['deep',t('深度学习','Deep learning')],['moe',t('混合专家 MoE','Mixture of experts')],['manual',t('输入回归系数','Enter coefficients')]]
+ if(handoff?.fit)tabs.unshift(['current',t('本次分析模型','Current fit')])
  if(inApp)tabs.push(['saved',t('已训练模型','Saved fits')])
  tabs.push(['import',t('导入模型','Import model')])
  store.innerHTML=`<div class="st-head"><div><h1>${t('临床网页计算器','Clinical calculator studio')}</h1>
@@ -82,6 +92,7 @@ function renderChrome(){
    if(trainingTab(next)&&table?.config?.mode!==next)training=null
    tab=next;renderSource();syncPage()
    if(next==='portfolio')await portfolio()
+   else if(next==='current')use(handoff.mode,'',handoff.fit)
    else if(next==='demo')await load('demo',kind==='demo'&&ref?ref:'heart_logistic')
    else if(next==='saved'&&spec&&['bench','run','site'].includes(kind)){calc.hidden=false;$('#st-bind-models').disabled=false;$('#st-style').disabled=false;$('#st-export').disabled=false}
    else if(trainingTab(next)&&training&&kind==='browser'){calc.hidden=false;$('#st-bind-models').disabled=false;$('#st-style').disabled=false;$('#st-export').disabled=false}
@@ -94,6 +105,9 @@ function renderSource(){
  const root=$('#st-source')
  if(tab==='portfolio'){
    root.innerHTML=`<section class="st-info"><b>${t('模拟示范 · 3 个独立模型','Simulation · 3 independent fits')}</b><small>${t('四个虚拟中心共 4,800 人，按中心留出 1,200 人。预测示例为术后 30 天、90 天并发症及 30 天再入院。替换为自己的数据时，请按结局与时间窗分别训练模型。','Four simulated sites and 4,800 participants. A site of 1,200 is held out. Example endpoints include complications at days 30 and 90 and readmission by day 30. Use separately trained models for your own endpoints and time windows.')}</small></section>`
+ }else if(tab==='current'){
+   const f=handoff.fit
+   root.innerHTML=`<div class="st-info st-current"><b>${handoff.mode==='bench'?t('多模型比较 · 选定模型','Comparison · selected fit'):t('临床预测 · 已训练模型','Prediction · fitted model')}</b><small>${(f.title||f.name)?e(f.title||f.name)+' · ':''}${f.features?.length||0} ${t('个预测变量','predictors')} · ${t('此页读取原模型的特征和参数，关闭前请导出配置。','Uses the original predictors and parameters. Export the configuration before closing.')}</small></div>`
  }else if(tab==='demo'){
    const [ds,algo]=kind==='demo'&&ref?ref.split('_'):['heart','logistic']
    const methodOptions=[true,false].map(simple=>`<optgroup label="${simple?t('列线图 · 7 种','Nomograms · 7'):t('敏感性图 · 11 种','Sensitivity · 11')}">${methods.filter(row=>row.nomogram===simple).map(row=>opt(row.id,en?row.en:row.name,algo)).join('')}</optgroup>`).join('')
@@ -140,7 +154,7 @@ function use(type,key,model,opt={}){
 async function portfolio(){
    hideDraft();busy=true
    try{
-     const data=await json(new URL('simulation.json',location.href))
+     const data=await json(new URL('simulation.json',here))
      const {spec:model,options:setting}=ResearchLayouts.studyExample(data,en)
      use('portfolio','',model,setting)
    }finally{busy=false}
@@ -158,7 +172,7 @@ async function portfolio(){
    if(type!=='demo'&&(!inApp||!['bench','run','site'].includes(type)||!/^[0-9a-f]{24}$/.test(key)))throw Error(t('请在本机打开该模型。','Open this model in the desktop application.'))
    const data=await json(type==='demo'?libraryPath(key):'/api/scorecard/model/'+type+'/'+key)
    if(type==='demo'){
-     const stats=await json(new URL('validation.json',location.href)).catch(()=>({}))
+     const stats=await json(new URL('validation.json',here)).catch(()=>({}))
      if(stats[data.revision])Object.assign(data.stats,stats[data.revision])
    }
    if(ticket===revision)use(type,key,data)
@@ -288,9 +302,9 @@ function fitForm(root){
  const desc=tab==='moe'?t('门控网络根据每条记录的基线特征分配权重，多个 Logistic 专家共同估计二分类结局。训练后可查看权重分布与个体概率拆解。','A softmax gate weights logistic experts using each record’s baseline features. Inspect routing, binary discrimination and individual probability contributions.'):tab==='stack'?t('选择基础模型，用不包含该受试者的折生成预测，交给第二层学习。','Use predictions from participant-disjoint folds to fit the second layer.'):t('自定网络宽度、激活函数和早停参数，对比学习曲线和留出集表现。','Choose network widths, activation and early stopping. Inspect loss curves and compare test results.')
  const head=tab==='fit'?'':`<div class="ev-intro"><svg viewBox="0 0 74 48" fill="none" stroke="#356390" stroke-width="1.4" stroke-linejoin="round" aria-hidden="true">${illustration}</svg><div><strong>${label}</strong><small>${desc}</small></div></div>`
  root.innerHTML=`${head}<div class="st-files">
- ${inp('tr-file',t('去标识化 CSV / TSV，UTF-8，20–6,000 行','De-identified UTF-8 CSV or TSV, 20–6,000 rows'),'','file','accept=".csv,.tsv,.txt"')}
+ ${inp('tr-file',t('去标识化 XLSX、CSV 或 TSV，20–100,000 行，最多 500 万格','De-identified XLSX, CSV or TSV, 20–100,000 rows, 5 million cells'),'','file','accept=".csv,.tsv,.txt,.xlsx"')}
  <div class="st-actions"><button id="tr-sample">${t('使用公开样例','Use public example')}</button>
- <a class="st-btn" href="example.csv" download>${t('下载样例','Download example')} ↓</a></div></div>
+ <a class="st-btn" href="${e(new URL('example.csv',here).href)}" download>${t('下载样例','Download example')} ↓</a></div></div>
  <small>${t('整张表格仅在浏览器内处理，不上传。适用于独立横断面记录，重复测量须按患者编号分组。按时间验证请在独立队列完成。','Your table stays in the browser. For repeated records select a patient ID. Temporal validation requires a separate cohort.')}</small>
  <div id="tr-setup"></div><div id="tr-verified"></div>`
  const read=file=>{
@@ -299,11 +313,14 @@ function fitForm(root){
  }
  $('#tr-file').onchange=guard(async()=>{
    const f=$('#tr-file').files[0];if(!f)return
-   if(f.size>6*1024*1024)throw Error(t('仅支持 6 MB 内的表格。','File size limit is 6 MB.'))
-   read(new TextDecoder('utf-8',{fatal:true}).decode(await f.arrayBuffer()))
+   const {openTable}=await import('../sheet-in.mjs?v=e0e05098b7eaa4')
+   if(!window.LabLang)window.LabLang={get current(){return en?'en':'zh'}}
+   const input=await openTable(f)
+   read(input.text)
+   if(input.audit)status(t('已载入 '+input.audit.rows+' 条记录，'+input.audit.fields+' 列。请核对结局和预测时点。','Loaded '+input.audit.rows+' records in '+input.audit.fields+' fields. Check outcome and prediction time.'))
  })
  $('#tr-sample').onclick=guard(async()=>{
-   const data=await fetch('example.csv')
+   const data=await fetch(new URL('example.csv',here))
    if(!data.ok)throw Error(t('示例文件读取失败。','The example is unavailable.'))
    $('#tr-file').value='';read(await data.text())
  })
@@ -443,7 +460,7 @@ function trainingFields(){
    try{
      const msg={table,params:read()}
      const r=typeof Worker==='undefined'?T.train(table,msg.params):await new Promise((resolve,reject)=>{
-       const worker=new Worker('train.js?v=2828c03623818f')
+       const worker=new Worker(new URL('train.js?v=e0e05098b7eaa4',here))
        const timer=setTimeout(()=>{worker.terminate();reject(Error(t('计算超时。','Training timed out.')))},msg.params.tune.enabled?600000:180000)
        function end(){clearTimeout(timer);worker.terminate()}
        worker.onmessage=ev=>{if(ev.data.tuneProgress){const [i,n,f,k]=ev.data.tuneProgress;status(t('调参组 ','Trial ')+i+' / '+n+t('　验证折 ',' · Fold ')+f+' / '+k,true);return}end();ev.data.error?reject(Error(ev.data.error)):resolve(ev.data)}
@@ -644,7 +661,7 @@ function switchLanguage(){
  if(hidden)hideDraft()
 }
 try{
- methods=await json('catalog.json')
+ methods=await json(new URL('catalog.json',here))
  let initialKind='demo',initial=params.get('model')||'heart_logistic'
  if(inApp){
    try{recent=(await json('/api/history')).filter(x=>x.agent==='clinical')}catch{}
@@ -656,15 +673,23 @@ try{
  if(params.get('example')==='outcomes')tab='portfolio'
  if(params.get('new')==='manual'){tab='manual';params.delete('new')}
  if(trainingTab(params.get('new'))){tab=params.get('new');params.delete('new')}
+ if(handoff?.fit)tab='current'
+ if(previousLink)tab='import'
  renderChrome()
  $('#language').onclick=switchLanguage
- if(tab==='portfolio')await portfolio()
+ if(tab==='current')use(handoff.mode,'',handoff.fit)
+ else if(previousLink){
+   hideDraft();syncPage()
+   status(t('这个旧链接没有携带模型。可以选择已保存的配置 JSON，或切换到表格建模重新训练。原分析仍打开时，可在结果页直接进入计算器。','This old link contains no model. Import a saved JSON configuration, fit a table, or use the calculator from the results page if it is still open.'))
+ }
+ else if(tab==='portfolio')await portfolio()
  else if(tab==='manual'||trainingTab(tab)){
    const token=location.hash.match(/^#cohort-([0-9a-f]{32})$/)?.[1]
-   if(token&&trainingTab(tab)){
-      const ch=new BroadcastChannel('rl-clinic-'+token)
+   if((token||handoff?.sample)&&trainingTab(tab)){
+      const ch=!handoff?.sample&&typeof BroadcastChannel==='function'?new BroadcastChannel('rl-clinic-'+token):null
       try{
-        const sample=await new Promise((ok,reject)=>{
+        const sample=handoff?.sample||await new Promise((ok,reject)=>{
+          if(!ch)return reject(Error(t('旧链接不含数据，请直接选择表格。','Old link has no cohort. Choose your file.')))
           const timer=setTimeout(()=>reject(Error(t('队列传输超时，请返回临床研究重新打开。','Reopen this tab from Clinical studies.'))),26000)
           ch.onmessage=evt=>{clearTimeout(timer);ok(evt.data)}
           ch.postMessage('ready')
@@ -676,27 +701,15 @@ try{
            table.ident=id?.i??-1
            for(const col of table.cols)if(sample.cats.includes(col.name))col.numeric=false
         }
-        history.replaceState(null,'',location.pathname+location.search)
+        if(!handoff)history.replaceState(null,'',location.pathname+location.search)
         trainingFields()
         status(t('已载入临床研究队列，共 '+table.rows.length+' 行。请复核结局和预测时点。','Shared cohort loaded, '+table.rows.length+' rows. Review outcome and prediction timing.'))
-      }finally{ch.close()}
+      }finally{ch?.close()}
    }
    hideDraft();syncPage()
  }
- else if(params.has('run')||params.has('bench')){
-   const mode=params.has('run')?'run':'bench',id=params.get(mode)
-   if(!/^[a-f0-9]{24}$/.test(id)||!window.BroadcastChannel)throw Error(t('此浏览器不支持跨标签页读取。','This browser cannot share models between tabs.'))
-   const pipe=new BroadcastChannel('researchlab-full-'+mode+'-'+id)
-   status(t('正在读取原窗口的模型…','Reading the model from the original tab…'),true)
-   try{
-     const model=await new Promise((resolve,reject)=>{
-        const timeout=setTimeout(()=>reject(Error(t('请在原分析窗口重新点击网页计算器。','Please open this calculator again from the analysis tab.'))),25000)
-        pipe.onmessage=ev=>{clearTimeout(timeout);ev.data?.spec?resolve(ev.data.spec):reject(Error(ev.data.error||'Model unavailable'))}
-        pipe.postMessage('request-model')
-     })
-     use(mode,id,model)
-   }finally{pipe.close()}
- }else await load(initialKind,initial)
-}catch(error){if($('#st-status'))status(error.message);else store.textContent=error.message}
+ else await load(initialKind,initial)
+ host?.studioReady(window)
+}catch(error){if(host)host.studioReady(window,error.message);else if($('#st-status'))status(error.message);else store.textContent=error.message}
 })()
 

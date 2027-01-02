@@ -1,7 +1,7 @@
 // Shared in-memory exchange. Row identity is local to a source; fields retain provenance.
-import {t,sha} from './labkit.mjs?v=2828c03623818f'
-import {sourceTable,cleanCSV} from './fabric-engine.mjs?v=2828c03623818f'
-import {openTable} from './sheet-in.mjs?v=2828c03623818f'
+import {t,sha} from './labkit.mjs?v=e0e05098b7eaa4'
+import {sourceTable,cleanCSV} from './fabric-engine.mjs?v=e0e05098b7eaa4'
+import {openTable} from './sheet-in.mjs?v=e0e05098b7eaa4'
 import {Papa,unzipSync,strFromU8} from './vendor/research.mjs'
 export const ok=(x,cn,en)=>{if(!x)throw Error(t(cn,en))}
 export const absent=v=>v==null||/^(?:|na|n\/a|nan|null|\?|\.|#n\/a)$/i.test(String(v).trim())
@@ -19,21 +19,20 @@ export const timeRx=/^(?:wave|visit_day|visit|date|day|time|year|visitdate|visit
 export const yRx=/(?:^|_)(?:outcome|target|endpoint|death|mortality|event|follow_?up|survival|response|status_at|y|postop|post|future|discharge)(?:$|_|\d)|结局|终点|死亡|转归|预后|随访|出院|术后|治疗后|干预后/i
 export const inferRole=k=>idrx.test(k)?'id':centerRx.test(k)?'center':ctrRx.test(k)?'country':wtRx.test(k)?'weight':timeRx.test(k)?'time':yRx.test(k)?'y':groupRx.test(k)?'w':'x'
 export const inferred=(rows,k,role=inferRole(k))=>{
- const a=rows.map(r=>r[k]).filter(x=>!absent(x)),n=a.length,numeric=n&&a.every(number),u=unique(a.map(x=>numeric?+x:String(x))).length
+ const a=rows.map(r=>r[k]).filter(x=>!absent(x)),n=a.length,numeric=role!=='id'&&n&&a.every(number),u=unique(a.map(x=>numeric?+x:String(x))).length
  const cat=!numeric||u<=2||['center','country','w'].includes(role)&&u<=24||/^(?:sex|sex_code|gender|性别|race|ethnicity|stage|type|class|region|分类|分期|种族)$/i.test(k)
- const kind=role==='weight'?'number':cat?'category':'number'
+ const kind=role==='id'?'category':role==='weight'?'number':cat?'category':'number'
  return {key:k,kind,role,label:k,unit:'',unique:u,observed:n,include:!['time','y','id','weight'].includes(role)&&(!cat||u<=24)&&!!n}
 }
 export const toCSV=(rows,keys=Object.keys(rows[0]||{}))=>cleanCSV([keys,...rows.map(r=>keys.map(k=>r[k]??''))])
 export function asData(table,meta={}){
  const fields=table.headers.map(k=>inferred(table.rows,k)),rows=table.rows.map(r=>Object.fromEntries(fields.map(f=>[f.key,absent(r[f.key])?null:f.kind==='number'?+r[f.key]:String(r[f.key])])))
- return {fields,rows,name:table.config.name,hash:table.sha256,source:'file',...meta}
+ return {fields,rows,name:table.config.name,hash:table.sha256,source:'file',audit:table.audit,...meta}
 }
 export async function tabFile(file,i=0,sheet){
- const {text,label,formula,sheets,sheet:selected}=await openTable(file,sheet)
- ok(!formula,'存在公式，请先核对计算结果并另存为纯值表格。','Check any spreadsheet formulas and save a values-only copy first.')
+ const {text,label,audit,sheets,sheet:selected}=await openTable(file,sheet)
  const table=await sourceTable(text,i,{name:label.slice(0,70)})
- return {...table,originalText:text,workbook:sheets?.length>1?{file,sheets,sheet:selected}:null}
+ return {...table,audit,originalText:text,workbook:sheets?.length>1?{file,sheets,sheet:selected}:null}
 }
 export function nav(active){
  return '<nav class="ch-nav" aria-label="'+t('数据编织','Data fabric')+'">'+[

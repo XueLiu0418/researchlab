@@ -1,9 +1,9 @@
-import {t,h,sha,zip,utf8,csv,palette} from './labkit.mjs?v=2828c03623818f'
+import {t,h,sha,zip,utf8,csv,palette} from './labkit.mjs?v=e0e05098b7eaa4'
 import {strFromU8} from './vendor/research.mjs'
-import {structuredExcerpt,doiOf} from './manuscript-reader.mjs?v=2828c03623818f'
-import {readZip} from './poster-export.mjs?v=2828c03623818f'
-import {reconciliation,brief} from './reconcile.mjs?v=2828c03623818f'
-import {xy,interval,matrix,manuscript} from './atlas-chart.mjs?v=2828c03623818f'
+import {structuredExcerpt,doiOf} from './manuscript-reader.mjs?v=e0e05098b7eaa4'
+import {readZip} from './poster-export.mjs?v=e0e05098b7eaa4'
+import {reconciliation,brief} from './reconcile.mjs?v=e0e05098b7eaa4'
+import {xy,interval,matrix,manuscript} from './atlas-chart.mjs?v=e0e05098b7eaa4'
 
 export const refs={
  paper:['Paper2Agent · Nature','https://doi.org/10.1038/s41586-026-11044-y'],
@@ -44,7 +44,7 @@ export const workflows=()=>[
  [/PRISMA|meta.analysis|系统综述/i,'review',t('系统综述','Systematic review'),t('检查筛选流程与偏倚风险','Review screening and risk of bias')],
  [/GWAS|Genome.wide association|全基因组关联/i,'variants','GWAS',t('核对基因组版本与阈值','Check genome build and thresholds')],
  [/western blot|胶图|免疫印迹/i,'blots','Blot',t('核对原始泳道、内参与饱和度','Inspect lanes, controls and saturation')],
- [/GBD|QCI|SII|age.standardized/i,'gbdpub','GBD',t('核对率与例数、来源和不确定区间','Distinguish rates, counts and uncertainty intervals')],
+ [/GBD|QCI|SII|age.standardized/i,'gbdpub','Population health',t('核对率与例数、来源和不确定区间','Distinguish rates, counts and uncertainty intervals')],
  [/nomogram|列线图|risk calculator/i,'nomogram',t('列线图','Nomogram'),t('核对原始模型参数与外部验证','Verify coefficients and external validation')],
  [/segscale|image segmentation|医学分割/i,'segscale','SegScale',t('核对标注协议和逐例度量','Confirm mask protocol and case-level scores')]
 ]

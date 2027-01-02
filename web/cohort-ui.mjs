@@ -1,5 +1,5 @@
-import {t,h,items,styleSheet} from './labkit.mjs?v=2828c03623818f'
-import {nav} from './cohort-data.mjs?v=2828c03623818f'
+import {t,h,items,styleSheet} from './labkit.mjs?v=e0e05098b7eaa4'
+import {nav} from './cohort-data.mjs?v=e0e05098b7eaa4'
 export const no=(v)=>v?' disabled':''
 export const coord=(k,i)=>i==null?'':' data-row="'+i+'"'
 export function picker(name,label,choices,value,attr=''){
@@ -22,7 +22,7 @@ export const intake=(key,src,extras='')=>{
  return `<div class="ch-sources">${cards.map(([k,a,b,path])=>`<button class="ch-load" type="button" data-act="${k}" aria-pressed="${src===k}"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path d="${path}" stroke="currentColor" stroke-width="1.55" stroke-linejoin="round" stroke-linecap="round" fill="none"/></svg><span><b>${a}</b><small>${b}</small></span></button>`).join('')}</div>
  <input type="file" hidden data-import accept=".csv,.tsv,.txt,.xlsx" ${key==='baseline'?'':'multiple'}>
  <input type="file" hidden data-recipe accept=".json">
- <div class="ch-line">${extras}<small>${t('文件在当前浏览器中处理。请先移除直接身份信息。','Files stay in this tab. Remove direct identifiers first.')}</small></div>`
+ <div class="ch-line">${extras}<small>${t('单表最多 25 万行、500 列、500 万格，文件不超过 100 MB。仅在本机处理。','Up to 250,000 rows, 500 fields, 5M cells and 100 MB per table. Processed on this device.')}</small></div>`
 }
 export function shell(main,ctx,key){
  styleSheet();styleSheet('clinical-art');styleSheet('cohort')

@@ -44,7 +44,7 @@ html body .toolcell:focus-within .plate.method-plot{transform:scale(1.05)}
 @media(prefers-reduced-motion:reduce){html body .plate.method-plot{transition:none;transform:none!important}}
 /* Portable interface typefaces */
 @font-face{font-family:ResearchInter;src:url("./vendor/InterLatin.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
-@font-face{font-family:ResearchSC;src:url("./vendor/ResearchSansSC.woff2?v=2828c03623818f") format("woff2");font-weight:100 900;font-style:normal;font-display:swap;unicode-range:U+3000-9FFF,U+FF00-FFEF}
+@font-face{font-family:ResearchSC;src:url("./vendor/ResearchSansSC.woff2?v=e0e05098b7eaa4") format("woff2");font-weight:100 900;font-style:normal;font-display:swap;unicode-range:U+3000-9FFF,U+FF00-FFEF}
 :root{--rl-sans:ResearchInter,ResearchSC,"Segoe UI","PingFang SC","Microsoft YaHei UI","Microsoft YaHei","Noto Sans CJK SC",Arial,sans-serif}
 html:root,html body,html body :is(button,select,input,option,textarea,dialog,output,.brand b,.brand span,.lx,.sc,.st){font-family:var(--rl-sans);font-optical-sizing:auto}
 html body :is(input,output,th,td,.lx-stat,.lg-compare,.lg-lags,.ce-estimate,.pa-estimate,.metric,.stat){font-variant-numeric:lining-nums tabular-nums}
@@ -134,4 +134,87 @@ html body header .navwrap nav{min-width:0}
  html body .hero .composer .toolbar #import{max-width:34%}
 }
 
-
+/* Shared data import, including the standalone calculator. */
+html body dialog.rs-sheet{
+ width:min(780px,96vw);max-width:96vw;max-height:min(91vh,930px);max-height:min(93dvh,930px);
+ padding:0;margin:auto;border:1px solid #cbd5e3;border-radius:12px;color:#182742;background:#fff;
+ font:14px/1.55 var(--rl-sans,Arial,"Microsoft YaHei UI",sans-serif);box-shadow:0 14px 70px #10214927;
+ overflow:hidden;text-align:left
+}
+html body dialog.rs-sheet[open]{display:flex;flex-direction:column}
+dialog.rs-sheet::backdrop{background:#13223b6e}
+html body dialog.rs-sheet *{box-sizing:border-box;letter-spacing:0}
+html body dialog.rs-sheet [hidden]{display:none!important}
+html body .rs-sheet .rs-top,html body .rs-sheet .rs-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:15px 23px;flex:none}
+html body .rs-sheet .rs-top{border-bottom:1px solid #e1e6ef}
+html body .rs-sheet .rs-top h2{font-size:20px;color:#152645;font-weight:650;margin:0}
+html body .rs-sheet p,html body .rs-sheet small{font:inherit;margin:0}
+html body .rs-sheet .rs-top p{font-size:13px;color:#51627e;word-break:break-word}
+html body .rs-sheet .rs-body{overflow:auto;overscroll-behavior:contain;min-height:0;padding:16px 23px 0}
+html body .rs-sheet .rs-settings{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:12px}
+html body .rs-sheet label{display:block;font-size:13px;font-weight:560;color:#304467}
+html body .rs-sheet label select{margin-top:3px;width:100%}
+html body .rs-sheet :is(input:not([type=checkbox]),select,button),html body .rs-busy button{margin:0;border:1px solid #c9d3e1;min-height:35px;height:auto;border-radius:6px;background:#fff;color:#182c50;font:inherit;padding:6px 10px;box-shadow:none;appearance:auto}
+html body .rs-sheet :is(input:not([type=checkbox]),select){display:block;min-width:0;max-width:100%}
+html body .rs-sheet input[type=checkbox]{margin:0;height:17px;width:17px;min-width:17px;accent-color:#243f86;appearance:auto}
+html body .rs-sheet button,html body .rs-busy button{cursor:pointer;display:inline-flex;align-items:center;justify-content:center;font-weight:550;white-space:nowrap}
+html body .rs-sheet button:not(:disabled):hover{border-color:#234588;color:#143773;background:#eff3ff}
+html body .rs-sheet button:disabled{color:#687689;background:#f3f5fa;cursor:default;opacity:1}
+html body .rs-sheet .rs-summary{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 18px;margin:14px 0 10px;color:#4b5e79;font-size:13px}
+html body .rs-sheet .rs-summary strong{font-size:15px;color:#122c52}
+html body .rs-sheet .rs-warn{background:#f8f5ed;color:#604a21;padding:11px 15px;font-size:13px;border-left:3px solid #af813f;line-height:1.65}
+html body .rs-sheet .rs-warn label,html body .rs-sheet .rs-row label{display:flex;align-items:center;gap:8px;cursor:pointer}
+html body .rs-sheet .rs-warn label{margin-top:6px;color:#423316}
+html body .rs-sheet .rs-filter{display:grid;grid-template-columns:minmax(100px,1fr) auto auto auto;gap:6px;margin:15px 0 8px}
+html body .rs-sheet .rs-row{display:grid;grid-template-columns:55px minmax(0,1fr) minmax(0,.9fr);gap:12px;align-items:center;padding:8px 3px;border-top:1px solid #e1e6ef;overflow-wrap:anywhere}
+html body .rs-sheet .rs-row>div>span{display:block;max-height:3.2em;overflow:auto;color:#172d51}
+html body .rs-sheet .rs-row input:disabled{background:#f4f6fa;color:#69778f}
+html body .rs-sheet .rs-row small{display:block;color:#725428;line-height:1.45;font-size:12px}
+html body .rs-sheet .rs-pager{display:flex;flex-wrap:wrap;gap:9px;align-items:center;padding:8px 0 14px;font-size:13px;color:#4c6082}
+html body .rs-sheet .rs-pager button:last-child{margin-left:auto}
+html body .rs-sheet .rs-pager button:nth-child(-n+3){font-size:18px;line-height:1;padding:5px 12px}
+html body .rs-sheet .rs-foot{border-top:1px solid #dfe6f0;background:#f6f8fc;flex-wrap:wrap;font-weight:540;color:#3c506f}
+html body .rs-sheet .rs-error{flex:1 1 100%;font-size:13px;color:#8c3c27}
+html body .rs-sheet .rs-tally{flex:1;font-size:13px}
+html body .rs-sheet button.rs-primary:not(:disabled){background:#203e79;border-color:#203e79;color:white;padding:9px 21px}
+html body .rs-sheet[aria-busy=true]>.rs-body{opacity:.65;pointer-events:none}
+.rs-busy{position:fixed;z-index:2147483400;bottom:12%;left:50%;transform:translateX(-50%);padding:13px 18px;display:flex;flex-wrap:wrap;align-items:center;gap:12px;color:white;background:#1f335a;border-radius:8px;min-width:min(360px,92vw)}
+@media(max-width:600px){
+ html body .rs-sheet .rs-settings{display:flex;gap:6px;flex-wrap:wrap}
+ html body .rs-sheet .rs-settings label{flex:1;min-width:0}
+ html body .rs-sheet .rs-settings select,html body .rs-sheet input:not([type=checkbox]){font-size:16px;padding:5px}
+ html body .rs-sheet .rs-row{grid-template-columns:45px minmax(0,1fr);gap:5px 9px;font-size:14px}
+ html body .rs-sheet .rs-row>input{grid-column:2;width:100%}
+ html body .rs-sheet .rs-top,html body .rs-sheet .rs-foot{padding:10px 13px}
+ html body .rs-sheet .rs-body{padding:11px 13px 0}
+ html body .rs-sheet .rs-filter{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+ html body .rs-sheet .rs-warn{padding:8px 10px}
+ html body .rs-sheet .rs-top h2{font-size:17px}
+ html body .rs-sheet .rs-pager{gap:5px}
+ html body .rs-sheet .rs-pager button:last-child{font-size:12px}
+}
+html body .rs-record-note{padding:12px 15px;margin-block:12px;background:#fcf7ed;border-left:3px solid #bb842f;color:#65491b;font-size:14px;line-height:1.7}
+html body dialog.rs-studio{width:min(1510px,98vw);max-width:100vw;height:96vh;height:96dvh;max-height:none;border:0;border-radius:12px;padding:0;overflow:hidden;margin:auto;color:#132643;background:white;box-shadow:0 14px 60px #14264a40}
+html body dialog.rs-studio[open]{display:flex;flex-flow:column;align-items:stretch}
+html body .rs-studio::backdrop{background:rgba(23,39,72,.4)}
+html body .rs-studio .rs-calc-head{flex:none;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:9px 18px;border-bottom:1px solid #d4deef;background:#f7f9fc;line-height:1.4}
+html body .rs-studio .rs-calc-head span{font-size:15px;font-weight:600}
+html body .rs-studio button{font-size:14px;height:auto;min-height:40px;color:#1c3566;background:white;padding:8px 14px;border:1px solid #b8c6df;white-space:nowrap;line-height:1.4;border-radius:7px}
+html body .rs-studio [data-save],html body .rs-studio [data-retry]{background:#233f80;border-color:#233f80;color:white}
+html body .rs-studio .rs-calc-load{margin:auto;padding:24px;text-align:center;font-size:15px;line-height:1.7}
+html body .rs-studio iframe{width:100%;min-height:0;height:0;flex:1;background:white;border:0}
+html body .rs-studio [hidden],html body.st-embedded .st-local #st-back,html body.st-embedded .st-local #st-compare{display:none!important}
+html body.st-embedded .st-local{position:static}
+html body.st-embedded .st-current{padding:16px;line-height:1.6}
+html body.st-embedded .st-current small{display:block;overflow-wrap:anywhere}
+@media(max-width:760px){
+ html body dialog.rs-studio{width:100vw;height:100vh;height:100dvh;border-radius:0;}
+ html body .rs-studio .rs-calc-head{padding:7px 12px;padding-top:max(7px,env(safe-area-inset-top));gap:6px}
+ html body .rs-studio .rs-calc-head span{font-size:13px;flex:1;text-align:center}
+ html body .rs-studio .rs-calc-head button{font-size:13px;padding:8px}
+ html body[data-page=clinical] .rl-content{box-sizing:border-box;width:100%;padding-inline:14px}
+ html body[data-page=clinical] #exhibit{max-width:100%;width:100%;box-sizing:border-box}
+ html body[data-page=clinical] .st .st-actions{align-items:stretch;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%}
+ html body[data-page=clinical] .st .st-actions>*{display:flex;align-items:center;justify-content:center;white-space:normal;gap:6px;min-width:0;line-height:1.45;text-align:center;font-size:14px;padding:8px 6px}
+ html body[data-page=clinical] .st .st-template-link{text-decoration:none;color:#233f80;background:#f4f6fc;border:1px solid #c8d2e9;border-radius:7px}
+}

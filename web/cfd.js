@@ -1,4 +1,4 @@
-import {researchPlots} from './plot-reading.mjs?v=2828c03623818f'
+import {researchPlots} from './plot-reading.mjs?v=e0e05098b7eaa4'
 // Plot and export the computed node fields. Rows increase with y.
 const names={speed:'速度大小',u:'水平速度 u',v:'竖直速度 v',omega:'涡量 ω',psi:'流函数 ψ'}
 const seq=[[0,'#192e66'],[.2,'#335c9e'],[.45,'#198eab'],[.7,'#51bbad'],[.88,'#add678'],[1,'#ffda72']]

@@ -1,6 +1,8 @@
-import {researchPlots,mapNote} from './plot-reading.mjs?v=2828c03623818f'
+import {researchPlots,mapNote} from './plot-reading.mjs?v=e0e05098b7eaa4'
 // Country paths and Queen neighbours are packaged locally. No external tiles.
 let seed=null,world;
+import {prepareTableFile} from './sheet-in.mjs?v=e0e05098b7eaa4'
+import {receive} from './handoffs.mjs?v=e0e05098b7eaa4'
 export function fromGBD(filters){seed=filters}
 const fmt=v=>v==null?'—':Number(v).toLocaleString('en-US',{maximumSignificantDigits:5});
 const pct=v=>v==null?'—':(100*v).toFixed(1)+'%';
@@ -16,8 +18,9 @@ function csv(rows){
 }
 export async function mount(main,ctx){
  const {api,work,warn,ic,e,download}=ctx;
- let source=seed;seed=null;
- let mode='map',lastForm=null;
+ const incoming=receive('burden')
+ let source=incoming?.file?{file:incoming.file}:seed;seed=null;
+ let mode=/BAPC|预测|age.period.cohort/i.test(incoming?.question||'')?'apc':/QCI|照护质量/i.test(incoming?.question||'')?'qci':'map',lastForm=null;
  const options=(dict,selected)=>Object.entries(dict).map(([v,label])=>`<option value="${e(v)}" ${v===String(selected)?'selected':''}>${e(label)}</option>`).join('');
  const file=(id,title)=>`<label>${title}<input type="file" id="bu-${id}" accept=".csv,.xlsx,.tsv,.txt"></label>`;
  const button=(id,text)=>`<button id="bu-${id}">${text}</button>`;
@@ -26,9 +29,9 @@ export async function mount(main,ctx){
    return `<div class="bu-scroll"><table><thead><tr>${head.map(s=>`<th>${e(s)}</th>`).join('')}</tr></thead><tbody>${rows.map(row=>`<tr>${row.map(v=>`<td>${e(v)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
  }
  main.innerHTML=`<div class="bu">
-  <div class="bu-line"><a href="#gbd">${ic('left')} GBD 疾病负担分析</a><a href="/api/burden/sample/guide" download>方法与数据字典 ${ic('down')}</a></div>
-  <div class="pagehead"><h1>全球疾病负担与预测</h1><p>比较地区差异，检验空间聚集，并用分年龄计数与人口暴露量预测趋势。</p></div>
-  <div class="gb-pro-entry"><a href="#gbdpub">GBD 研究与发表</a><span>趋势与分解 · 健康不平等 · QCI 校验 · 联合抽样</span></div>
+  <div class="bu-line"><a href="#population">${ic('left')} 人群健康与疾病负担</a><a href="/api/burden/sample/guide" download>方法与数据字典 ${ic('down')}</a></div>
+  <div class="pagehead"><h1>人群健康地图与预测</h1><p>比较地区差异，检验空间聚集，并用分年龄计数与人口暴露量预测趋势。</p></div>
+  <div class="gb-pro-entry"><a href="#population/trends">趋势分解与健康公平</a><span>趋势与分解 · 健康不平等 · QCI 校验 · 联合抽样</span></div>
   <div class="bu-tabs">${Object.entries(modes).map(([id,title])=>`<button data-bu="${id}" aria-pressed="${id===mode}">${title}</button>`).join('')}</div>
   <div id="bu-controls"></div><div id="bu-output"></div></div>`;
  const root=main.querySelector('.bu'),$=id=>root.querySelector('#bu-'+id);
@@ -48,7 +51,7 @@ export async function mount(main,ctx){
       <div class="bu-line bu-engines"><label>预测引擎<select id="bu-engine"><option value="python">Python · Laplace</option><option value="r" disabled>R · INLA</option></select></label>
       <small id="bu-status"></small></div>
       <label class="bu-check"><input id="bu-validation" type="checkbox" checked>滚动起点验证与末值基准比较</label>`:''}
-    <div class="bu-line bu-hints"><span>${apc?'按年龄组起始岁数和年份排列，未来仅填写人口。请分地区、性别和病因建模。':mode==='qci'?'每个地区每年一行。使用同一人群的死亡、发病、患病、DALYs、YLLs 与 YLDs 计数。':'每个国家每年一行。使用 iso3、year、val 三列或先在 GBD 页面筛选长表。'}</span>
+    <div class="bu-line bu-hints"><span>${apc?'按年龄组起始岁数和年份排列，未来仅填写人口。请分地区、性别和病因建模。':mode==='qci'?'每个地区每年一行。使用同一人群的死亡、发病、患病、DALYs、YLLs 与 YLDs 计数。':'每个国家每年一行。使用 iso3、year、val 三列或先在人群健康页面筛选长表。'}</span>
      <a href="/api/burden/sample/${mode}" download>下载示例 CSV</a>${apc?'<a href="/api/burden/sample/qci" download>校准表示例</a>':''}
     </div>`;
    if(apc){
@@ -88,6 +91,7 @@ export async function mount(main,ctx){
    if(mode!=='apc')form.set('perms',$('perms').value);
    if(yr)form.set('year',yr);
    return work(form.get('engine')==='r'?'R 正在拟合模型并生成联合轨迹':'正在计算并检查数据',async()=>{
+     if(!continuation)for(const key of ['file','reference'])if(form.get(key)?.size)form.set(key,await prepareTableFile(form.get(key)))
      if(mode!=='apc'&&!world)world=await api('burden/world');
      const d=await api('burden/run',form);
      if(!root.isConnected||mode!==d.mode)return;

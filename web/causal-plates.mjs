@@ -1,4 +1,4 @@
-import {ink,white,muted,light,rule,wash,axis,valid,seq,avg,sd,fmt,tick,thin,mix,dotsColor,box,ellipse,seg,glyph,mid,end,turns,g,tip,trace,area,mark,arrow,ci,ciV,dash,colors,axisRange,axes,placeLabels,labels,scale,short,plate,numericTitle,tabLine} from './clinical-art.mjs?v=2828c03623818f'
+import {ink,white,muted,light,rule,wash,axis,valid,seq,avg,sd,fmt,tick,thin,mix,dotsColor,box,ellipse,seg,glyph,mid,end,turns,g,tip,trace,area,mark,arrow,ci,ciV,dash,colors,axisRange,axes,placeLabels,labels,scale,short,plate,numericTitle,tabLine} from './clinical-art.mjs?v=e0e05098b7eaa4'
 const groupLabel=i=>'Q'+i
 const effectTitle=(d,r,t)=>r.target==='PLR'?t('部分线性系数','Partial linear coefficient'):d.binary?t('风险差','Risk difference'):t('均值差','Mean difference')
 const popName=(t,k)=>({ATE:t('总体平均效应','Population average effect'),ATT:t('干预者平均效应','Effect in treated participants'),ATTE:t('干预者平均效应','Effect in treated participants'),ATO:t('重叠人群平均效应','Effect in the overlap population'),PLR:t('部分线性系数','Partial linear coefficient'),ITT:t('起始策略比较','Initiation strategies'),PP:t('持续策略比较','Sustained strategies')})[k]||k

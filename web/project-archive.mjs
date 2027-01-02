@@ -1,7 +1,7 @@
-import {t,sha,csv,zip,utf8,h} from './labkit.mjs?v=2828c03623818f'
+import {t,sha,csv,zip,utf8,h} from './labkit.mjs?v=e0e05098b7eaa4'
 import {strFromU8,unzipSync} from './vendor/research.mjs'
-import {editableDoc} from './table-files.mjs?v=2828c03623818f'
-import {verified,latest,chooseFlow,current,draftItems,projectInfo,ready,now,requireOk,build,id,event,text,newProject,summaryRun} from './project-core.mjs?v=2828c03623818f'
+import {editableDoc} from './table-files.mjs?v=e0e05098b7eaa4'
+import {verified,latest,chooseFlow,current,draftItems,projectInfo,ready,now,requireOk,build,id,event,text,newProject,summaryRun} from './project-core.mjs?v=e0e05098b7eaa4'
 const json=x=>JSON.stringify(x,null,2)
 const shaRE=/^[a-f0-9]{64}$/
 const records=(rows,cols)=>csv([cols,...rows.map(row=>cols.map(k=>row[k]??''))])

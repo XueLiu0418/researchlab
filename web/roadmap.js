@@ -1,9 +1,9 @@
-import {english,t,h,items,sha,styleSheet,useButtons,listenWhileMounted,save,slug} from './labkit.mjs?v=2828c03623818f'
-import {receive,sendTo,packageFigure} from './handoffs.mjs?v=2828c03623818f'
-import {formats,abstractLayouts,mapLayouts,studies,themes,example,buildStudy,reviewStudy,routes} from './roadmap-plan.mjs?v=2828c03623818f'
-import {routeScene,drawScene} from './roadmap-art.mjs?v=2828c03623818f'
-import {manuscript} from './manuscript-reader.mjs?v=2828c03623818f'
-import {loadPanel} from './figure-files.mjs?v=2828c03623818f'
+import {english,t,h,items,sha,styleSheet,useButtons,listenWhileMounted,save,slug} from './labkit.mjs?v=e0e05098b7eaa4'
+import {receive,sendTo,packageFigure} from './handoffs.mjs?v=e0e05098b7eaa4'
+import {formats,abstractLayouts,mapLayouts,studies,themes,example,buildStudy,reviewStudy,routes} from './roadmap-plan.mjs?v=e0e05098b7eaa4'
+import {routeScene,drawScene} from './roadmap-art.mjs?v=e0e05098b7eaa4'
+import {manuscript} from './manuscript-reader.mjs?v=e0e05098b7eaa4'
+import {loadPanel} from './figure-files.mjs?v=e0e05098b7eaa4'
 
 let memory
 const isAbstract=p=>abstractLayouts.includes(p.layout)
@@ -48,7 +48,7 @@ export async function mount(main,ctx){
  const incoming=receive('roadmap')
  let abs=location.hash.split('/')[1]==='abstract'||incoming?.mode==='abstract'||intentAbstract(incoming?.question)
  if(!abs&&location.hash.split('/')[1]!=='free'){
-    const {mountOriginals}=await import('./route-studio.mjs?v=2828c03623818f')
+    const {mountOriginals}=await import('./route-studio.mjs?v=e0e05098b7eaa4')
     return mountOriginals(main,ctx,incoming)
  }
  let state,body='',tab='source',stage=0,chosen='',zoom=100,scene,checks,typing='',lastError='',kind='auto',direct=true,src=null,loading=false
@@ -116,7 +116,7 @@ export async function mount(main,ctx){
  }
  async function open(file){
    if(file.size>60*1024*1024)throw Error(t('工程包超过 60 MB。','Project exceeds 60 MB.'))
-   const {restoreBundle}=await import('./roadmap-export.mjs?v=2828c03623818f')
+   const {restoreBundle}=await import('./roadmap-export.mjs?v=e0e05098b7eaa4')
    const data=await restoreBundle(new Uint8Array(await file.arrayBuffer()))
    install(data,'',null)
    tab=abs?'story':'edit'
@@ -349,7 +349,7 @@ export async function mount(main,ctx){
    ev.preventDefault();ev.shiftKey?restore(redo,undo):restore(undo,redo)
  })
  const performExport=async fmt=>{
-    const io=await import('./roadmap-export.mjs?v=2828c03623818f')
+    const io=await import('./roadmap-export.mjs?v=e0e05098b7eaa4')
     const filename=slug(state.title||'ResearchLab')+'-'+state.layout
     const formats={pptx:['pptx','application/vnd.openxmlformats-officedocument.presentationml.presentation',io.drawingPptx],drawio:['drawio','application/xml',io.drawingXml],pdf:['pdf','application/pdf',io.drawingPdf],zip:['zip','application/zip',io.projectBundle],svg:['svg','image/svg+xml',io.drawingSvg],png:['png','image/png',io.drawingPng],png600:['png','image/png',(v,sc)=>io.drawingPng(v,sc,600)]}
     const [suffix,type,method]=formats[fmt]
@@ -419,7 +419,7 @@ export async function mount(main,ctx){
     close:()=>$('dialog').close(),
     export:btn=>run(()=>performExport(btn.dataset.v)),
     handoff:btn=>run(async()=>{
-       const {drawingSvg}=await import('./roadmap-export.mjs?v=2828c03623818f')
+       const {drawingSvg}=await import('./roadmap-export.mjs?v=e0e05098b7eaa4')
        const figure=packageFigure(drawingSvg(state,scene),state.title,state.source.name,'',scene.description)
        const key=btn.dataset.v
        if(key==='poster')sendTo('poster',{...figure,project:{title:state.title,...Object.fromEntries(Object.entries(state.content).filter(([k,v])=>k!=='population'&&v))}})

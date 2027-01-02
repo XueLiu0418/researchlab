@@ -1,4 +1,4 @@
-import {t,h,n,field,select,area,table,save,csv} from './labkit.mjs?v=2828c03623818f'
+import {t,h,n,field,select,area,table,save,csv} from './labkit.mjs?v=e0e05098b7eaa4'
 const addr='https://www-users.york.ac.uk/~mb55/meas/ba.htm'
 const doc='https://search.r-project.org/CRAN/refmans/blandr/html/bland.altman.PEFR.1986.html'
 export const pefrDigest='4f2e11a45c22701c7368a3099287735eec1562ad1c4e51d247fefef2729c43db'
@@ -97,7 +97,7 @@ export function diagnosis(s){
  return `<div class="${trend?'lx-warning':'lx-info'}"><b>${t('残差检查','Residual checks')}</b>
  <p>${t('附加二次项的探索性嵌套 F 检验','Exploratory nested F test for curvature')} · P = ${n(d.quadratic_p,5)}${d.durbin_watson!=null?' · Durbin–Watson = '+n(d.durbin_watson,3):''}.</p>
  ${trend?t('直线可能遗漏弯曲趋势。应结合残差图和预设方案检查非线性。','The fitted line may miss curvature. Inspect residuals and prespecified alternatives.'):t('未发现明显曲率不代表模型正确。','An unremarkable curvature test does not validate a model.')}
- ${s.method==='eapc'?t('年度残差可能相关，常规区间和 F 检验需谨慎。EAPC 仅概括全期。','Serial dependence may distort intervals and the F test. EAPC summarises the whole period only.')+' <a href="#gbdpub">'+t('检查分段趋势','Check trend segments')+' →</a>':''}</div>`
+ ${s.method==='eapc'?t('年度残差可能相关，常规区间和 F 检验需谨慎。EAPC 仅概括全期。','Serial dependence may distort intervals and the F test. EAPC summarises the whole period only.')+' <a href="#population/trends">'+t('检查分段趋势','Check trend segments')+' →</a>':''}</div>`
 }
 const normalise=s=>String(s).replace(/[−﹣－]/g,'-').replace(/(\d)[·](\d)/g,'$1.$2')
 const numberPattern='([+-]?(?:\\d+(?:\\.\\d*)?|\\.\\d+)(?:[eE][-+]?\\d+)?\\s*[%％]?)'

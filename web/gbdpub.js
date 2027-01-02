@@ -1,9 +1,9 @@
-import {snapshot} from './publishing-reading.mjs?v=2828c03623818f'
-import {sendTo,packageFigure} from './handoffs.mjs?v=2828c03623818f'
-import {t,h,select,field,area,items,table,parseCSV,csv,zip,save,asPNG,styleSheet,listenWhileMounted,useButtons,palette} from './labkit.mjs?v=2828c03623818f'
-import {guide,links,origin,sourceLinks,sources} from './gbd-guide.mjs?v=2828c03623818f'
-import {fmt,word,resultTable,checklist,columns} from './gbd-tables.mjs?v=2828c03623818f'
-import {graphic,figureOptions} from './gbd-figures.mjs?v=2828c03623818f'
+import {snapshot} from './publishing-reading.mjs?v=e0e05098b7eaa4'
+import {sendTo,packageFigure,receive} from './handoffs.mjs?v=e0e05098b7eaa4'
+import {t,h,select,field,area,items,table,parseCSV,csv,zip,save,asPNG,styleSheet,listenWhileMounted,useButtons,palette} from './labkit.mjs?v=e0e05098b7eaa4'
+import {guide,links,origin,sourceLinks,sources} from './gbd-guide.mjs?v=e0e05098b7eaa4'
+import {fmt,word,resultTable,checklist,columns} from './gbd-tables.mjs?v=e0e05098b7eaa4'
+import {graphic,figureOptions} from './gbd-figures.mjs?v=e0e05098b7eaa4'
 let active='trend',carried=null
 const sessions=new Map()
 export function fromGBD(d){carried=d;active='trend'}
@@ -49,8 +49,8 @@ function init(s,k,preset){
  s.result=null;s.err='';s.stage=1;s.focus='';s.tab='';s.offset=0;s.pane='chart';s.confirmed=false
 }
 function nav(){
- return `<div class="gp-path"><a href="#home">← ${t('工具库','All tools')}</a><a href="#gbd">${t('长表筛选','Explore GBD')}</a><a href="#burden">${t('地图、QCI 与贝叶斯 APC','Maps, QCI & Bayesian APC')}</a><a href="#rstats">${t('R 复算','R cross-checks')}</a></div>
- <header class="lx-head"><div><div class="lx-kicker">POPULATION HEALTH · GBD</div><h1>${t('疾病负担研究','Disease burden research')}</h1>
+ return `<div class="gp-path"><a href="#home">← ${t('工具库','All tools')}</a><a href="#population">${t('长表筛选','Browse indicators')}</a><a href="#population/map">${t('地图、QCI 与贝叶斯 APC','Maps, QCI & Bayesian APC')}</a><a href="#rstats">${t('R 复算','R cross-checks')}</a></div>
+ <header class="lx-head"><div><div class="lx-kicker">POPULATION HEALTH</div><h1>${t('趋势分解与健康公平','Trends, decomposition & equity')}</h1>
  <p class="lx-note">${t('选择研究问题，核对数据口径与假设，导出可复核的图表和方法记录。','Select a research question, verify assumptions and export figures with an audit trail.')}</p></div>
  <div class="lx-controls">${button('theme',t('图表配色','Figure colours'))}${button('guide',t('方法与文献','Methods & sources'))}</div></header>`
 }
@@ -70,7 +70,7 @@ function intro(s,k){
  const g=guide()[k]
  return `<div class="gp-grid"><section class="lx-panel"><span class="lx-kicker">${g[1]}</span><h2>${g[0]}</h2>
  <p>${g[2]}</p><div class="lx-info">${g[3]}</div>
- <p class="lx-note">${t('地区使用 location 或 iso3，时间使用 year。支持 GBD Results Tool 字段名和宽表。仅导入你有权使用的汇总数据。','Use location or iso3 plus year. GBD Results Tool headers and wide tables are supported. Use only authorised aggregate data.')}</p>
+ <p class="lx-note">${t('地区使用 location 或 iso3，时间使用 year。支持标准长表与宽表。仅导入你有权使用的汇总数据。','Use location or iso3 plus year. Long and wide tables are supported. Use only authorised aggregate data.')}</p>
  <div class="lx-controls">${button('demo',t('运行','Run ')+explain(k),'lx-primary')}${button('template',t('下载示例表','Download template'))}</div>
  <p class="lx-note">${origin(k==='ages'?'eurostat':['trend','space'].includes(k)?'wdi':'simulation',k)}</p>
  <div class="gp-links">${links(sourceLinks(k==='ages'?'eurostat':['trend','space'].includes(k)?'wdi':'',k))}</div></section>
@@ -126,8 +126,8 @@ function packNote(d,m){
     g[4],Object.entries(d.stats).map(([k,v])=>word(k)+' '+fmt(v)).join(' · '),g[5],
     ...checklist(d,m).slice(2).map(([l,v])=>l+' — '+(v||t('待作者补充','Author input needed')))].filter(Boolean).join('\n\n')
 }
-import {withFigures} from './reading-visual.mjs?v=2828c03623818f'
-import {populationGuide} from './population-reading.mjs?v=2828c03623818f'
+import {withFigures} from './reading-visual.mjs?v=e0e05098b7eaa4'
+import {populationGuide} from './population-reading.mjs?v=e0e05098b7eaa4'
 function figureView(s){
  const d=s.result,itemsList=figureOptions(d)
  const chart=graphic(d,s.focus,s.meta.unit),focus=s.focus||itemsList[0]||''
@@ -178,14 +178,16 @@ function report(s){
   'checklist.csv':csv([[t('条目','Item'),t('记录','Note')],...checklist(d,info)]),'references.txt':keys.map(k=>sources[k].join('   ')).join('\n'),...allCSV(d)}
  const summary=shownTables(d).slice(0,2).map(([k,z])=>`<h2>${h(word(k))} · ${z.length}</h2>${resultTable(z,0,12)}`).join('')
  pack['report.html']=`<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>ResearchLab · ${h(g[0])}</title><style>body{font:15px/1.65 Arial,sans-serif;max-width:1030px;margin:38px auto;padding:0 25px;color:#1c3642}svg{width:100%;height:auto}h1{font-size:26px}h2{font-size:17px;margin-top:28px}pre{white-space:pre-wrap;font:inherit}div{overflow:auto}table{border-collapse:collapse;font-variant-numeric:tabular-nums}td,th{font-size:12px;text-align:right;padding:6px;border-bottom:1px solid #b4c5ce;white-space:nowrap}a{color:#285474;margin:5px;display:inline-block}code{overflow-wrap:anywhere}</style>
- <small>RESEARCHLAB · GBD / ${d.start}–${d.end}</small><h1>${h(g[0])} · ${h(info.description)}</h1><b>${h(origin(d.source.source,k))}</b>
+ <small>RESEARCHLAB · POPULATION / ${d.start}–${d.end}</small><h1>${h(g[0])} · ${h(info.description)}</h1><b>${h(origin(d.source.source,k))}</b>
  ${figure.preview}<p>${h(figure.caption)}</p>${summary}<small>${t('各表仅预览前 12 行。完整数据见 tables 目录。','Up to 12 rows per table. See tables/ for full results.')}</small>
  <h2>${t('分析与报告记录','Analysis and reporting notes')}</h2><pre>${h(packNote(d,info))}</pre>
  <h2>${t('参数与来源','Parameters and provenance')}</h2><code>${h(JSON.stringify({parameters:d.parameters,source:d.source,seed:d.seed}))}</code><p>${links(keys)}</p>`
- save('ResearchLab-GBD-'+k+'.zip',zip(pack),'application/zip')
+ save('ResearchLab-population-'+k+'.zip',zip(pack),'application/zip')
 }
 export async function mount(main,ctx){
  styleSheet();main.innerHTML='<div class="lx gp" translate="no"></div>';const el=main.firstElementChild
+ const incoming=receive('gbdpub')
+ if(incoming){const q=incoming.question||'';active=/不平等|SII\b|inequal/i.test(q)?'equity':/分解|Das.Gupta/i.test(q)?'ages':/年龄标化|age.standard/i.test(q)?'ages':/QCI.*验证/i.test(q)?'valid':/draw|抽样/i.test(q)?'draws':'trend'}
  let s=state()
  const render=()=>{
    s=state()
@@ -206,6 +208,8 @@ export async function mount(main,ctx){
    const k=active,session=blank();session.form=form
    await ctx.work(t('核对来源与分析口径','Checking data and scope'),async()=>{
      try{
+       const {prepareTableFile}=await import('./sheet-in.mjs?v=e0e05098b7eaa4')
+       for(const field of Object.keys(form))if(form[field]?.size)form[field]=await prepareTableFile(form[field])
        session.data=await ctx.api('burden/profile',formFor(session,false));init(session,k,preset)
        sessions.set(k,session);render()
        if(auto)await run(k,session)
@@ -222,19 +226,19 @@ export async function mount(main,ctx){
       if(!form.file)throw Error(t('请先选择主表。','Choose the primary file first.'))
       return load(form)
     },
-    template:async()=>{const r=await fetch('/api/burden/example/'+active);if(!r.ok)throw Error(t('下载失败，请重试。','Download failed. Please try again.'));save('GBD-'+active+'.csv',await r.blob())},
+    template:async()=>{const r=await fetch('/api/burden/example/'+active);if(!r.ok)throw Error(t('下载失败，请重试。','Download failed. Please try again.'));save('Population-'+active+'.csv',await r.blob())},
     step:b=>{s.stage=Number(b.dataset.v);s.err='';render()},
     pane:b=>{s.pane=b.dataset.v;render()},
     run:()=>ctx.work(t('运行疾病负担分析','Running burden analysis'),async()=>{try{await run(active,s)}catch(e){fail(e)}}),
     all:()=>{s.p.locations=[];s.result=null;render()},
     page:b=>{s.offset+=20*Number(b.dataset.v);render()},
     csv:()=>save(s.tab+'.csv',csv(s.result.tables[s.tab]),'text/csv;charset=utf-8'),
-    alltables:()=>save('GBD-tables.zip',zip(allCSV(s.result)),'application/zip'),
-    png:async()=>save('gbd-'+active+'.png',await asPNG(graphic(s.result,s.focus,s.meta.unit).preview,4323)),
-    studio:()=>sendTo('figstudio',{title:s.meta.description||active,figures:[packageFigure(graphic(s.result,s.focus,s.meta.unit).preview,'GBD · '+active,s.meta.release,JSON.stringify(s.result),packNote(s.result,s.meta),snapshot(el))]}),
-    svg:()=>save('gbd-'+active+'.svg',graphic(s.result,s.focus,s.meta.unit).preview,'image/svg+xml'),
-    report:()=>report(s),notes:()=>save('GBD-notes.txt',packNote(s.result,s.meta),'text/plain;charset=utf-8'),
-    replay:()=>ctx.work(t('整理复算文件','Preparing replay files'),async()=>{if(!s.confirmed)return;save('GBD-'+active+'-replay.zip',await ctx.api('burden/replay',formFor(s),true))})
+    alltables:()=>save('Population-tables.zip',zip(allCSV(s.result)),'application/zip'),
+    png:async()=>save('population-'+active+'.png',await asPNG(graphic(s.result,s.focus,s.meta.unit).preview,4323)),
+    studio:()=>sendTo('figstudio',{title:s.meta.description||active,figures:[packageFigure(graphic(s.result,s.focus,s.meta.unit).preview,'Population health · '+active,s.meta.release,JSON.stringify(s.result),packNote(s.result,s.meta),snapshot(el))]}),
+    svg:()=>save('population-'+active+'.svg',graphic(s.result,s.focus,s.meta.unit).preview,'image/svg+xml'),
+    report:()=>report(s),notes:()=>save('Population-notes.txt',packNote(s.result,s.meta),'text/plain;charset=utf-8'),
+    replay:()=>ctx.work(t('整理复算文件','Preparing replay files'),async()=>{if(!s.confirmed)return;save('Population-'+active+'-replay.zip',await ctx.api('burden/replay',formFor(s),true))})
  })
  el.oninput=ev=>{
    const f=ev.target
@@ -264,5 +268,6 @@ export async function mount(main,ctx){
  }
  listenWhileMounted(el,render);listenWhileMounted(el,()=>{if(s.result&&s.stage===2&&s.pane==='chart')render()},'lab-palette')
  render()
- if(carried){const q=carried;carried=null;await load({token:q.token},q)}
+ if(incoming?.file){carried=null;await load({file:incoming.file})}
+ else if(carried){const q=carried;carried=null;await load({token:q.token},q)}
 }

@@ -1,6 +1,6 @@
 // The only interpolated inputs are validated enums, numbers and booleans.
 // No user-supplied string, identifier, formula, file name or program is evaluated.
-import {validate} from './rna-design.mjs?v=2828c03623818f'
+import {validate} from './rna-design.mjs?v=e0e05098b7eaa4'
 export const readFiles=['all_results','retained','sample_qc','correlation','pca','variance','pathways','enrichment','pathway_audit','heat','expression','concordance','gene_qc','mean_variance','loadings'].map(s=>s+'.csv').concat('session.txt')
 export function program(o,alternate=false){
  validate(o)

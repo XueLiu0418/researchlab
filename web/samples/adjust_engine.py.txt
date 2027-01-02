@@ -23,15 +23,15 @@ def sig(b):return hashlib.sha256(b if isinstance(b,bytes) else b.encode('utf8'))
 def col(s):
  return str(s).strip()
 def read(text):
- guard(isinstance(text,str) and 5<len(text)<12000000,'CSV 须小于 12 MB / CSV must be smaller than 12 MB.')
+ guard(isinstance(text,str) and 5<len(text)<=100*1024**2,'CSV 最大 100 MB / Maximum CSV size 100 MB.')
  txt=text.lstrip('\ufeff').strip();rd=csv.reader(io.StringIO(txt),delimiter='\t' if '\t' in txt.split('\n')[0] else ',')
  h=list(map(col,next(rd)))
- guard(2<=len(h)<=140 and all(0<len(k)<=110 for k in h) and len(set(h))==len(h),'列名须唯一且完整 / Use unique headers.')
+ guard(2<=len(h)<=500 and all(0<len(k)<=110 for k in h) and len(set(h))==len(h),'列名须唯一且完整 / Use unique headers.')
  data={k:[] for k in h};nn=0
  for row in rd:
     if not row or not any(x.strip() for x in row):continue
     guard(len(row)==len(h),'CSV 列数不一致 / Inconsistent CSV.')
-    nn+=1;guard(nn<=50000,'最多 50,000 行 / Maximum 50,000 rows.')
+    nn+=1;guard(nn<=100000 and nn*len(h)<=5000000,'最多 10 万行、500 万格 / Maximum 100,000 rows, 5 million cells.')
     for k,x in zip(h,row):data[k].append(col(x))
  guard(nn>=12,'样本小于 12 行，无法稳定拟合。 / Fewer than 12 observations.')
  return data,nn

@@ -1,6 +1,6 @@
-import {h} from './labkit.mjs?v=2828c03623818f'
-import {white,ink,muted,labels,box,seg,end,glyph,g,label,pigments,cw,width,shorten,mark} from './bio-draw.mjs?v=2828c03623818f'
-import {readingFile} from './figure-reading.mjs?v=2828c03623818f'
+import {h} from './labkit.mjs?v=e0e05098b7eaa4'
+import {white,ink,muted,labels,box,seg,end,glyph,g,label,pigments,cw,width,shorten,mark} from './bio-draw.mjs?v=e0e05098b7eaa4'
+import {readingFile} from './figure-reading.mjs?v=e0e05098b7eaa4'
 export const baseView=()=>({layout:'journal',tone:'auto',zoom:'100',language:'auto',primary:'',secondary:''})
 export function singlePlate(v,{title,suffix='',body,H,note,refs=[],alerts=[],sim=false,metrics=[]}){
  const L=labels(v),lang=L('zh','en'),C=pigments(v),W=cw+20,mm=183,shown=String(v.title||'').trim()||title

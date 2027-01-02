@@ -1,4 +1,4 @@
-import {t,h,english} from './labkit.mjs?v=2828c03623818f'
+import {t,h,english} from './labkit.mjs?v=e0e05098b7eaa4'
 export const sources={
  gbd:['GBD 2021 · Lancet Neurology','https://pubmed.ncbi.nlm.nih.gov/39304265/'],
  gather:['WHO · GATHER','https://data.who.int/about/data/gather'],
@@ -22,15 +22,15 @@ export function guide(){
  const q=t('每地区每年一行，含 deaths、incidence、prevalence、dalys、ylls、ylds 六类同口径计数。也支持同一口径的 Number 长表。','Use six matched counts per location-year (deaths, incidence, prevalence, dalys, ylls, ylds) or a single-stratum Number table.')
  return {
  trend:[t('变化趋势','Time trends'),'EAPC · APC · AAPC',
- t('按年度拟合率的变化，查找斜率转折。可从 GBD 长表直接带入。','Model annual changes in rates and examine changes in slope. You can continue from the GBD explorer.'),
+ t('按年度拟合率的变化，查找斜率转折。可从人群健康长表直接带入。','Model annual changes in rates and examine changes in slope. You can continue from the population health explorer.'),
  t('每个地区至少 6 个连续年份的正值率。可选填成对的 lower 和 upper。','At least six consecutive years of positive rates per location. Optionally include both lower and upper.'),
  t('对正值率的自然对数拟合单斜率和连续折线。可预先指定断点或以 BIC 搜索，自动搜索对每个断点额外计入一个位置参数。各段按时长加权对数斜率得到 AAPC，区间使用斜率线性组合的完整协方差、Bartlett HAC 和 t 分位数。跨地区 EAPC 检验按 BH 校正。','Single-slope and continuous segmented regressions use log rates. Breaks are prespecified or selected by BIC, counting estimated break positions as parameters. AAPC is based on duration-weighted log slopes with the full slope covariance, Bartlett HAC and t quantiles. Regional EAPC tests use BH correction.'),
- t('分段区间以选定断点为条件，未传播选模误差和 GBD 抽样误差。该实现与 NCI Joinpoint 的置换选模不同。','Intervals condition on selected knots and omit model-selection and GBD draw uncertainty. This is distinct from NCI Joinpoint permutation selection.'),['aapc','gbd']],
+ t('分段区间以选定断点为条件，未传播选模误差和 源数据抽样误差。该实现与 NCI Joinpoint 的置换选模不同。','Intervals condition on selected knots and omit model-selection and source draw uncertainty. This is distinct from NCI Joinpoint permutation selection.'),['aapc','gbd']],
  ages:[t('年龄标化与分解','Standardisation & decomposition'),'ASR · Das Gupta',
  t('把首末年总量变化分成人口规模、年龄结构和年龄别率三项。','Separate changes in total burden into population size, age structure and age-specific rates.'),
  t('按地区、年、年龄组准备计数或年龄别率，另需 population 和 std_weight。可分表导入。请勿混入全年龄或标化汇总行。','Supply counts or age-specific rates by location, year and age band, as well as population and std_weight. Separate reference files are supported. Exclude aggregate rows.'),
  t('直接标化率为各年龄别率与归一化标准人口权重的内积。将总量写成人口规模乘以各年龄比例和年龄别率的加权和，逐年龄遍历三因素的六个替换次序，对边际贡献取均值，并逐项核对加和误差。','Direct age standardisation uses a common normalised population standard. Total counts equal population size multiplied by the sum of age shares times age-specific rates. For each age band we average marginal contributions across six possible substitution orders and verify additivity.'),
- t('贡献可为负或超过 100%。净变化接近零时不显示百分比。局部年龄范围的标化率只能在该范围比较。示例使用 ESP 2013，分析 GBD 时请使用研究方案指定的标准人口。','Contributions may be negative or exceed 100%. Percentages are omitted near zero net change. Partial age ranges yield restricted rates. The example uses ESP 2013. Supply the standard population specified by your protocol.'),['decomposition','demo','euroStd']],
+ t('贡献可为负或超过 100%。净变化接近零时不显示百分比。局部年龄范围的标化率只能在该范围比较。示例使用 ESP 2013，分析人群数据时请使用研究方案指定的标准人口。','Contributions may be negative or exceed 100%. Percentages are omitted near zero net change. Partial age ranges yield restricted rates. The example uses ESP 2013. Supply the standard population specified by your protocol.'),['decomposition','demo','euroStd']],
  equity:[t('健康不平等','Health inequality'),'SII · RII · RCI',
  t('比较各年份的绝对差距、相对差距和集中曲线，支持固定末年排序。','Compare absolute and relative inequality and concentration curves, optionally fixing the ranking at the final year.'),
  t('每地区每年需要非负结局、人口和有序指标（如 SDI）。同一表内不要混合国家与大区。','Provide one non-negative outcome, population and ordered indicator (e.g. SDI) per location-year. Do not mix countries with aggregate regions.'),

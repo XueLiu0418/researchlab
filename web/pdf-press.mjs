@@ -1,4 +1,4 @@
-import {t} from './labkit.mjs?v=2828c03623818f'
+import {t} from './labkit.mjs?v=e0e05098b7eaa4'
 const invalid=(cn,en)=>{throw Error(t(cn,en))}
 const rgbArray=s=>[1,3,5].map(i=>parseInt(s.slice(i,i+2),16))
 let noto,fallback

@@ -1,9 +1,9 @@
-import {t,h,english,items,n,save,field,area,select,table,csv,sha,slug,zip,styleSheet,useButtons,listenWhileMounted} from './labkit.mjs?v=2828c03623818f'
+import {t,h,english,items,n,save,field,area,select,table,csv,sha,slug,zip,styleSheet,useButtons,listenWhileMounted} from './labkit.mjs?v=e0e05098b7eaa4'
 import {Papa} from './vendor/research.mjs'
-import {receive,sendTo} from './handoffs.mjs?v=2828c03623818f'
-import {moduleLabels} from './module-labels.mjs?v=2828c03623818f'
-import {newProject,stageLabels,event,requireOk,build,parsePrompt,disciplines,chooseFlow,text,sourceFrom,verified,hasLocator,conflicts,demoPlan,demoData,readData,profile,issues,levels,analysisRun,importRun,runComparison,estimatePlate,partValue,sourceEntry,effect,problems,freeze,latest,current,statement,draftItems,ready,projectInfo,progress} from './project-core.mjs?v=2828c03623818f'
-import {attach,restoreProject,packageProject,protocolText,manuscriptFile,manuscriptText,effectTable,citations,tableFile,figureFile,getAssetFile} from './project-archive.mjs?v=2828c03623818f'
+import {receive,sendTo} from './handoffs.mjs?v=e0e05098b7eaa4'
+import {moduleLabels} from './module-labels.mjs?v=e0e05098b7eaa4'
+import {newProject,stageLabels,event,requireOk,build,parsePrompt,disciplines,chooseFlow,text,sourceFrom,verified,hasLocator,conflicts,demoPlan,demoData,readData,profile,issues,levels,analysisRun,importRun,runComparison,estimatePlate,partValue,sourceEntry,effect,problems,freeze,latest,current,statement,draftItems,ready,projectInfo,progress} from './project-core.mjs?v=e0e05098b7eaa4'
+import {attach,restoreProject,packageProject,protocolText,manuscriptFile,manuscriptText,effectTable,citations,tableFile,figureFile,getAssetFile} from './project-archive.mjs?v=e0e05098b7eaa4'
 const sessions=new Map()
 let active=''
 function session(s=newProject(),files=new Map()){

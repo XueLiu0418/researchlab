@@ -1,8 +1,8 @@
-import {csv,h,zip,t,n,save,palette,svgFrame,svgLine as line,svgText as text} from './labkit.mjs?v=2828c03623818f'
-import {inset,cropTable,windows} from './blot-insets.mjs?v=2828c03623818f'
-import {auditTable} from './blot-markers.mjs?v=2828c03623818f'
-import {rect,imagejROI,measure,clamp} from './blot-core.mjs?v=2828c03623818f'
-import {xy,short,manuscript} from './atlas-chart.mjs?v=2828c03623818f'
+import {csv,h,zip,t,n,save,palette,svgFrame,svgLine as line,svgText as text} from './labkit.mjs?v=e0e05098b7eaa4'
+import {inset,cropTable,windows} from './blot-insets.mjs?v=e0e05098b7eaa4'
+import {auditTable} from './blot-markers.mjs?v=e0e05098b7eaa4'
+import {rect,imagejROI,measure,clamp} from './blot-core.mjs?v=e0e05098b7eaa4'
+import {xy,short,manuscript} from './atlas-chart.mjs?v=e0e05098b7eaa4'
 export function warning(k){
  const catalog={
     lossy:t('JPEG 为有损图，只作查看和预标注。定量请换用未经压缩或无损原图。','JPEG is lossy. For quantification replace this preview with an uncompressed or lossless original.'),

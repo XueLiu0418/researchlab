@@ -1,4 +1,4 @@
-import {execute} from './engine.mjs?v=2828c03623818f'
+import {execute} from './engine.mjs?v=e0e05098b7eaa4'
 let queue=Promise.resolve()
 self.onmessage=event=>{
  const {id,msg,files}=event.data

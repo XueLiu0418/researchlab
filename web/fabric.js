@@ -1,12 +1,12 @@
-import {nav} from './cohort-data.mjs?v=2828c03623818f'
-import {h,t,select,field,table,save,zip,styleSheet,listenWhileMounted,useButtons} from './labkit.mjs?v=2828c03623818f'
-import {control as b,flag,stats,hint,artSection,artPackage,artButtons,optionsChanged,sources} from './analysis-plate.mjs?v=2828c03623818f'
-import {weave,conversions,sourceTable,saveRecipe,loadRecipe,dataBundle} from './fabric-engine.mjs?v=2828c03623818f'
-import {fabricPlate,refs} from './fabric-figure.mjs?v=2828c03623818f'
-import {fabricDemo} from './fabric-demo.mjs?v=2828c03623818f'
-import {makeCohort,setCohort,roles} from './clinical-core.mjs?v=2828c03623818f'
-import {sendTo} from './handoffs.mjs?v=2828c03623818f'
-import {pct} from './figure-reading.mjs?v=2828c03623818f'
+import {nav} from './cohort-data.mjs?v=e0e05098b7eaa4'
+import {h,t,select,field,table,save,zip,styleSheet,listenWhileMounted,useButtons} from './labkit.mjs?v=e0e05098b7eaa4'
+import {control as b,flag,stats,hint,artSection,artPackage,artButtons,optionsChanged,sources} from './analysis-plate.mjs?v=e0e05098b7eaa4'
+import {weave,conversions,sourceTable,saveRecipe,loadRecipe,dataBundle} from './fabric-engine.mjs?v=e0e05098b7eaa4'
+import {fabricPlate,refs} from './fabric-figure.mjs?v=e0e05098b7eaa4'
+import {fabricDemo} from './fabric-demo.mjs?v=e0e05098b7eaa4'
+import {makeCohort,setCohort,roles} from './clinical-core.mjs?v=e0e05098b7eaa4'
+import {sendTo} from './handoffs.mjs?v=e0e05098b7eaa4'
+import {pct} from './figure-reading.mjs?v=e0e05098b7eaa4'
 const empty=t=>[['',t('未指定','Not specified')]]
 const kinds=()=>[['ehr','EHR'],['lis',t('检验','Laboratory')],['edc','EDC'],['omics',t('组学','Omics')],['imaging',t('影像','Imaging')],['path',t('病理','Pathology')],['follow',t('随访','Follow-up')],['other',t('其他','Other')]]
 const resolution=()=>[['unique',t('只接受唯一一行','Unique only')],['agree',t('重复值完全一致才合并','Require agreement')],['last',t('窗内最晚时间','Latest in window')],['first',t('窗内最早时间','Earliest in window')],['mean',t('窗内逐列取均值','Within-window means')]]
@@ -90,7 +90,7 @@ export async function mount(main,ctx){
  const selected=()=>tables[index]
  const src=()=>mode==='pub'?'UCI Cleveland':mode==='sim'?'ResearchLab':t('本页数据','Current study')
  const name=()=>'ResearchLab-linkage-'+result.log.csv_sha256.slice(0,10)
- const desc=()=>mode==='pub'?t('UCI Cleveland 公开数据拆为三表展示，303 条记录来自同一研究，未提供测量时点。','The UCI Cleveland dataset is split into three tables. All 303 records come from one study without measurement times.'):mode==='sim'?t('围术期模拟队列，840 个研究单位。示例加入重复记录、窗口外记录和未匹配行以验证流程。','Simulated perioperative cohort of 840 study units with deliberate duplicates, out-of-window records and an unmatched row.'):t('仅导入去标识的 UTF-8 CSV 或 TSV，每表最多 20 MB，连接键应预先编码。','Use coded keys and de-identified UTF-8 CSV or TSV files up to 20 MB each.')
+ const desc=()=>mode==='pub'?t('UCI Cleveland 公开数据拆为三表展示，303 条记录来自同一研究，未提供测量时点。','The UCI Cleveland dataset is split into three tables. All 303 records come from one study without measurement times.'):mode==='sim'?t('围术期模拟队列，840 个研究单位。示例加入重复记录、窗口外记录和未匹配行以验证流程。','Simulated perioperative cohort of 840 study units with deliberate duplicates, out-of-window records and an unmatched row.'):t('CSV、TSV 或 XLSX，单表限 100 MB、25 万行、500 万格。请选用编码后的连接键。','Use coded keys with de-identified CSV, TSV or XLSX. Up to 100 MB, 250,000 rows and 5M cells per source.')
  const invalidate=()=>{serial++;if(result){result=figure=null;filter='';review=false;const out=$('[data-output]');if(out)out.replaceChildren()}}
  function actions(){
    return `<div class="lx-controls fg-action">${b('run',t('核查并生成队列','Run checks & link'),true,tables.length<2?'disabled':'')}${b('config',t('保存映射','Save mapping'))}${b('restore',t('载入映射','Load mapping'))}
@@ -104,7 +104,7 @@ export async function mount(main,ctx){
    <section class="lx-panel fg-intake">
     <div class="lx-between"><h2>01　${t('数据来源','Data sources')}</h2>
     <div class="lx-controls">${b('add',ok&&!mode?t('追加表格','Add source'):t('导入表格','Import sources'),true)}${b('public',t('公开示例 · UCI','UCI example'))}${b('simulate',t('四表模拟','Four-table demo'))}</div></div>
-    <input type="file" accept=".csv,.tsv,.txt" id="fg-import" hidden multiple>
+    <input type="file" accept=".csv,.tsv,.txt,.xlsx" id="fg-import" hidden multiple>
     <input type="file" accept=".json" id="fg-recipe" hidden>
     <p>${h(desc())}</p>
     ${ok?`<div class="fg-tabs">${tables.map((s,i)=>`<button type="button" data-act="select" data-i="${i}" aria-pressed="${i===index}"><b>${s.label}</b><span>${h(s.config.name)}<small>${s.rows.length} × ${s.headers.length}　·　${i?t('附表','Linked'):t('主表','Anchor')}</small></span></button>`).join('')}</div>
@@ -191,9 +191,8 @@ export async function mount(main,ctx){
    const items=mode?[]:tables.slice()
    if(files.length+items.length>5)throw Error(t('最多五张表。','Limit of five sources.'))
    for(const file of files){
-     if(file.size>20e6||!/\.(csv|tsv|txt)$/i.test(file.name))throw Error(t('请上传 20 MB 内的 CSV 或 TSV。','Select a CSV or TSV up to 20 MB.'))
-     const txt=new TextDecoder('utf-8',{fatal:true}).decode(await file.arrayBuffer())
-     items.push(await sourceTable(txt,items.length))
+     const {tabFile}=await import('./cohort-data.mjs?v=e0e05098b7eaa4')
+     items.push(await tabFile(file,items.length))
    }
    invalidate();tables=items;index=items.length-files.length;mode='';collapse=false;notice=t('已按文件选择顺序加载。请确认 A 为主表，其他表的连接键和角色需逐一核对。','Loaded in selection order. Confirm A is the anchor and review keys and roles for every source.');render()
  }

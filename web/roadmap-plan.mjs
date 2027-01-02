@@ -1,5 +1,5 @@
 // Local study planner. Stages are proposals unless a matching source locator or manual edit is present.
-import {structuredExcerpt,doiOf} from './manuscript-reader.mjs?v=2828c03623818f'
+import {structuredExcerpt,doiOf} from './manuscript-reader.mjs?v=e0e05098b7eaa4'
 export const formats={
  flow:['分支与汇合','Fork and join'],spine:['阶段主轴','Stage spine'],matrix:['目标与方法','Study matrix'],lanes:['并行研究线','Parallel workstreams'],levels:['分层递进','Layered workflow'],timeline:['横向时间轴','Timeline'],
  journal:['结构式摘要','Structured abstract'],horizontal:['横向摘要','Wide abstract'],focus:['主图与结论','Figure-led abstract']
@@ -27,7 +27,7 @@ export const studies={
  general:['通用科研课题','Research project',/./,'timeline']
 }
 export const tools={
- harmonize:['队列调和与插补','Harmonisation & imputation'],baseline:['基线特征表','Table 1'],adjust:['分层调整模型','Sequential adjustment'],benchmark:['临床建模','Prediction benchmark'],clinic:['临床研究','Clinical studies'],calculators:['网页计算器','Web calculators'],fabric:['数据编织','Data fabric'],review:['文献筛选与证据','Review evidence'],meta:['Meta 分析','Meta-analysis'],causal:['因果推断','Causal inference'],trial:['目标试验模拟','Target trial'],forest:['因果森林','Causal forest'],mediation:['中介分析','Mediation'],clpm:['交叉滞后','Cross-lagged panels'],trajectory:['群组轨迹','Trajectories'],kmeans:['K-Means','K-means'],gbdpub:['疾病负担研究','Burden methods'],gbd:['GBD 数据','GBD data'],segscale:['分割评价','Segmentation checks'],radiomics:['影像组学','Radiomics'],pathomics:['病理组学','Pathomics'],reconstruct:['三维重建','Reconstruction'],geo:['GEO 数据','GEO data'],rnaseq:['转录组分析','RNA-seq'],multiomics:['多组学','Multi-omics'],spatial:['单细胞与空间组学','Single-cell & spatial'],biofig:['生信绘图','Omics figures'],figstudio:['科研组图','Figure studio'],reading:['图注与解读','Figure legends'],poster:['学术海报','Poster'],standards:['报告规范','Reporting guides'],models:['模型库','Model library'],registry:['模型登记','Model registry'],paperagent:['论文分析','Paper analysis'],calculatorsLab:['计算器','Calculator'],longitudinal:['随访模型','Follow-up models'],cfd:['血流模拟','Flow simulation']
+ harmonize:['队列调和与插补','Harmonisation & imputation'],baseline:['基线特征表','Table 1'],adjust:['分层调整模型','Sequential adjustment'],benchmark:['临床建模','Prediction benchmark'],clinic:['临床研究','Clinical studies'],calculators:['网页计算器','Web calculators'],fabric:['数据编织','Data fabric'],review:['文献筛选与证据','Review evidence'],meta:['Meta 分析','Meta-analysis'],causal:['因果推断','Causal inference'],trial:['目标试验模拟','Target trial'],forest:['因果森林','Causal forest'],mediation:['中介分析','Mediation'],clpm:['交叉滞后','Cross-lagged panels'],trajectory:['群组轨迹','Trajectories'],kmeans:['K-Means','K-means'],gbdpub:['疾病负担研究','Burden methods'],gbd:['人群健康数据','Population data'],segscale:['分割评价','Segmentation checks'],radiomics:['影像组学','Radiomics'],pathomics:['病理组学','Pathomics'],reconstruct:['三维重建','Reconstruction'],geo:['GEO 数据','GEO data'],rnaseq:['转录组分析','RNA-seq'],multiomics:['多组学','Multi-omics'],spatial:['单细胞与空间组学','Single-cell & spatial'],biofig:['生信绘图','Omics figures'],figstudio:['科研组图','Figure studio'],reading:['图注与解读','Figure legends'],poster:['学术海报','Poster'],standards:['报告规范','Reporting guides'],models:['模型库','Model library'],registry:['模型登记','Model registry'],paperagent:['论文分析','Paper analysis'],calculatorsLab:['计算器','Calculator'],longitudinal:['随访模型','Follow-up models'],cfd:['血流模拟','Flow simulation']
 }
 // Stage title, verification target, up to four tasks per stage. An optional @key opens a real ResearchLab tool.
 const catalogue={
@@ -168,7 +168,7 @@ export function example(which='heart',lang='zh'){
  omics:at('GEO 转录组队列中两组的表达差异及通路关联\n方法：核对样本配对、平台与批次，比较组间差异表达，在独立数据集中核验。','Differential expression and pathways in a GEO cohort\nMethods: Review matching, platform and batch. Estimate expression contrasts, then check an independent dataset.'),
  spatial:at('单细胞和空间转录组联合分析组织区域的细胞组成差异，按供者汇总并在独立切片上复核。','Compare cell composition across tissue regions using single-cell and spatial transcriptomics. Summarise by donor and review separate slides.'),
  review:at('系统综述与 Meta 分析评估康复方案对术后功能恢复的影响，双人筛选与偏倚风险评价，按预设方案开展随机效应合并。','Systematic review and meta-analysis of functional recovery after rehabilitation, with duplicate screening, risk of bias assessment and a planned random-effects model.'),
- burden:at('GBD 卒中疾病负担的地区差异与时间趋势，比较年龄标化率、EAPC、健康不平等与 QCI。','Regional disparities in GBD stroke burden over time. Compare age-standardised rates, EAPC, inequality and QCI.'),
+ burden:at('卒中疾病负担的地区差异与时间趋势，比较年龄标化率、EAPC、健康不平等与 QCI。','Regional disparities in stroke burden over time. Compare age-standardised rates, EAPC, inequality and QCI.'),
  outline:at('跨中心队列的模型验证\n定义人群 → 中心 A 标准化 | 中心 B 标准化 → 统一数据字典 → 模型锁定 → 时间外验证 | 医院外验证 → 汇总性能与不确定性','Multicentre model validation\nDefine population → Harmonise site A | Harmonise site B → Common dictionary → Freeze model → Temporal validation | Site validation → Summarise uncertainty')
  }
  return {sourceKind:'example',name:at('方案示例','Protocol example'),pages:[examples[which]||examples.prediction],question:'',kind:which==='outline'?'general':which}

@@ -1,2 +1,2 @@
-import {mount as launch} from './genes.js?v=2828c03623818f'
+import {mount as launch} from './genes.js?v=e0e05098b7eaa4'
 export const mount=(el,ctx)=>launch(el,ctx,'spatial')

@@ -1,8 +1,8 @@
-import {t} from './labkit.mjs?v=2828c03623818f'
-import {moduleLabels} from './module-labels.mjs?v=2828c03623818f'
-import {methodIndex} from './method-index.mjs?v=2828c03623818f'
-import {bank} from './validation-core.mjs?v=2828c03623818f'
-import {calibrationReading,distributionReading} from './view-readings.mjs?v=2828c03623818f'
+import {t} from './labkit.mjs?v=e0e05098b7eaa4'
+import {moduleLabels} from './module-labels.mjs?v=e0e05098b7eaa4'
+import {methodIndex} from './method-index.mjs?v=e0e05098b7eaa4'
+import {bank} from './validation-core.mjs?v=e0e05098b7eaa4'
+import {calibrationReading,distributionReading} from './view-readings.mjs?v=e0e05098b7eaa4'
 const families={"logistic":"Logistic 回归","l1":"L1 Logistic 回归","elastic":"弹性网 Logistic 回归","mle":"无惩罚 Logistic 回归","probit":"Probit 回归","cloglog":"互补双对数回归","lda":"收缩线性判别分析","qda":"正则二次判别分析","gaussian":"高斯朴素贝叶斯","cart":"CART 决策树","forest":"随机森林","extra":"极端随机树","boost":"梯度提升树","ada":"AdaBoost","mlp":"多层感知机","xgb":"XGBoost","lgbm":"LightGBM","cat":"CatBoost"};
 const catalog=[
  ['nomogram','列线图与网页计算器','Nomogram · SVG · PNG · HTML · Cloudflare Pages','公开模型、回归系数、自主拟合与独立网页部署'],
@@ -17,8 +17,8 @@ const catalog=[
  ['radiomics','影像组学','ROI · GLCM · NIfTI','形态、一阶统计与纹理提取'],
  ['reconstruct','三维重建与分割','Marching cubes · STL · NIfTI · 3D Slicer','阈值分割、连通域与网格重建'],
  ['gel','凝胶图像标注','ROI · Densitometry','条带标注与灰度定量'],
- ['gbd','GBD 疾病负担','EAPC · DALY','分层趋势、变化率与年均变化'],
- ['burden','GBD 地图与预测','Moran · LISA · QCI · BAPC · INLA','空间聚集、质量指数与年龄时期队列外推'],
+ ['gbd','人群健康与疾病负担','EAPC · DALY','分层趋势、变化率与年均变化'],
+ ['burden','人群健康地图与预测','Moran · LISA · QCI · BAPC · INLA','空间聚集、质量指数与年龄时期队列外推'],
  ['meta','自动 Meta 分析','RR · OR · MD · Paule–Mandel · I²','合并效应、异质性与敏感性分析'],
  ['synthesis','Meta 文献提取','PDF · DOI · HR · RR · OR · CI','题录去重、原句定位与候选效应量核查'],
  ['evidence','证据检索与筛选','PubMed · DOI · PMID','文献检索、筛选和证据关联'],
@@ -95,7 +95,7 @@ export async function mount(main,ctx){
    <section class="box"><div class="rgRow"><h2>批量推断与评估</h2><button id="rgDemo" class="main">${ic('spark')} 运行留出样例</button></div>
    <small>可选结局列 <code>${e(d.target)}</code>。填写 0 或 1 可评估已有标签，留空只输出概率。无关列忽略。</small>
    <div class="rgUpload"><input type="file" accept=".csv,.tsv,.xlsx,.txt" id="rgFile" aria-label="去标识化病例表"><button id="rgRun">${ic('upload')} 推断上传数据</button></div>
-   <small>CSV、TSV、TXT 或 XLSX，最多 2 万行、25 MB。仅在本机处理，离开前请保存结果。</small>
+   <small>CSV、TSV、TXT 或 XLSX，最多 10 万行、500 万格、100 MB。仅在本机处理，离开前请保存结果。</small>
    <label class="rgReview"><input id="rgConfirm" type="checkbox">我已去除身份信息并核对测量方式、字段编码和单位。</label>
    <small>所有预置模型限科研教学，未经外部验证，不能用于诊疗决策。</small>
    <div id="rgResult" aria-live="polite"></div></section>`;
@@ -142,7 +142,7 @@ export async function mount(main,ctx){
   const empty='<p class="box">未找到匹配项。请尝试其他关键词。</p>';
   if(!isModel){
    const hits=catalog.filter(row=>matching(row.join(' '),query));
-   $('Tools').innerHTML=hits.map(([route,title,methods,desc,english])=>`<a class="box rgTool" href="#${route}"><div class="rgRow"><strong>${hTitle(title,english?.[0])}</strong>${ic('right')}</div><small>${hTitle(desc,english?.[1])}</small><p>${methods}</p></a>`).join('')||empty;
+   $('Tools').innerHTML=hits.map(([route,title,methods,desc,english])=>`<a class="box rgTool" href="#${route==='gbd'?'population':route==='burden'?'population/map':route}"><div class="rgRow"><strong>${hTitle(title,english?.[0])}</strong>${ic('right')}</div><small>${hTitle(desc,english?.[1])}</small><p>${methods}</p></a>`).join('')||empty;
    return;
   }
   const hits=models.filter(m=>{

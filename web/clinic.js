@@ -1,6 +1,6 @@
-import {t,h,n,field,area,select,items,save,styleSheet,listenWhileMounted,useButtons} from './labkit.mjs?v=2828c03623818f'
-import {receive} from './handoffs.mjs?v=2828c03623818f'
-import {activeCohort,setCohort,example,cohorts,readFile,roleKey,dictionaryPanel,dictChange,downloadDict,raiseTransfer} from './clinical-core.mjs?v=2828c03623818f'
+import {t,h,n,field,area,select,items,save,styleSheet,listenWhileMounted,useButtons} from './labkit.mjs?v=e0e05098b7eaa4'
+import {receive} from './handoffs.mjs?v=e0e05098b7eaa4'
+import {activeCohort,setCohort,example,cohorts,readFile,roleKey,dictionaryPanel,dictChange,downloadDict,raiseTransfer} from './clinical-core.mjs?v=e0e05098b7eaa4'
 
 const paths=()=>[
   {k:'prediction',tag:'01   /   PREDICTION',title:t('预测风险','Predict risk'),lead:t('哪些人更可能发生结局？','Who is likely to experience the outcome?'),desc:t('明确预测时点 → 训练与调参 → 校准、区分度及临床净获益。','Set a prediction time, train and tune, then assess calibration, discrimination and net benefit.'),tools:[
@@ -60,7 +60,7 @@ export async function mount(main,ctx){
  const shared=key=>c&&['causal','causalml','forest','mediation','trial','clpm','growth','trajectory','kmeans','benchmark','adjust','open/clinical','stack','deep','tuning','moe','open/advanced','open/stats','open/survival'].includes(key)
  root.innerHTML=`<div class="lx-head"><div><div class="lx-kicker">RESEARCHLAB　/　CLINICAL STUDIES</div><h1>${t('临床研究','Clinical studies')}</h1><p>${t('从研究问题出发，同一队列可用于不同分析。','Choose a question. Reuse the cohort and review roles for each analysis.')}</p></div><div class="lx-controls"><a href="#harmonize" class="lx-button">${t('多中心预处理','Preprocessing')} →</a><a href="#baseline" class="lx-button">${t('基线特征表','Table 1')} →</a><a href="#fabric" class="lx-button">${t('多源数据编织','Link data sources')} →</a><a href="#models/validate" class="lx-button">${t('独立验证','Validate models')}</a><a href="#registry" class="lx-button">${t('模型库','Model library')}</a><a href="#trained" class="lx-button">${t('训练记录','Training history')}</a><a href="#history" class="lx-button">${t('分析记录','History')}</a></div></div>
  <section class="cl-cohort"><div class="cl-dataset"><div class="cl-data-icon"><svg viewBox="0 0 32 32" width="28" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="4" y="5" width="24" height="22" rx="3"/><path d="M4 12h24M4 19h24M12 12v15M21 12v15"/></svg></div><div><b>${c?h(samples[c.source]?.label||c.name):t('共享研究队列','Shared study cohort')}</b><small>${c?`${c.rows.length} ${t('行','rows')} · ${c.fields.length} ${t('列','fields')}　${c.hash.slice(0,8)}`:t('可直接选择下方工具试用，也可先导入数据。','Start with an example in any tool, or import a table.')}</small></div></div>
- <div class="lx-controls"><button data-act="show" aria-expanded="${show}">${c?t('检查变量','Review fields'):t('选择示例','Choose example')} ${show?'−':'＋'}</button><button class="lx-primary" data-act="import">${t('导入队列','Import cohort')} ↑</button><input type="file" accept=".csv,.txt,.tsv" hidden id="cl-open"/>${c?`<button data-act="clear">${t('清除队列','Clear cohort')}</button>`:''}</div></section>
+ <div class="lx-controls"><button data-act="show" aria-expanded="${show}">${c?t('检查变量','Review fields'):t('选择示例','Choose example')} ${show?'−':'＋'}</button><button class="lx-primary" data-act="import">${t('导入队列','Import cohort')} ↑</button><input type="file" accept=".csv,.txt,.tsv,.xlsx" hidden id="cl-open"/>${c?`<button data-act="clear">${t('清除队列','Clear cohort')}</button>`:''}</div></section>
  ${c?.lineage?`<div class="lx-info">${t('多源队列','Linked cohort')} · ${c.lineage.sources.length} ${t('个来源','sources')}　/　SHA-256　${h(c.lineage.csv_sha256.slice(0,14))}　<button type="button" data-act="lineage">${t('来源与映射','Source mapping')} ↓</button></div>`:''}
  ${notice?`<div class="lx-warning" role="alert">${h(notice)}</div>`:''}
  ${show?`<section class="lx-panel"><div class="lx-between"><h2>${t('选择数据或检查字段','Choose data or review fields')}</h2><a href="${new URL('./samples/clinical-sources.txt',import.meta.url).href}" target="_blank" rel="noopener">${t('样本来源和许可','Sources and licenses')} ↗</a></div><div class="cl-samples">${Object.entries(samples).map(([k,v])=>`<button data-act="sample" data-key="${k}" aria-pressed="${c?.source===k}"><small>${v.count}</small>${h(v.label)}</button>`).join('')}</div>
@@ -68,7 +68,7 @@ export async function mount(main,ctx){
  <div class="lx-grid">${field('question',t('主要研究问题','Primary question'),c.question,'maxlength="400"')}${field('timeZero',t('入组或预测时点','Entry or prediction time'),c.timeZero,'maxlength="260"')}</div>
  <div class="lx-gap">${dictionaryPanel(c)}</div>
  <label class="lx-check"><input type="checkbox" name="ack" ${c.ack?'checked':''}/>${t('已去标识化，已核对研究人群和字段测量时间。','I checked de-identification, eligibility and measurement times.')}</label>
- <div class="lx-controls"><button data-act="show" class="lx-primary">${t('继续选择分析','Continue to analyses')} ↓</button><button data-act="dict">${t('导出字典','Export dictionary')}</button>${samples[c.source]?`<a class="lx-button" download href="${new URL('./samples/'+samples[c.source].file,import.meta.url).href}">${t('下载示例','Download example')}</a>`:''}</div>`:`<small>${t('共享数据支持 UTF-8 CSV / TSV / TXT。XLSX 可在多模型比较页面直接导入。','Use UTF-8 CSV, TSV or TXT. Open model comparison for direct XLSX import.')}</small>`}</section>`:''}
+ <div class="lx-controls"><button data-act="show" class="lx-primary">${t('继续选择分析','Continue to analyses')} ↓</button><button data-act="dict">${t('导出字典','Export dictionary')}</button>${samples[c.source]?`<a class="lx-button" download href="${new URL('./samples/'+samples[c.source].file,import.meta.url).href}">${t('下载示例','Download example')}</a>`:''}</div>`:`<small>${t('支持 CSV、TSV、TXT 和 Excel，最多 25 万行、500 列、500 万格。','CSV, TSV, TXT or Excel. Up to 250,000 rows, 500 fields and 5 million cells.')}</small>`}</section>`:''}
  ${c&&!show?`<div class="cl-brief"><b>Y</b> ${h(roleKey(c,'y')||'—')}　 <b>W</b> ${h(roleKey(c,'w')||'—')}　 <b>X</b> ${c.fields.filter(f=>f.role==='x').length}　 ${t('基线候选 · 选择分析时再次确认。','baseline candidates · recheck for each method.')}</div>`:''}
  <div class="cl-shortcuts">${routes.map((p,i)=>`<button data-act="jump" data-to="${i}">${h(p.title)}</button>`).join('')}</div><div class="cl-routes">${routes.map((path,i)=>`<article><div class="cl-cover"><div class="lx-kicker">${path.tag}</div>${curve(i)}<h2>${path.title}</h2><strong>${path.lead}</strong><p>${path.desc}</p></div>
  <div class="cl-methods">${path.tools.map(([key,title,sub],j)=>{
@@ -97,8 +97,8 @@ export async function mount(main,ctx){
  listenWhileMounted(root,render)
  render()
  if(seed?.file){
-   if(/\.xlsx$/i.test(seed.file.name))return sendXlsx(seed.file)
+
    await set(readFile(seed.file));if(c&&seed.question&&!notice){c.question=seed.question;render()}
  }
- function sendXlsx(file){import('./handoffs.mjs?v=2828c03623818f').then(m=>m.sendTo('benchmark',{file}))}
+
 }

@@ -1,8 +1,8 @@
 // Table 1. One row per participant unless explicitly labelled as records.
 // SMD denominators stay fixed to pooled unweighted baseline SDs. With >2 groups report the largest absolute pairwise contrast.
-import {t} from './labkit.mjs?v=2828c03623818f'
-import {absent,avg,number,ok,sorted,unique,var1,displayField,sourceCredit} from './cohort-data.mjs?v=2828c03623818f'
-import {pool} from './imputation.mjs?v=2828c03623818f'
+import {t} from './labkit.mjs?v=e0e05098b7eaa4'
+import {absent,avg,number,ok,sorted,unique,var1,displayField,sourceCredit} from './cohort-data.mjs?v=e0e05098b7eaa4'
+import {pool} from './imputation.mjs?v=e0e05098b7eaa4'
 import {jStat} from './vendor/research.mjs'
 const valid=Number.isFinite, sum=x=>x.reduce((a,b)=>a+b,0)
 const sq=a=>a*a,meanOf=vs=>vs.length&&vs.every(valid)?avg(vs):null
@@ -33,9 +33,9 @@ export function variableDefaults(d){
   return {...f,style,digits:'',customLabel:'',section:'',selected:!!f.include&&!['id','weight','time','post','y','collider','mediator','censor','vary'].includes(f.role)}
  })
 }
-export function defaults(d){
+export function defaults(d,fields){
  const role=k=>d.fields.find(f=>f.role===k&&f.unique<=12&&f.unique>=2)?.key||''
- return {id:d.fields.find(f=>f.role==='id')?.key||'',group:role('w')||role('center')||role('country'),weight:'',design:'cohort',overall:true,missing:'auto',tests:false,smd:true,mode:'observed',digits:1,denominator:'available',mask:0,threshold:.1,title:'',filter:'',level:'',fields:variableDefaults(d)}
+ return {id:d.fields.find(f=>f.role==='id'&&f.unique===d.rows.length&&f.observed===d.rows.length)?.key||'',group:role('w')||role('center')||role('country'),weight:'',design:'cohort',overall:true,missing:'auto',tests:false,smd:true,mode:'observed',digits:1,denominator:'available',mask:0,threshold:.1,title:'',filter:'',level:'',fields:fields||variableDefaults(d)}
 }
 function fisher([[a,b],[c,d]]){
  const n=a+b+c+d,r=a+b,k=a+c
@@ -178,7 +178,7 @@ function noteText(d,o,context){
  return out
 }
 export function describe(d,input){
- const o={...defaults(d),...input}
+ const o={...defaults(d,input?.fields),...input}
  o.fields=o.fields.map(f=>displayField(f,d.source,t))
  o.mask=+o.mask;o.digits=+o.digits
  ok([0,3,5,10].includes(o.mask)&&Number.isInteger(o.digits)&&o.digits>=0&&o.digits<=4,'请检查小样本阈值与小数位。','Check suppression and precision.')

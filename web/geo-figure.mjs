@@ -1,8 +1,8 @@
-import {labels,colors,ink,muted,light,rule,white,wash,seq,avg,box,seg,mid,end,glyph,tip,mark,axisRange,axes,plate,short,thin,tick} from './clinical-art.mjs?v=2828c03623818f'
-import {readNote,pct,dec} from './figure-reading.mjs?v=2828c03623818f'
-import {attachNotes} from './analysis-plate.mjs?v=2828c03623818f'
-import {records} from './biomed-art.mjs?v=2828c03623818f'
-import {regionName,seriesURL} from './geo-data.mjs?v=2828c03623818f'
+import {labels,colors,ink,muted,light,rule,white,wash,seq,avg,box,seg,mid,end,glyph,tip,mark,axisRange,axes,plate,short,thin,tick} from './clinical-art.mjs?v=e0e05098b7eaa4'
+import {readNote,pct,dec} from './figure-reading.mjs?v=e0e05098b7eaa4'
+import {attachNotes} from './analysis-plate.mjs?v=e0e05098b7eaa4'
+import {records} from './biomed-art.mjs?v=e0e05098b7eaa4'
+import {regionName,seriesURL} from './geo-data.mjs?v=e0e05098b7eaa4'
 
 export const geoLinks=[['NCBI · GEO2R','https://www.ncbi.nlm.nih.gov/geo/info/geo2r.html'],['GEOquery · Bioconductor','https://bioconductor.org/packages/release/bioc/html/GEOquery.html'],['limma','https://bioconductor.org/packages/release/bioc/html/limma.html'],['HGNC','https://www.genenames.org/about/license/']]
 export function geoPlate(d,plan,sel,table,trace,v={}){

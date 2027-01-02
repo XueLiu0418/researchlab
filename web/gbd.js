@@ -1,4 +1,6 @@
-import {researchPlots} from './plot-reading.mjs?v=2828c03623818f'
+import {receive} from './handoffs.mjs?v=e0e05098b7eaa4'
+import {prepareTableFile,tableAudits} from './sheet-in.mjs?v=e0e05098b7eaa4'
+import {researchPlots} from './plot-reading.mjs?v=e0e05098b7eaa4'
 // GBD Results Tool long-form explorer. All processing is local.
 const dims={measure:'指标', metric:'度量', cause:'病因', age:'年龄组', sex:'性别', rei:'风险因素'};
 const palette=['#3e53c4','#148479','#d56b3b','#8d56bb','#b59024','#247baf','#b63d69','#536876'];
@@ -16,47 +18,76 @@ function save(name,body){
 }
 export async function mount(main,ctx){
   const {api,work,warn,e,ic,analyze}=ctx;
-  if(!document.querySelector('link[href$="/gbd.css?v=2828c03623818f"]')){
+  if(!document.querySelector('link[href*="/gbd.css?v=e0e05098b7eaa4"]')){
     const css=document.createElement('link');
-    css.href='/researchlab/web/gbd.css?v=2828c03623818f';css.rel='stylesheet';document.head.append(css);
+    css.href='/researchlab/web/gbd.css?v=e0e05098b7eaa4';css.rel='stylesheet';document.head.append(css);
   }
   main.innerHTML=`<div class="gbd">
-    <div class="gb-nav"><a href="#home">${ic('left')} 分析工作台</a><a target="_blank" rel="noopener noreferrer" href="https://vizhub.healthdata.org/gbd-results/">IHME Results Tool ${ic('diag')}</a></div>
-    <div class="gb-head"><div class="pagehead"><h1>GBD 疾病负担分析</h1><p>选择病因和人群，比较各地区的年度趋势与估计年变化百分比。</p></div>
+    <div class="gb-nav"><a href="#home">${ic('left')} 分析工作台</a><a target="_blank" rel="noopener noreferrer" href="https://data.worldbank.org/indicator/SH.DYN.MORT">World Bank · WDI ${ic('diag')}</a></div>
+    <div class="gb-head"><div class="pagehead"><h1>人群健康与疾病负担</h1><p>使用已获授权的地区汇总数据，比较年度趋势、疾病负担及估计年变化百分比。</p></div>
       <div class="gb-actions"><button id="gb-demo">载入公开示例</button>
        <input id="gb-file" type="file" accept=".csv,.tsv,.xlsx,.txt" hidden>
-       <button id="gb-load" class="main">${ic('upload')} 导入 GBD 表格</button></div>
+       <button id="gb-load" class="main">${ic('upload')} 导入健康指标表</button></div>
     </div>
-    <div class="gb-pro-entry"><a href="#gbdpub">GBD 研究与发表</a><span>趋势与分解 · 健康不平等 · QCI 校验 · 联合抽样</span><button id="gb-research" class="main">按当前筛选继续</button></div>
-    <div class="gb-source"><a href="#burden"><strong>全球负担地图 · QCI · 贝叶斯 APC 预测</strong> ${ic('right')}</a><span>按当前筛选条件查看全部地区</span><button id="gb-map">带入世界地图</button></div>
+    <div class="gb-pro-entry"><a href="#population/trends">趋势分解与健康公平</a><span>趋势与分解 · 健康不平等 · QCI 校验 · 联合抽样</span><button id="gb-research" class="main">按当前筛选继续</button></div>
+    <div class="gb-source"><a href="#population/map"><strong>全球负担地图 · QCI · 贝叶斯 APC 预测</strong> ${ic('right')}</a><span>按当前筛选条件查看全部地区</span><button id="gb-map">带入世界地图</button></div>
+    <details class="gb-help" id="gb-short"><summary>只有地区、年份和数值三列？</summary>
+      <p>适用于单一指标的年度汇总数据。列名使用 location、year、val，或地区、年份、数值。填写下列口径后，再点击导入健康指标表。已有字段优先，未报告的分层信息会明确标出。</p>
+      <div class="gb-short-grid">
+       <label>指标名称<input id="gb-measure" maxlength="90"></label>
+       <label>度量<select id="gb-metric"><option value="">请选择</option><option value="Rate">率</option><option value="Number">人数或例数</option><option value="Percent">百分比</option><option value="Index">指数</option></select></label>
+       <label>单位或分母<input id="gb-unit" maxlength="60"></label>
+       <label>来源与版本<input id="gb-cite" maxlength="110"></label>
+      </div>
+      <div id="gb-pending" hidden><span></span>　<button id="gb-confirm" class="main">确认口径并读取</button></div>
+      <small>仅对可比且为正的率估计 EAPC。录入计数不会自动换算为率。</small>
+    </details>
     <details class="gb-help"><summary>数据格式与来源</summary>
-       <p>导入已获授权的 IHME Results Tool 长表。每行需包含 location、measure、metric、age、sex、cause、year、val，支持带 _name 的列名与 year_id。风险因素可用 rei_name。区间列 lower 和 upper 应成对提供。请分别导入不同版本或情景的数据。</p>
+       <p>可使用统计年鉴、登记系统、公开数据库或自有汇总表。每行需包含 location、measure、metric、age、sex、cause、year、val，支持带 _name 的列名与 year_id。风险因素可用 rei_name。区间列 lower 和 upper 应成对提供。请分别导入不同版本或情景的数据。</p>
        <p>演示使用 <a href="https://data.worldbank.org/indicator/SH.DYN.MORT" target="_blank" rel="noopener noreferrer">世界银行 WDI · UN IGME</a> 的儿童死亡率（CC BY 4.0），单位为每千活产。示例未包含 IHME 估计值或原始不确定区间。<a href="/api/gbd/sample" download>下载示例 CSV</a></p>
     </details>
     <div id="gb-panel"></div></div>`;
   const root=main.querySelector('.gbd'), $=selector=>root.querySelector(selector);
   const bind=(id,fn)=>{const el=$('#gb-'+id);if(el)el.onclick=fn;};
-  let state;
+  let state,pending;
   async function load(file){
     const form=new FormData();
-    if(file)form.append('file',file);else form.append('demo','1');
+    if(!file)form.append('demo','1');
     await work('读取疾病负担数据',async()=>{
+      if(file){
+        const prepared=await prepareTableFile(file)
+        const names=tableAudits.get(prepared)?.mapping.filter(k=>!k.excluded).map(k=>k.field.trim().toLowerCase())||[]
+        if(names.length>=3&&names.some(k=>['location','country','iso3','地区','国家','region','area'].includes(k))&&names.some(k=>['year','年份','年'].includes(k))&&names.some(k=>['val','value','数值','估计值'].includes(k))&&names.length<8&&file!==pending){
+          pending=prepared
+          $('#gb-short').open=true
+          $('#gb-pending').hidden=false
+          $('#gb-pending span').textContent=prepared.name
+          $('#gb-measure').focus()
+          if(!['measure','metric','unit','cite'].every(k=>$('#gb-'+k).value.trim()))return
+        }
+        form.append('file',prepared)
+        if($('#gb-short').open){
+          const context=Object.fromEntries(['measure','metric','unit','cite'].map(k=>[k,$('#gb-'+k).value.trim()]))
+          if(pending===prepared||Object.values(context).some(Boolean))form.set('context',JSON.stringify(context))
+        }
+      }
       const data=await api('gbd/load',form);
       if(!root.isConnected)return;
-      state=data;await render();
+      pending=null;$('#gb-pending').hidden=true;state=data;await render();
     });
   }
   bind('demo',()=>load());
   bind('research',async()=>{
-    if(state){const mod=await import('/researchlab/web/gbdpub.js?v=2828c03623818f');mod.fromGBD({token:state.token,filters:state.filters,locations:state.locations,start:state.start,end:state.end})}
+    if(state){const mod=await import('/researchlab/web/gbdpub.js?v=e0e05098b7eaa4');mod.fromGBD({token:state.token,filters:state.filters,locations:state.locations,start:state.start,end:state.end})}
     ctx.go('gbdpub');
   });
   bind('map',async()=>{
     if(!state)return ctx.go('burden');
-    const mod=await import('/researchlab/web/burden.js?v=2828c03623818f');
+    const mod=await import('/researchlab/web/burden.js?v=e0e05098b7eaa4');
     mod.fromGBD({token:state.token,...state.filters,start:state.start,end:state.end});
     ctx.go('burden');
   });
+  bind('confirm',()=>{if(pending)load(pending)});
   bind('load',()=>$('#gb-file').click());
   $('#gb-file').onchange=evt=>{const file=evt.target.files[0];evt.target.value='';if(file)load(file);};
   const options=(items,selected)=>items.map(v=>`<option value="${e(v)}" ${v===selected?'selected':''}>${e(v)}</option>`).join('');
@@ -122,7 +153,7 @@ export async function mount(main,ctx){
     });
     bind('export',()=>save('burden-trends.csv',csv(trends)));
     bind('data',()=>save('burden-series.csv',csv(full)));
-    bind('analyze',()=>analyze('stats',new File([csv(full)],'gbd.csv',{type:'text/csv'}),'对选中地区的疾病负担序列做描述性统计'));
+    bind('analyze',()=>analyze('stats',new File([csv(full)],'population.csv',{type:'text/csv'}),'对选中地区的疾病负担序列做描述性统计'));
     await ctx.plot();
     if(!root.isConnected)return;
     const traces=[], bars=[],years=Array.from({length:d.end-d.start+1},(_,i)=>d.start+i);
@@ -157,5 +188,5 @@ export async function mount(main,ctx){
         {...style,xaxis:{gridcolor:'#e8ebf3',rangemode:'tozero',automargin:true},yaxis:{automargin:true,type:'category',showgrid:false}},opts)
     ]);
   }
-  await load();
+  await load(receive('gbd')?.file);
 }

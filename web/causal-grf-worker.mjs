@@ -1,7 +1,7 @@
-import {inForest} from './causal-grf.mjs?v=2828c03623818f'
+import {inForest} from './causal-grf.mjs?v=e0e05098b7eaa4'
 self.onmessage=async e=>{
   try{
-     const r=await fetch(new URL('./vendor/grf.wasm?v=2828c03623818f',import.meta.url))
+     const r=await fetch(new URL('./vendor/grf.wasm?v=e0e05098b7eaa4',import.meta.url))
      if(!r.ok)throw Error('Missing grf WebAssembly engine.')
      const result=await inForest(await r.arrayBuffer(),e.data)
      self.postMessage({result})

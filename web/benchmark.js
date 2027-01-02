@@ -1,11 +1,11 @@
-import {researchPlots,benchmarkNotes} from './plot-reading.mjs?v=2828c03623818f'
+import {researchPlots,benchmarkNotes} from './plot-reading.mjs?v=e0e05098b7eaa4'
 // Interactive paired comparisons. Results live only in this page until exported.
 const names={"logistic":"Logistic 回归","l1":"L1 Logistic 回归","elastic":"弹性网 Logistic 回归","mle":"无惩罚 Logistic 回归","probit":"Probit 回归","cloglog":"互补双对数回归","lda":"收缩线性判别分析","qda":"正则二次判别分析","gaussian":"高斯朴素贝叶斯","cart":"CART 决策树","forest":"随机森林","extra":"极端随机树","boost":"梯度提升树","ada":"AdaBoost","mlp":"多层感知机","xgb":"XGBoost","lgbm":"LightGBM","cat":"CatBoost"};
 const settings={"logistic":"L2 正则化，C=1","l1":"L1 正则化，C=0.5，liblinear","elastic":"弹性网，L1 占比 0.5，C=0.5","mle":"极大似然估计，无正则化","probit":"正态分布累积链接，L2 系数 1","cloglog":"互补双对数链接，L2 系数 1","lda":"自动收缩协方差，最小二乘解","qda":"类内协方差向单位阵收缩 0.20","gaussian":"条件独立高斯似然，方差平滑 10⁻⁹","cart":"最大深度 5，叶节点最少 5 条记录","forest":"150 棵树，最大深度 8，叶节点最少 3 条记录","extra":"180 棵极端随机树，深度 9，叶节点最少 3 条记录","boost":"80 轮，学习率 0.05，最大深度 2","ada":"80 轮 AdaBoost，学习率 0.5","mlp":"单隐层 12 单元，tanh，L2 系数 1，L-BFGS","xgb":"100 棵树，深度 3，学习率 0.05","lgbm":"100 轮，7 个叶节点，学习率 0.05","cat":"100 棵对称树，深度 4，学习率 0.05"};
 const colors={"logistic":"#3d56bd","l1":"#307288","elastic":"#9b515d","mle":"#585ea0","probit":"#126d63","cloglog":"#974422","lda":"#664990","qda":"#526a70","gaussian":"#93813a","cart":"#0e7593","forest":"#c8582d","extra":"#884e9a","boost":"#067e70","ada":"#967322","mlp":"#425c94","xgb":"#96504a","lgbm":"#006b86","cat":"#725fa1"};
 const pct=x=>(x*100).toFixed(1)+'%';
 const fmt=x=>Number.isFinite(x)?x.toFixed(3):'—';
-import {receive} from './handoffs.mjs?v=2828c03623818f'
+import {receive} from './handoffs.mjs?v=e0e05098b7eaa4'
 export async function mount(main,ctx){
  const {api,e,ic,plot,work,warn,download}=ctx;
  const root=document.createElement('div');root.className='benchLab';main.replaceChildren(root);
@@ -27,7 +27,7 @@ export async function mount(main,ctx){
   $('Output').replaceChildren();
  }
  const reset=()=>{clearOutput();$('Plan').replaceChildren()};
- $('File').onchange=reset;
+ $('File').onchange=()=>{shared=null;reset()};
  function form(){
   const body=new FormData();
   if(demo)body.set('demo','1');
@@ -39,12 +39,20 @@ export async function mount(main,ctx){
  $('Switch').onclick=()=>{
   shared=null;demo=!demo;reset();$('Sample').hidden=!demo;$('Files').hidden=demo;
   $('Switch').textContent=demo?'导入自己的数据':'换为公开示例';
-  $('Source').textContent=demo?'UCI Cleveland · 303 条记录 · 同期疾病分类':'支持 CSV、TSV、TXT 和 XLSX。最多 25 MB、2 万行、500 列。';
+  $('Source').textContent=demo?'UCI Cleveland · 303 条记录 · 同期疾病分类':'支持 CSV、TSV、TXT 和 XLSX。最多 100 MB、10 万行、500 列、500 万格。';
   if(demo)plan();
  };
  async function plan(){
   reset();const current=version;
   await work('正在检查病例表与结局编码',async()=>{
+   if(!demo){
+     const f=shared?.file||$('File').files?.[0]
+     if(!f)throw Error('请先选择一张病例表。')
+     const {prepareTableFile}=await import('./sheet-in.mjs?v=e0e05098b7eaa4')
+     const file=await prepareTableFile(f)
+     if(current!==version||!root.isConnected)return
+     shared={...(shared||{}),file}
+   }
    const d=await api('benchmark/plan',form());
    if(current!==version||!root.isConnected)return;
    const q=d.defaults
@@ -156,7 +164,7 @@ export async function mount(main,ctx){
     </section>
    <section class="box">${heading('07','列线图与网页计算器')}
    <p>选用开发集最终拟合和入选特征，无需重新训练。比较模型临时保留在本机内存中，请在关闭服务前导出。</p>
-   <div class="bmExports">${alg.map(a=>{const z=r.calculators?.[a];return z?.key?`<a href="/researchlab/web/clinical/?bench=${z.key}" target="_blank" rel="noreferrer"><strong>${e(names[a])}</strong><small>${z.nomogram?'列线图与网页计算器':'敏感性图与网页计算器'} ↗</small></a>`:`<div>${e(names[a])}<small>${e(z?.error||'导出不可用')}</small></div>`}).join('')}</div>
+   <div class="bmExports">${alg.map(a=>{const z=r.calculators?.[a];return z?.key?`<a href="/researchlab/web/clinical/" data-calculator="bench" data-fit="${z.key}" target="_blank" rel="noreferrer"><strong>${e(names[a])}</strong><small>${z.nomogram?'列线图与网页计算器':'敏感性图与网页计算器'} ↗</small></a>`:`<div>${e(names[a])}<small>${e(z?.error||'导出不可用')}</small></div>`}).join('')}</div>
    <div class="bmRow"><small>请勿根据留出指标反复选优，另备独立队列验证。</small><a href="#open/clinical">单模型训练与保存 ${ic('right')}</a></div></section>`;
   $('Save').onclick=()=>{
    const bytes=Uint8Array.from(atob(r.archive),c=>c.charCodeAt(0));

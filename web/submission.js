@@ -1,10 +1,10 @@
-import {t,h,items,styleSheet,useButtons,listenWhileMounted,save} from './labkit.mjs?v=2828c03623818f'
-import {sendTo,receive,packageFigure} from './handoffs.mjs?v=2828c03623818f'
-import {loadPanel} from './figure-files.mjs?v=2828c03623818f'
-import {venues,loc,defaults,lineNames,sectionNames,helpLinks} from './venue-rules.mjs?v=2828c03623818f'
-import {sourceFor,sourceText,checkManuscript,demoText,textDoc} from './manuscript-style.mjs?v=2828c03623818f'
-import {reframe,exportPlate} from './venue-art.mjs?v=2828c03623818f'
-import {demoPanel,checklist,prepareBundle,outputWord,submissionLetter,replyTemplate} from './submission-package.mjs?v=2828c03623818f'
+import {t,h,items,styleSheet,useButtons,listenWhileMounted,save} from './labkit.mjs?v=e0e05098b7eaa4'
+import {sendTo,receive,packageFigure} from './handoffs.mjs?v=e0e05098b7eaa4'
+import {loadPanel} from './figure-files.mjs?v=e0e05098b7eaa4'
+import {venues,loc,defaults,lineNames,sectionNames,helpLinks} from './venue-rules.mjs?v=e0e05098b7eaa4'
+import {sourceFor,sourceText,checkManuscript,demoText,textDoc} from './manuscript-style.mjs?v=e0e05098b7eaa4'
+import {reframe,exportPlate} from './venue-art.mjs?v=e0e05098b7eaa4'
+import {demoPanel,checklist,prepareBundle,outputWord,submissionLetter,replyTemplate} from './submission-package.mjs?v=e0e05098b7eaa4'
 
 let cache,priorDraft
 const dict='application/vnd.openxmlformats-officedocument.wordprocessingml.document'

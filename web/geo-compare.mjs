@@ -1,7 +1,7 @@
-import {english,h,t,sha,utf8,n,csv,save,zip,parseCSV,items,table,styleSheet,listenWhileMounted,useButtons,asPNG} from './labkit.mjs?v=2828c03623818f'
+import {english,h,t,sha,utf8,n,csv,save,zip,parseCSV,items,table,styleSheet,listenWhileMounted,useButtons,asPNG} from './labkit.mjs?v=e0e05098b7eaa4'
 import {unzipSync,strFromU8} from './vendor/research.mjs'
-import {sendTo,packageFigure} from './handoffs.mjs?v=2828c03623818f'
-import {runTemplate,closeR} from './r-runtime.mjs?v=2828c03623818f'
+import {sendTo,packageFigure} from './handoffs.mjs?v=e0e05098b7eaa4'
+import {runTemplate,closeR} from './r-runtime.mjs?v=e0e05098b7eaa4'
 const manifest={"GSE52778":{"sha":"853a22c09eb4fe4ec5a21777525d092b9b344f27f164538dd828d8c74ddac67e","size":643497},"GSE60450":{"sha":"cd8da7683043be1e485a08a27afa361ff7c0d42c3ac7f08438612f149a55b344","size":1065369},"GSE45827":{"sha":"0572dc10f9e3a84d8a2c16e72345767fc177f5609d05d53cc6e3eee671243626","size":15409320}}
 const codes=Object.keys(manifest)
 const assert=(ok,cn,en)=>{if(!ok)throw Error(t(cn,en))}
@@ -132,7 +132,7 @@ export async function runStudy(input){
  return {stats,elapsed,versions,script,log:r.text,data}
 }
 
-import {svgFrame,svgText as T,svgLine as L,palette} from './labkit.mjs?v=2828c03623818f'
+import {svgFrame,svgText as T,svgLine as L,palette} from './labkit.mjs?v=e0e05098b7eaa4'
 const sci=x=>x===0?'0':Math.abs(x)<.001?x.toExponential(2):Number(x.toPrecision(5)).toString()
 const label=id=>({
  GSE52778:[t('人气道平滑肌','Human airway smooth muscle'),t('供体内处理与对照','Treatment versus control within donor'),t('按供体校正，只含 4 组完整配对。不能据此推断其他条件或临床获益。','Four paired donors only. Effects cannot be generalised to other conditions or clinical benefit.')],

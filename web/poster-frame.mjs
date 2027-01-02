@@ -1,4 +1,4 @@
-import {t} from './labkit.mjs?v=2828c03623818f'
+import {t} from './labkit.mjs?v=e0e05098b7eaa4'
 // Map the current study to the measured panels of a private slide.
 // Decorative artwork is separate from all text, plots, links and author information.
 export function frameLayout(p,tools){

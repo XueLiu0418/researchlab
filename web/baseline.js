@@ -1,20 +1,21 @@
-import {t,h,select,field,save,zip,listenWhileMounted,useButtons} from './labkit.mjs?v=2828c03623818f'
-import {control as b,flag,artSection,artButtons,artPackage,optionsChanged,sources} from './analysis-plate.mjs?v=2828c03623818f'
-import {shell,warning,metrics,grid,gridOf,intake,picker,tick,section,input,no} from './cohort-ui.mjs?v=2828c03623818f'
-import {ok,tabFile,asData,fromText,sorted,absent,sourceCredit,displayField,toCSV} from './cohort-data.mjs?v=2828c03623818f'
-import {activeCohort} from './clinical-core.mjs?v=2828c03623818f'
-import {cleanCSV} from './fabric-engine.mjs?v=2828c03623818f'
-import {sample} from './harmonize-engine.mjs?v=2828c03623818f'
-import {receive,sendTo} from './handoffs.mjs?v=2828c03623818f'
-import {balancePlate,baselineRefs} from './cohort-fig.mjs?v=2828c03623818f'
-import {defaults,describe} from './table-one.mjs?v=2828c03623818f'
-import {tableWord,workbookFile,allSheets,tableFiles,matrix} from './table-files.mjs?v=2828c03623818f'
+import {t,h,select,field,save,zip,listenWhileMounted,useButtons} from './labkit.mjs?v=e0e05098b7eaa4'
+import {control as b,flag,artSection,artButtons,artPackage,optionsChanged,sources} from './analysis-plate.mjs?v=e0e05098b7eaa4'
+import {shell,warning,metrics,grid,gridOf,intake,picker,tick,section,input,no} from './cohort-ui.mjs?v=e0e05098b7eaa4'
+import {ok,tabFile,asData,fromText,sorted,absent,sourceCredit,displayField,toCSV} from './cohort-data.mjs?v=e0e05098b7eaa4'
+import {activeCohort} from './clinical-core.mjs?v=e0e05098b7eaa4'
+import {cleanCSV} from './fabric-engine.mjs?v=e0e05098b7eaa4'
+import {sample} from './harmonize-engine.mjs?v=e0e05098b7eaa4'
+import {receive,sendTo} from './handoffs.mjs?v=e0e05098b7eaa4'
+import {balancePlate,baselineRefs} from './cohort-fig.mjs?v=e0e05098b7eaa4'
+import {defaults,describe} from './table-one.mjs?v=e0e05098b7eaa4'
+import {tableWord,workbookFile,allSheets,tableFiles,matrix} from './table-files.mjs?v=e0e05098b7eaa4'
 let previous=null
 const blank=()=>t('无','None')
 function form(d,o){
  const choices=o.fields.map(f=>[f.key,f.key]),avail=o.fields.filter(f=>f.role!=='id'&&f.key!==o.id&&f.unique>1&&f.unique<=16).map(f=>[f.key,f.key])
  const numeric=o.fields.filter(f=>f.kind==='number'||f.role==='weight').map(f=>[f.key,f.key])
  const levels=o.filter?sorted(d.rows.map(a=>a[o.filter]).filter(v=>!absent(v)).map(String)).map(k=>[k,k]):[]
+ const idField=o.fields.find(f=>f.role==='id'&&f.observed!=null&&f.unique!=null&&(f.unique!==d.rows.length||f.observed!==d.rows.length))
  const grouped=!!o.group,allowTest=grouped&&o.design==='cohort'&&!o.weight&&o.mode!=='mi'
  return `<section class="lx-panel">
  <div class="lx-between">${section('02',t('表格设置','Table settings'))}<div class="lx-controls">${b('recipe',t('保存表格设置','Save settings'))}${b('restore',t('载入设置','Load settings'))}${b('reset',t('重置','Reset'))}</div></div>
@@ -25,6 +26,7 @@ function form(d,o){
  ${select('weight',t('权重列','Weights'),[['',t('不加权','Unweighted')],...numeric.filter(([k])=>k!==o.id&&k!==o.group)],o.weight,no(o.design==='rct'))}
  ${select('mode',t('数据版本','Data version'),[['observed',t('原始观测','Observed')],...d.mi?[['mi',t('多重插补描述','MI summaries')]]:[]],o.mode,no(!d.mi))}
  </div>
+ ${idField&&!o.id?`<p class="rs-record-note" role="status"><strong>${t('当前按记录统计','Counting records')}</strong>　${h(idField.key)}　${t('不同编号','Distinct IDs')} ${idField.unique} · ${t('重复的额外记录','Extra records')} ${idField.observed-idField.unique} · ${t('编号缺失','Missing IDs')} ${d.rows.length-idField.observed}<br>${t('未删除记录。若要报告人数，请先按研究方案选定每人的基线记录，再选择唯一编号。','All rows are retained. To report people, select one baseline record per participant as specified in your protocol and choose a unique ID.')}</p>`:''}
  <div class="ch-line">${flag('overall',t('显示总体列','Show overall'),!grouped||o.overall,no(!grouped))}${flag('missingAll',t('同时显示零缺失行','Show zero missing'),o.missing==='always')}${flag('smd',t('标准化差异与平衡图','SMD and balance plot'),grouped&&o.design!=='rct'&&o.smd,no(!grouped||o.design==='rct'))}${flag('tests',t('探索性 P 值','Exploratory P values'),allowTest&&o.tests,no(!allowTest))}</div>
  <p class="ch-note">${o.design==='rct'?t('随机试验按分配组列示，不对基线做显著性检验。','Show allocated groups without baseline significance tests.'):o.design==='matched'?t('请导入完成匹配后的样本。这里只评估平衡，不生成配对。','Import matched records to check balance. Matching is performed separately.'):t('按原始观测生成主表。加权、多重插补、匹配与验证队列的基线表不做独立样本检验。','Use observed data for the main table. Independent-sample tests are disabled for weighted, imputed, matched and validation tables.')}</p>
  <details id="bt-format"><summary>${t('标题、亚组、分母与小单元格隐藏','Title, subgroup, denominator and small cells')}</summary>
@@ -95,6 +97,7 @@ export async function mount(main,ctx){
    ${intake('baseline',d?.source,(activeCohort()?b('clinical',t('读取临床队列','Use clinical cohort')):'')+'<a href="#harmonize">'+t('多中心对齐与插补','Align and impute cohorts')+' →</a>')}
    ${book?select('sheet',t('工作表','Worksheet'),book.sheets.map(s=>[s,s]),book.sheet):''}
    ${d?`<div class="ch-note">${h(sourceCredit(d))}　·　${d.rows.length} × ${d.fields.length}　·　SHA-256 ${h(d.hash.slice(0,12))}</div>`:''}
+   ${d?.audit?`<div class="ch-line"><small>${t("原表","Source")} ${d.audit.sourceRows} × ${d.audit.sourceColumns} · ${t("排除列","Excluded")} ${d.audit.ignored} · ${t("公式缓存","Cached")} ${d.audit.cached} · ${t("异常转缺失","As missing")} ${d.audit.asMissing}</small>${b("auditFields",t("列名对照表 ↓","Field map ↓"))}</div>`:""}
    ${warning(error)}</section>`+
    (d?form(d,o)+warning(message):'')+
    (q?`<section class="lx-panel" data-bt-result>
@@ -169,12 +172,13 @@ export async function mount(main,ctx){
   clinical:()=>load(async()=>{const c=activeCohort();return [await fromText(c.text,c.name,Object.fromEntries(c.fields.map(f=>[f.key,f.role])))]}),
   reset:()=>{o=defaults(d);refresh()},means:()=>all('mean'),medians:()=>all('median'),none:()=>{o.fields.forEach(f=>f.selected=false);refresh()},
   up:el=>move(+el.dataset.i,+el.dataset.i-1),down:el=>move(+el.dataset.i,+el.dataset.i+1),
+  auditFields:()=>save('Table-1-fields.json',JSON.stringify(d.audit,null,2),'application/json'),
   recipe:()=>save('Table-1-settings.json',JSON.stringify({format:'ResearchLab.TableOne/1',hash:d.hash,settings:o},null,2),'application/json'),restore:()=>$('[data-recipe]').click(),
   word:()=>save('Table-1.docx',tableWord(q),'application/vnd.openxmlformats-officedocument.wordprocessingml.document'),
   excel:()=>save('Table-1.xlsx',workbookFile(allSheets(q)),'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'),
   csv:()=>save('Table-1.csv',cleanCSV(matrix(q)),'text/csv;charset=utf-8'),
   copy:async el=>{await navigator.clipboard.writeText(matrix(q).map(a=>a.map(x=>String(x).replace(/[\r\n\t]/g,' ').replace(/^(\s*[=+@-])/,"'$1")).join('\t')).join('\n'));el.textContent=t('已复制','Copied')},
-  bundle:()=>save('Table-1.zip',zip({...tableFiles(q),...(figure?artPackage(figure):{}),'audit.json':JSON.stringify({hash:d.hash,n:q.n,design:o.design,weighted:!!o.weight,mode:o.mode,threshold:o.threshold,suppression:o.mask,omitted:q.suppressed,undefinedPairs:q.problems},null,2)}),'application/zip')
+  bundle:()=>save('Table-1.zip',zip({...tableFiles(q),...(figure?artPackage(figure):{}),'audit.json':JSON.stringify({hash:d.hash,n:q.n,design:o.design,weighted:!!o.weight,mode:o.mode,threshold:o.threshold,suppression:o.mask,omitted:q.suppressed,undefinedPairs:q.problems,importAudit:d.audit},null,2)}),'application/zip')
  })
  listenWhileMounted(root,render);listenWhileMounted(root,plot,'lab-palette')
  render()

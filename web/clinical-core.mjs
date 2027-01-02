@@ -1,6 +1,6 @@
-import {t,h,n,sha,parseCSV,items,save,csv} from './labkit.mjs?v=2828c03623818f'
+import {t,h,n,sha,parseCSV,items,save,csv} from './labkit.mjs?v=e0e05098b7eaa4'
 import {Papa} from './vendor/research.mjs'
-import {sendTo} from './handoffs.mjs?v=2828c03623818f'
+import {sendTo} from './handoffs.mjs?v=e0e05098b7eaa4'
 
 export function cohorts(){return {
  peri:{file:'perioperative-simulation.csv',label:t('围术期队列 · 模拟','Surgical cohort · simulation'),count:'840',hint:t('低血压与术后肾损伤。中介、选择变量、术后信息已单独标记。','Hypotension and kidney injury. Mediators, selection variables and post-operative information are flagged.'),w:'hypotension',y:'aki',x:['age','sex','bmi','hypertension','diabetes','preop_ef','procedure','urgent'],cats:['procedure'],extra:{postop_lactate:'mediator',icu_selected:'collider',stay_days:'post',followup_days:'post',event:'post'}},
@@ -20,18 +20,19 @@ export const allKeys=(c,what)=>c.fields.filter(f=>f.role===what).map(f=>f.key)
 const riskName=k=>/^(?:(?:patient|subject|study|participant)[_ ]?)?(id|identifier|no|mrn|编号|住院号|病案号|患者编号|编码)$/i.test(k)
 const confidential=k=>/^(name|patient[_ ]?name|full[_ ]?name|email|phone|mobile|address|birthdate|dob|身份证号?|姓名|手机号码?|电话|家庭住址|出生日期|患者姓名|联系地址)$/i.test(k)
 export async function makeCohort(text,name,source='file'){
- check(text.length<=24*1024**2,'文件限 24 MB。','The size limit is 24 MB.')
+ check(text.length<=100*1024**2,'文件限 100 MB。','The size limit is 100 MB.')
  const rows=parseCSV(text)
- check(rows.length>=10&&rows.length<=60000,'请使用 10–60,000 行数据。','Provide 10–60,000 records.')
+ check(rows.length>=10&&rows.length<=250000,'请使用 10–250,000 行数据。','Provide 10–250,000 records.')
  const keys=Object.keys(rows[0]),demo=cohorts()[source]
- check(keys.length>=2&&keys.length<=200&&!keys.some(k=>!k||/[\r\n\u0000]|^(?:constructor|prototype|__proto__|toString|=|\+|@)/i.test(k)||k.length>105),'请使用 2–200 个合法且唯一的列名。','Use 2–200 valid, unique column names.')
+ check(keys.length>=2&&keys.length<=500&&keys.length*rows.length<=5000000&&!keys.some(k=>!k||/[\r\n\u0000]|^(?:constructor|prototype|__proto__|toString|=|\+|@)/i.test(k)||k.length>105),'请使用 2–500 个唯一的合法列名，并控制在 500 万格内。','Use 2–500 valid unique column names and at most 5 million cells.')
  check(!keys.some(confidential),'表头提示有直接身份信息，请先在原文件中去标识化。','A header suggests identifying data. De-identify the original file first.')
  const fields=keys.map(key=>{
-   const vals=rows.map(r=>r[key]).filter(v=>!missing(v)),uniques=Array.from(new Set(vals)).sort((a,b)=>a.localeCompare(b,'en',{numeric:true}))
+   const vals=rows.map(r=>r[key]).filter(v=>!missing(v)),uniques=Array.from(new Set(vals))
+   if(uniques.length<=40)uniques.sort((a,b)=>a.localeCompare(b,'en',{numeric:true}))
    const numeric=vals.length>0&&vals.every(isnum),count=vals.length,unique=uniques.length
    const role=demo?.y===key?'y':demo?.w===key?'w':demo?.id===key||riskName(key)?'id':demo?.extra?.[key]||((demo?.x==='all'||demo?.x?.includes(key))?'x':'ignore')
    const categorical=!numeric||!!demo?.cats?.includes(key)
-   return {key,role,numeric,categorical,unique,missing:rows.length-count,values:unique<=40?uniques:[],lo:numeric?Math.min(...vals.map(Number)):null,hi:numeric?Math.max(...vals.map(Number)):null}
+   return {key,role,numeric,categorical,unique,missing:rows.length-count,values:unique<=40?uniques:[],lo:numeric?vals.reduce((u,z)=>Math.min(u,+z),Infinity):null,hi:numeric?vals.reduce((u,z)=>Math.max(u,+z),-Infinity):null}
  })
  const hash=await sha(text)
  return {fields,rows,name,source,hash,text,question:'',timeZero:'',ack:!!demo,revision:0}
@@ -43,8 +44,9 @@ export async function example(key){
  return makeCohort(await resp.text(),s.file,key)
 }
 export async function readFile(f){
- check(f&&/\.(csv|tsv|txt)$/i.test(f.name)&&f.size<24*1024**2,'共享队列支持 UTF-8 CSV、TSV、TXT，最大 24 MB。XLSX 可直接从多模型比较导入。','Shared cohorts accept UTF-8 CSV, TSV or TXT under 24 MB. Use model comparison to import XLSX.')
- return makeCohort(new TextDecoder('utf-8',{fatal:true}).decode(await f.arrayBuffer()),f.name)
+ const {openTable}=await import('./sheet-in.mjs?v=e0e05098b7eaa4')
+ const {text,label,audit}=await openTable(f)
+ return {...await makeCohort(text,label+'.csv'),audit}
 }
 let active=null
 export function activeCohort(){return active}
@@ -111,8 +113,9 @@ export function raiseTransfer(c,key,ctx){
  }
  if(['stack','deep','tuning','moe','fit'].includes(key)){
    const p=predictInput(c)
-   check(globalThis.BroadcastChannel,'当前浏览器不支持跨标签页共享，可下载队列后手动导入。','Use manual CSV import on browsers without BroadcastChannel.')
-   check(c.rows.length<=6000&&p.file.size<=6*1024**2,'此训练页限 6,000 行和 6 MB，可使用多模型比较。','This page accepts 6,000 rows up to 6 MB. Use model comparison for larger cohorts.')
+   check(c.rows.length<=100000&&p.file.size<=100*1024**2,'单次建模最多 10 万行，文件限 100 MB。','Training accepts up to 100,000 records and 100 MB.')
+   if(globalThis.FullResearch?.openStudio)return globalThis.FullResearch.openStudio({key,sample:{csv:p.csv,y:p.y,id:p.id,cats:p.cats}})
+   check(globalThis.BroadcastChannel,'请导出已核对的表格，在计算器中重新导入。','Export the reviewed table and import it in the calculator.')
    const token=crypto.randomUUID().replaceAll('-',''),ch=new BroadcastChannel('rl-clinic-'+token)
    const where=new URL('./clinical/',import.meta.url)
    where.searchParams.set('new',key==='tuning'?'fit':key)

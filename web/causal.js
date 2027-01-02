@@ -1,17 +1,17 @@
-import {snapshot,panelTransfers} from './publishing-reading.mjs?v=2828c03623818f'
-import {causalReading} from './clinical-reading.mjs?v=2828c03623818f'
-import {chartStyle,chartView,artExtras,chartActions,chartMeta,keepArt,figFlag} from './clinical-art-controls.mjs?v=2828c03623818f'
-import {h,t,n,table,select,items,styleSheet,listenWhileMounted,useButtons,save,asPNG,sha} from './labkit.mjs?v=2828c03623818f'
-import {receive,sendTo,packageFigure} from './handoffs.mjs?v=2828c03623818f'
-import {cohorts,activeCohort,setCohort,example,readFile,roleKey,dictionaryPanel,dictChange,changeRole,dictionary,check} from './clinical-core.mjs?v=2828c03623818f'
-import {initial,methodInfo,methodTags,references,parameters,protocolPanel,validateProtocol,targetName} from './causal-protocol.mjs?v=2828c03623818f'
-import {prepare} from './causal-data.mjs?v=2828c03623818f'
-import {compute} from './causal-analysis.mjs?v=2828c03623818f'
-import {figures,estimate,targets,effectTerm} from './causal-figures.mjs?v=2828c03623818f'
-import {flow,summaryText,evidence,featureInfo,outcome} from './causal-report.mjs?v=2828c03623818f'
-import {supportReview} from './causal-report.mjs?v=2828c03623818f'
+import {snapshot,panelTransfers} from './publishing-reading.mjs?v=e0e05098b7eaa4'
+import {causalReading} from './clinical-reading.mjs?v=e0e05098b7eaa4'
+import {chartStyle,chartView,artExtras,chartActions,chartMeta,keepArt,figFlag} from './clinical-art-controls.mjs?v=e0e05098b7eaa4'
+import {h,t,n,table,select,items,styleSheet,listenWhileMounted,useButtons,save,asPNG,sha} from './labkit.mjs?v=e0e05098b7eaa4'
+import {receive,sendTo,packageFigure} from './handoffs.mjs?v=e0e05098b7eaa4'
+import {cohorts,activeCohort,setCohort,example,readFile,roleKey,dictionaryPanel,dictChange,changeRole,dictionary,check} from './clinical-core.mjs?v=e0e05098b7eaa4'
+import {initial,methodInfo,methodTags,references,parameters,protocolPanel,validateProtocol,targetName} from './causal-protocol.mjs?v=e0e05098b7eaa4'
+import {prepare} from './causal-data.mjs?v=e0e05098b7eaa4'
+import {compute} from './causal-analysis.mjs?v=e0e05098b7eaa4'
+import {figures,estimate,targets,effectTerm} from './causal-figures.mjs?v=e0e05098b7eaa4'
+import {flow,summaryText,evidence,featureInfo,outcome} from './causal-report.mjs?v=e0e05098b7eaa4'
+import {supportReview} from './causal-report.mjs?v=e0e05098b7eaa4'
 const saved=new Map()
-import * as cohortStore from './clinical-core.mjs?v=2828c03623818f'
+import * as cohortStore from './clinical-core.mjs?v=e0e05098b7eaa4'
 cohortStore.watchCohort?.(saved)
 const demoSources=['nhefs','rct','follow','seq','peri']
 export async function mount(main,ctx,key='causal'){
@@ -39,7 +39,7 @@ export async function mount(main,ctx,key='causal'){
  const header=()=>{
     const [title,sub,badge]=methodInfo()[key]
     return `<div class="ce-nav"><a href="#clinic">← ${t('临床研究','Clinical studies')}</a><div>${Object.entries(methodTags()).map(([k,s])=>`<a href="#${k}" ${key===k?'aria-current="page"':''}>${s}</a>`).join('')}</div></div>
-    <div class="lx-head"><div><div class="lx-kicker">${badge}</div><h1>${title}</h1><p>${sub}</p></div><div class="lx-controls">${btn('demo',t('运行示例','Run example'),false)}${btn('import',t('导入数据','Import data')+' ↑',true)}<input hidden type="file" accept=".csv,.tsv,.txt" id="ce-open"/></div></div>
+    <div class="lx-head"><div><div class="lx-kicker">${badge}</div><h1>${title}</h1><p>${sub}</p></div><div class="lx-controls">${btn('demo',t('运行示例','Run example'),false)}${btn('import',t('导入数据','Import data')+' ↑',true)}<input hidden type="file" accept=".csv,.tsv,.txt,.xlsx" id="ce-open"/></div></div>
     <div class="lx-stepbar">${labs().map((s,i)=>btn('stage',`<b>0${i+1}</b> ${s}`,false,`data-k="${i}" ${step===i?'aria-current="step"':''} ${i===3&&!r?'disabled':''}`)).join('')}</div>
     ${notice?`<div role="status" class="lx-warning">${h(notice)}</div>`:''}`
  }

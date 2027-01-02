@@ -1,4 +1,4 @@
-import {t,parseCSV,h} from './labkit.mjs?v=2828c03623818f'
+import {t,parseCSV,h} from './labkit.mjs?v=e0e05098b7eaa4'
 const unique=x=>[...new Set(x)],isNumber=v=>typeof v==='number'?Number.isFinite(v):/^[+-]?(?:\d+\.?\d*|\.\d+)(?:[Ee][+-]?\d+)?$/.test(v)&&Number.isFinite(+v)
 const insist=(yes,zh,en)=>{if(!yes)throw Error(t(zh,en))}
 const checkId=(s,name)=>{insist(s&&s.length<=220&&!/[\u0000-\u001f\u007f]/.test(s),name+' 中存在空白、控制字符或过长的编号',name+' contains blank, long or invalid IDs')}

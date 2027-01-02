@@ -1,10 +1,10 @@
 // Refit on normalized protein phenotypes, with the same complete cases in both fits.
 // Project outcome and exposure off an orthonormal basis for the remaining covariates.
-import {need,number,blank,mean,sd,uniq} from './bio-parse.mjs?v=2828c03623818f'
+import {need,number,blank,mean,sd,uniq} from './bio-parse.mjs?v=e0e05098b7eaa4'
 import {jStat} from './vendor/research.mjs'
-import {quantile} from './bio-roc.mjs?v=2828c03623818f'
-import {sha} from './labkit.mjs?v=2828c03623818f'
-import {tissues,apiURL,sourceFiles} from './gt-core.mjs?v=2828c03623818f'
+import {quantile} from './bio-roc.mjs?v=e0e05098b7eaa4'
+import {sha} from './labkit.mjs?v=e0e05098b7eaa4'
+import {tissues,apiURL,sourceFiles} from './gt-core.mjs?v=e0e05098b7eaa4'
 const binaryMean=x=>x.reduce((a,b)=>a+b,0)/x.length
 const sumsq=x=>{let a=0;for(let i=0;i<x.length;i++)a+=x[i]*x[i];return a}
 function residual(x,space){

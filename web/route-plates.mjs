@@ -1,8 +1,8 @@
 // Geometry comes from the numbered Word, Visio and legacy Visio sheets.
 // Text and visual style are separate; neither can change a connector endpoint.
-import {h,t} from './labkit.mjs?v=2828c03623818f'
+import {h,t} from './labkit.mjs?v=e0e05098b7eaa4'
 import {unzipSync,strFromU8} from './vendor/research.mjs'
-import {studies} from './roadmap-plan.mjs?v=2828c03623818f'
+import {studies} from './roadmap-plan.mjs?v=e0e05098b7eaa4'
 
 let atlas
 export function loadPlates(){
