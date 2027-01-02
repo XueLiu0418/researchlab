@@ -1,5 +1,5 @@
-import {t,h,save,select,field,styleSheet,listenWhileMounted} from './labkit.mjs?v=e0e05098b7eaa4'
-import {label,checkset,answered,amend,journal,protocols,auditFile,loadAudit,current} from './protocol-store.mjs?v=e0e05098b7eaa4'
+import {t,h,save,select,field,styleSheet,listenWhileMounted} from './labkit.mjs?v=e268544052fa96'
+import {label,checkset,answered,amend,journal,protocols,auditFile,loadAudit,current} from './protocol-store.mjs?v=e268544052fa96'
 const button=(key,name,primary=false,attrs='')=>`<button type="button" class="lx-button ${primary?'lx-primary':''}" data-pc="${key}" ${attrs}>${h(name)}</button>`
 const refs=(doc,ids)=>ids.map(k=>doc.references[k]).map(v=>`<a target="_blank" rel="noopener noreferrer" href="${h(v[1])}">${h(v[0])} ↗</a>`).join('')
 const linkFor=k=>k==='models'?'#models/validate':['clinical','survival','advanced','stats','rna'].includes(k)?'#open/'+k:'#'+k
@@ -41,7 +41,7 @@ export async function showChecklist(el,firstKey,context=false){
  }
  const title=k=>label(k,t)
  function optionsList(){
-    const list=keys.filter(k=>!query||[k,...doc.names[k],...doc.catalog[k].refs.map(x=>doc.references[x][0])].join(' ').toLowerCase().includes(query))
+    const list=keys.filter(k=>k!=='tabpfn'||key==='tabpfn'||!!query).filter(k=>!query||[k,...doc.names[k],...doc.catalog[k].refs.map(x=>doc.references[x][0])].join(' ').toLowerCase().includes(query))
     return list.map(k=>`<button type="button" data-pc="choose" data-select="${k}" aria-pressed="${k===key}"><span>${h(title(k))}</span><small>${doc.catalog[k].items.length}</small></button>`).join('')||tip(t('没有匹配的方法。','No matching modules.'))
  }
  function tasks(){

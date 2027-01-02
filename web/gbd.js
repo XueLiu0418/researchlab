@@ -1,6 +1,6 @@
-import {receive} from './handoffs.mjs?v=e0e05098b7eaa4'
-import {prepareTableFile,tableAudits} from './sheet-in.mjs?v=e0e05098b7eaa4'
-import {researchPlots} from './plot-reading.mjs?v=e0e05098b7eaa4'
+import {receive} from './handoffs.mjs?v=e268544052fa96'
+import {prepareTableFile,tableAudits} from './sheet-in.mjs?v=e268544052fa96'
+import {researchPlots} from './plot-reading.mjs?v=e268544052fa96'
 // GBD Results Tool long-form explorer. All processing is local.
 const dims={measure:'指标', metric:'度量', cause:'病因', age:'年龄组', sex:'性别', rei:'风险因素'};
 const palette=['#3e53c4','#148479','#d56b3b','#8d56bb','#b59024','#247baf','#b63d69','#536876'];
@@ -18,9 +18,9 @@ function save(name,body){
 }
 export async function mount(main,ctx){
   const {api,work,warn,e,ic,analyze}=ctx;
-  if(!document.querySelector('link[href*="/gbd.css?v=e0e05098b7eaa4"]')){
+  if(!document.querySelector('link[href*="/gbd.css?v=e268544052fa96"]')){
     const css=document.createElement('link');
-    css.href='/researchlab/web/gbd.css?v=e0e05098b7eaa4';css.rel='stylesheet';document.head.append(css);
+    css.href='/researchlab/web/gbd.css?v=e268544052fa96';css.rel='stylesheet';document.head.append(css);
   }
   main.innerHTML=`<div class="gbd">
     <div class="gb-nav"><a href="#home">${ic('left')} 分析工作台</a><a target="_blank" rel="noopener noreferrer" href="https://data.worldbank.org/indicator/SH.DYN.MORT">World Bank · WDI ${ic('diag')}</a></div>
@@ -78,12 +78,12 @@ export async function mount(main,ctx){
   }
   bind('demo',()=>load());
   bind('research',async()=>{
-    if(state){const mod=await import('/researchlab/web/gbdpub.js?v=e0e05098b7eaa4');mod.fromGBD({token:state.token,filters:state.filters,locations:state.locations,start:state.start,end:state.end})}
+    if(state){const mod=await import('/researchlab/web/gbdpub.js?v=e268544052fa96');mod.fromGBD({token:state.token,filters:state.filters,locations:state.locations,start:state.start,end:state.end})}
     ctx.go('gbdpub');
   });
   bind('map',async()=>{
     if(!state)return ctx.go('burden');
-    const mod=await import('/researchlab/web/burden.js?v=e0e05098b7eaa4');
+    const mod=await import('/researchlab/web/burden.js?v=e268544052fa96');
     mod.fromGBD({token:state.token,...state.filters,start:state.start,end:state.end});
     ctx.go('burden');
   });

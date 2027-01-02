@@ -1,7 +1,7 @@
 // Shared in-memory exchange. Row identity is local to a source; fields retain provenance.
-import {t,sha} from './labkit.mjs?v=e0e05098b7eaa4'
-import {sourceTable,cleanCSV} from './fabric-engine.mjs?v=e0e05098b7eaa4'
-import {openTable} from './sheet-in.mjs?v=e0e05098b7eaa4'
+import {t,sha} from './labkit.mjs?v=e268544052fa96'
+import {sourceTable,cleanCSV} from './fabric-engine.mjs?v=e268544052fa96'
+import {openTable} from './sheet-in.mjs?v=e268544052fa96'
 import {Papa,unzipSync,strFromU8} from './vendor/research.mjs'
 export const ok=(x,cn,en)=>{if(!x)throw Error(t(cn,en))}
 export const absent=v=>v==null||/^(?:|na|n\/a|nan|null|\?|\.|#n\/a)$/i.test(String(v).trim())

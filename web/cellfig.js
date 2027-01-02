@@ -1,13 +1,13 @@
-import {h,t,table,zip,save,select,field,styleSheet,listenWhileMounted,useButtons,area} from './labkit.mjs?v=e0e05098b7eaa4'
-import {control as b,flag,artButtons,optionsChanged,hint} from './analysis-plate.mjs?v=e0e05098b7eaa4'
-import {chartStyle,chartView,artExtras} from './clinical-art-controls.mjs?v=e0e05098b7eaa4'
-import {figureGuide} from './figure-reading.mjs?v=e0e05098b7eaa4'
-import {openTable} from './sheet-in.mjs?v=e0e05098b7eaa4'
-import {receive,sendTo,packageFigure} from './handoffs.mjs?v=e0e05098b7eaa4'
-import {toCSV,need} from './bio-parse.mjs?v=e0e05098b7eaa4'
-import {keys,title,isDistribution,isDensity,sample,parseCF,defaultCF,computeCF} from './cf-stats.mjs?v=e0e05098b7eaa4'
-import {cellFigure} from './cf-art.mjs?v=e0e05098b7eaa4'
-import {original,cfSample,ref,cfURL,cfKeys,importLocal,sourceCode} from './cf-adapter.mjs?v=e0e05098b7eaa4'
+import {h,t,table,zip,save,select,field,styleSheet,listenWhileMounted,useButtons,area} from './labkit.mjs?v=e268544052fa96'
+import {control as b,flag,artButtons,optionsChanged,hint} from './analysis-plate.mjs?v=e268544052fa96'
+import {chartStyle,chartView,artExtras} from './clinical-art-controls.mjs?v=e268544052fa96'
+import {figureGuide} from './figure-reading.mjs?v=e268544052fa96'
+import {openTable} from './sheet-in.mjs?v=e268544052fa96'
+import {receive,sendTo,packageFigure} from './handoffs.mjs?v=e268544052fa96'
+import {toCSV,need} from './bio-parse.mjs?v=e268544052fa96'
+import {keys,title,isDistribution,isDensity,sample,parseCF,defaultCF,computeCF} from './cf-stats.mjs?v=e268544052fa96'
+import {cellFigure} from './cf-art.mjs?v=e268544052fa96'
+import {original,cfSample,ref,cfURL,cfKeys,importLocal,sourceCode} from './cf-adapter.mjs?v=e268544052fa96'
 const sessions=new Map(),ui=(x,tags='')=>`<div class="lx-controls ${tags}">${x}</div>`
 const initial=q=>[/横向|horizontal/,/误差折线|折线|lines? plot/,/散点|scatter/,/箱线|boxplot/,/半小提琴|half/,/小提琴|violin/,/山脊|ridge/,/直方|histogram/,/热图|heatmap/].map((re,i)=>re.test(q?.toLowerCase())?['horizontal','lines','scatter','box','half','violin','ridge','hist','heat'][i]:'').find(Boolean)||'bar'
 const schema=(k)=>({
@@ -170,7 +170,7 @@ export async function mount(main,ctx){
   archive:()=>{const p=guard();save(base()+'.zip',zip({'plot.svg':p.svg,'data.csv':toCSV([d.cols,...d.rows]),'statistics.csv':toCSV(s.model.table),'reading.txt':p.text,'project.figure.json':proj(),'SOURCES.txt':p.refs.map(a=>a.join(' · ')).join('\n')}),'application/zip')},
   gif:()=>ctx.work(t('编码 GIF','Encoding GIF'),async()=>{
      const f=guard(),path=base()
-     const {makeGIF}=await import('./cf-gif.mjs?v=e0e05098b7eaa4')
+     const {makeGIF}=await import('./cf-gif.mjs?v=e268544052fa96')
      save(path+'.gif',await makeGIF(f),'image/gif')
   }),
   pluginFile:()=>fieldOf('plugin').click(),original:runPlugin,
@@ -181,7 +181,7 @@ export async function mount(main,ctx){
   defaultColors:()=>{guard();Object.assign(s.v,{primary:'',secondary:'',tone:'auto'});v={...s.v};fig=cellFigure(s);figure()}
  })
  async function renderRaw(format){
-   const {renderFile}=await import('./figure-layout.mjs?v=e0e05098b7eaa4')
+   const {renderFile}=await import('./figure-layout.mjs?v=e268544052fa96')
    const w=183,height=w*upstream.vb[3]/upstream.vb[2]
    const a=await renderFile({svg:upstream.svg,physical:{width_mm:w,height_mm:height,dpi:600,pixels:[Math.round(w*600/25.4)]}},format)
    save(nameRaw()+'.'+format,a)

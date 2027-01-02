@@ -1,8 +1,8 @@
 import {jStat} from './vendor/research.mjs'
-import {range,number,need,uniq,grid,guess,blank,mean,sd,extent,distinct,total,index} from './bio-parse.mjs?v=e0e05098b7eaa4'
-import {quantile} from './bio-roc.mjs?v=e0e05098b7eaa4'
-import {t} from './labkit.mjs?v=e0e05098b7eaa4'
-import {publicData} from './cf-public.mjs?v=e0e05098b7eaa4'
+import {range,number,need,uniq,grid,guess,blank,mean,sd,extent,distinct,total,index} from './bio-parse.mjs?v=e268544052fa96'
+import {quantile} from './bio-roc.mjs?v=e268544052fa96'
+import {t} from './labkit.mjs?v=e268544052fa96'
+import {publicData} from './cf-public.mjs?v=e268544052fa96'
 export const captions={
  bar:['柱图与原始点','Bars and observations'],horizontal:['横向区间条形图','Horizontal intervals'],lines:['折线与误差线','Lines with intervals'],scatter:['分组散点回归','Grouped scatter'],
  box:['分组箱线图','Box and whiskers'],violin:['小提琴与散点','Violin and dots'],hist:['频数直方图','Histogram'],heat:['数值热图','Numeric heatmap'],half:['纵向半小提琴','Vertical half violin'],ridge:['分群山脊图','Grouped ridgelines']}

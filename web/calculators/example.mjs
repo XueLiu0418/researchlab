@@ -1,4 +1,4 @@
-import {demo,downloadStudy,buildLink} from './samples.mjs?v=e0e05098b7eaa4'
+import {demo,downloadStudy,buildLink} from './samples.mjs?v=e268544052fa96'
 const $=key=>document.getElementById(key),url=new URL(location.href),root=$('calculator')
 let en=url.searchParams.get('lang')==='en',view=url.searchParams.get('view')||'compact',model,calculator
 const baseView=url.searchParams.get('origin')||view

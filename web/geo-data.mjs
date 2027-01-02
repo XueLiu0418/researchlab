@@ -1,5 +1,5 @@
-import {t,h,sha,csv,parseCSV,utf8} from './labkit.mjs?v=e0e05098b7eaa4'
-import {sendTo} from './handoffs.mjs?v=e0e05098b7eaa4'
+import {t,h,sha,csv,parseCSV,utf8} from './labkit.mjs?v=e268544052fa96'
+import {sendTo} from './handoffs.mjs?v=e268544052fa96'
 
 const path=name=>new URL('./samples/'+name,import.meta.url)
 export const seriesURL=code=>'https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc='+encodeURIComponent(code)
@@ -105,7 +105,7 @@ function info(cache){
 export async function example(code,region){
  const meta=await catalog()
  if(code==='GSE60450'||code==='GSE45827'){
-   const {getPreview}=await import('./geo-compare.mjs?v=e0e05098b7eaa4')
+   const {getPreview}=await import('./geo-compare.mjs?v=e268544052fa96')
    const d=await getPreview(code)
    if(code==='GSE45827'){
      d.map=await js(meta.platforms.GPL570)

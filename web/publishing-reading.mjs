@@ -1,7 +1,7 @@
 // Figure-bound text travels with its own asset across composition, reordering
 // and project restores. It is never derived from another panel or raw pixels.
-import {t} from './labkit.mjs?v=e0e05098b7eaa4'
-import {figureGuide,readNote,readingFile} from './figure-reading.mjs?v=e0e05098b7eaa4'
+import {t} from './labkit.mjs?v=e268544052fa96'
+import {figureGuide,readNote,readingFile} from './figure-reading.mjs?v=e268544052fa96'
 const clean=(x,max=2600)=>typeof x==='string'?(x.length>max?x.slice(0,max-1).replace(/[\uD800-\uDBFF]$/,'')+'…':x).trim():''
 export function safeReading(a){
  if(!a||typeof a!=='object'||Array.isArray(a))return null
@@ -98,7 +98,7 @@ export function describeBoard(p,plate){
    p.panels.map((a,i)=>[i+1,a.label||a.name,a.source||'—']))
 }
 
-import {packageFigure} from './handoffs.mjs?v=e0e05098b7eaa4'
+import {packageFigure} from './handoffs.mjs?v=e268544052fa96'
 export function panelTransfers(fig,asGuide,source){
  const tpl=document.createElement('template')
  tpl.innerHTML=asGuide(fig)

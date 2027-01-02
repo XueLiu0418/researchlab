@@ -1,8 +1,8 @@
-import {t} from './labkit.mjs?v=e0e05098b7eaa4'
-import {moduleLabels} from './module-labels.mjs?v=e0e05098b7eaa4'
-import {methodIndex} from './method-index.mjs?v=e0e05098b7eaa4'
-import {bank} from './validation-core.mjs?v=e0e05098b7eaa4'
-import {calibrationReading,distributionReading} from './view-readings.mjs?v=e0e05098b7eaa4'
+import {t} from './labkit.mjs?v=e268544052fa96'
+import {moduleLabels} from './module-labels.mjs?v=e268544052fa96'
+import {methodIndex} from './method-index.mjs?v=e268544052fa96'
+import {bank} from './validation-core.mjs?v=e268544052fa96'
+import {calibrationReading,distributionReading} from './view-readings.mjs?v=e268544052fa96'
 const families={"logistic":"Logistic 回归","l1":"L1 Logistic 回归","elastic":"弹性网 Logistic 回归","mle":"无惩罚 Logistic 回归","probit":"Probit 回归","cloglog":"互补双对数回归","lda":"收缩线性判别分析","qda":"正则二次判别分析","gaussian":"高斯朴素贝叶斯","cart":"CART 决策树","forest":"随机森林","extra":"极端随机树","boost":"梯度提升树","ada":"AdaBoost","mlp":"多层感知机","xgb":"XGBoost","lgbm":"LightGBM","cat":"CatBoost"};
 const catalog=[
  ['nomogram','列线图与网页计算器','Nomogram · SVG · PNG · HTML · Cloudflare Pages','公开模型、回归系数、自主拟合与独立网页部署'],
@@ -32,7 +32,7 @@ const catalog=[
 ];
 for(const [key,[methods,zh,en]] of Object.entries(methodIndex)){
   const label=moduleLabels[key]
-  if(label)catalog.push([key==='models'?'models/validate':key,label[0],methods,zh,[label[1],en]])
+  if(label)catalog.push([key==='models'?'models/validate':key==='tabpfn'?'models/tabpfn':key,label[0],methods,zh,[label[1],en]])
 }
 const fmt=x=>Number.isFinite(x)?x.toFixed(3):'—';
 const pct=x=>Number.isFinite(x)?(x*100).toFixed(1)+'%':'—';
@@ -58,16 +58,30 @@ export async function mount(main,ctx){
  const {models,datasets}=data;
  let pick=models[0].id,mode='models',ticket=0;
  root.innerHTML=`<div class="bar"><a href="#home">${ic('left')} 返回工作台</a><a href="#trained">我的训练记录 ${ic('right')}</a></div>
-  <div class="pagehead"><h1>模型库</h1><p>使用公开数据预训练的模型可以直接推断。算法目录提供从头训练和研究分析入口。</p></div>
-  <div class="rgHeader"><div class="rgTabs"><a class="btn" href="#models/validate">${t('独立队列验证','Validate models')} ↗</a><button id="rgModels" aria-pressed="true">预训练模型 <b>${models.length}</b></button>
+  <div class="pagehead"><h1>模型库</h1><p>${models.length} ${t('个队列模型可直接推断。TabPFN 使用当前开发集作上下文，再到留出集上评估。','cohort models support direct scoring. TabPFN conditions on your development data for holdout evaluation.')}</p></div>
+  <div class="rgHeader"><div class="rgTabs"><a class="btn" href="#models/validate">${t('独立队列验证','Validate models')} ↗</a><button id="rgModels" aria-pressed="true">预训练模型 <b>${models.length+1}</b></button>
   <button id="rgCatalog" aria-pressed="false">${t('方法与工具','Methods and tools')} <b>${catalog.length}</b></button></div>
   <input type="search" id="rgFind" aria-label="搜索模型与算法" placeholder="搜索任务、算法或数据集"></div>
   <div id="rgFilters"><button data-group="" aria-pressed="true">全部</button>${Object.entries(datasets).map(([k,d])=>`<button data-group="${k}" aria-pressed="false">${e(d.title)}</button>`).join('')}</div>
   <div id="rgContent"><aside class="box" id="rgMenu"></aside><div id="rgDetail"></div></div><div id="rgTools" hidden></div>`;
  let filter='';
  function selectModel(id,user=false){
-  if(pick===id&&$('Detail').children.length)return;
+  if(pick===id&&$('Detail').children.length){
+    all('#rgMenu button').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.id===id)))
+    return
+  }
   ticket++;pick=id;
+  if(id==='tabpfn'){
+   all('#rgMenu button').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.id===id)))
+   $('Detail').innerHTML=`<section class="box" translate="no">
+   <div class="rgRow"><small class="rgKicker">${t('表格基础模型','Tabular foundation model')}　/　v2</small><a target="_blank" rel="noopener" href="https://huggingface.co/Prior-Labs/TabPFN-v2-clf">${t('模型卡','Model card')} ↗</a></div>
+   <h2>TabPFN v2</h2><p>${t('选择二分类结局，用开发样本提供上下文。比较 TabPFN 与 Logistic 回归在同一批留出记录上的表现。','Select a binary outcome and provide labeled development examples. Compare TabPFN and logistic regression on the same holdout.')}</p>
+   ${summary([[t('开发记录上限','Max. development rows'),'4,096'],[t('有标签记录上限','Max. labeled rows'),'5,200'],[t('最多特征','Max. predictors'),'64'],[t('上下文向量上限','Max. tokens'),'32,000']])}
+   <p>${t('可按患者编号分组或留出整个中心，输出区分度、校准、决策曲线和配对置信区间。模型在此设备运行，单例推理需要与任务匹配的开发集。','Split by participant or hold out an entire site. Review discrimination, calibration, decision curves and paired confidence intervals. Inference runs on this device and needs labeled development data.')}</p>
+   <div class="rgRow"><a class="btn main" href="#models/tabpfn">${t('选择队列并评估','Evaluate on a cohort')} →</a><small>Built with PriorLabs-TabPFN</small></div></section>`
+   if(user&&window.innerWidth<800)$('Detail').scrollIntoView({block:'start'})
+   return
+  }
   const m=models.find(t=>t.id===id),d=datasets[m.dataset],link='/api/registry/download/'+id+'/';
   all('#rgMenu button').forEach(t=>t.setAttribute('aria-pressed',String(t.dataset.id===id)));
   $('Detail').innerHTML=`<section class="box"><div class="rgRow"><small class="rgKicker">${e(d.dataset)}　/　v${e(data.version)}</small><a download href="${link}card.json">${ic('down')} 模型卡</a></div>
@@ -149,8 +163,10 @@ export async function mount(main,ctx){
    const d=datasets[m.dataset];
    return (!filter||m.dataset===filter)&&matching([m.id,d.title,d.dataset,d.purpose,families[m.algorithm],...d.features.map(f=>f.name)].join(' '),query);
   });
-  $('Menu').innerHTML=hits.map(m=>`<button data-id="${m.id}" aria-pressed="${String(pick===m.id)}"><span><small>${e(datasets[m.dataset].dataset)}</small><strong>${e(families[m.algorithm])}</strong></span><span>${fmt(m.metrics.auc)}<small>AUROC</small></span></button>`).join('')||empty;
+  const prior=!filter&&matching('tabpfn v2 tab pfn 表格基础模型 prior labs foundation classifier 表格基座',query)
+  $('Menu').innerHTML=(prior?`<button data-id="tabpfn" aria-pressed="${pick==='tabpfn'}"><span><small>${t('表格基础模型','Tabular foundation model')}</small><strong>TabPFN v2</strong></span><span>${ic('right')}</span></button>`:'')+hits.map(m=>`<button data-id="${m.id}" aria-pressed="${String(pick===m.id)}"><span><small>${e(datasets[m.dataset].dataset)}</small><strong>${e(families[m.algorithm])}</strong></span><span>${fmt(m.metrics.auc)}<small>AUROC</small></span></button>`).join('')||empty;
   all('#rgMenu button').forEach(t=>t.onclick=()=>selectModel(t.dataset.id,true));
+  if(prior&&(!hits.length||pick==='tabpfn')){selectModel('tabpfn');return}
   if(!hits.length){ticket++;$('Detail').replaceChildren();return}
   selectModel(hits.find(m=>m.id===pick)?.id||hits[0].id);
  }

@@ -1,9 +1,9 @@
-import {english,t,h,items,sha,slug,styleSheet,save,useButtons,listenWhileMounted} from './labkit.mjs?v=e0e05098b7eaa4'
-import {sendTo,packageFigure} from './handoffs.mjs?v=e0e05098b7eaa4'
-import {buildStudy,example,studies} from './roadmap-plan.mjs?v=e0e05098b7eaa4'
-import {manuscript} from './manuscript-reader.mjs?v=e0e05098b7eaa4'
-import {loadPanel} from './figure-files.mjs?v=e0e05098b7eaa4'
-import {baseStyle,loadPlates,plateScene,draftFor,plateSvg,plateUrl,familyOf,plateGroup,plateKey,getName,thumbnail,levelLabel,rankPlates} from './route-plates.mjs?v=e0e05098b7eaa4'
+import {english,t,h,items,sha,slug,styleSheet,save,useButtons,listenWhileMounted} from './labkit.mjs?v=e268544052fa96'
+import {sendTo,packageFigure} from './handoffs.mjs?v=e268544052fa96'
+import {buildStudy,example,studies} from './roadmap-plan.mjs?v=e268544052fa96'
+import {manuscript} from './manuscript-reader.mjs?v=e268544052fa96'
+import {loadPanel} from './figure-files.mjs?v=e268544052fa96'
+import {baseStyle,loadPlates,plateScene,draftFor,plateSvg,plateUrl,familyOf,plateGroup,plateKey,getName,thumbnail,levelLabel,rankPlates} from './route-plates.mjs?v=e268544052fa96'
 
 let memory
 const lang=()=>english()?'en':'zh'
@@ -94,11 +94,11 @@ export async function mountOriginals(main,ctx,incoming){
   if(file.size>60*1024*1024)throw Error(t('文件超过 60 MB。','File exceeds 60 MB.'))
   const bytes=new Uint8Array(await file.arrayBuffer())
   if(/\.zip$/i.test(file.name)){
-   const {restorePlateBundle}=await import('./route-office.mjs?v=e0e05098b7eaa4')
+   const {restorePlateBundle}=await import('./route-office.mjs?v=e268544052fa96')
    const data=await restorePlateBundle(bytes,plates)
    if(data){setStudy(data);updateUrl();return}
   }
-  const {restoreBundle}=await import('./roadmap-export.mjs?v=e0e05098b7eaa4')
+  const {restoreBundle}=await import('./roadmap-export.mjs?v=e268544052fa96')
   const study=await restoreBundle(bytes)
   setStudy({study})
  }
@@ -311,7 +311,7 @@ export async function mountOriginals(main,ctx,incoming){
  }
  async function exportFile(kind){
   const file=plate().id+'-'+(slug(state.study.title)||'ResearchLab')+(state.empty?'-blank':'')
-  const {officeVisio,officePptx,officeDrawio,printPDF,printPNG,plateBundle}=await import('./route-office.mjs?v=e0e05098b7eaa4')
+  const {officeVisio,officePptx,officeDrawio,printPDF,printPNG,plateBundle}=await import('./route-office.mjs?v=e268544052fa96')
   const s=scene
   const index={
     vsdx:[()=>officeVisio(s),'application/vnd.ms-visio.drawing'],
@@ -499,7 +499,7 @@ export async function mountOriginals(main,ctx,incoming){
        message(t('已读取 ','Loaded ')+file.name+t('，选择“按当前模板排版”后填入。','. Select Apply to this template.'));return
     }
     if(name==='native'){
-       const {sourceEdition}=await import('./route-office.mjs?v=e0e05098b7eaa4')
+       const {sourceEdition}=await import('./route-office.mjs?v=e268544052fa96')
        if(file.size>72*1024*1024)throw Error(t('原稿过大。','Source file too large.'))
        const result=await sourceEdition(scene,new Uint8Array(await file.arrayBuffer()))
        const ext=plate().id[0]==='W'?'docx':'vsdx'

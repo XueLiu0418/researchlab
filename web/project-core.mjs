@@ -1,6 +1,6 @@
-import {t,sha,parseCSV,csv} from './labkit.mjs?v=e0e05098b7eaa4'
+import {t,sha,parseCSV,csv} from './labkit.mjs?v=e268544052fa96'
 import {jStat} from './vendor/research.mjs'
-import {openTable} from './sheet-in.mjs?v=e0e05098b7eaa4'
+import {openTable} from './sheet-in.mjs?v=e268544052fa96'
 
 export const requireOk=(v,a,b)=>{if(!v)throw Error(t(a,b))}
 export const now=()=>new Date().toISOString()
@@ -322,7 +322,7 @@ export function demoPlan(s){
 }
 
 
-import {svgFrame as frame,svgText as T,svgLine as L,palette} from './labkit.mjs?v=e0e05098b7eaa4'
+import {svgFrame as frame,svgText as T,svgLine as L,palette} from './labkit.mjs?v=e268544052fa96'
 const thin=(v,m=15)=>Array.from(String(v)).length>m?Array.from(String(v)).slice(0,m-1).join('')+'…':String(v)
 const short=x=>Number(Number(x).toPrecision(4)).toString()
 export function estimatePlate(run){

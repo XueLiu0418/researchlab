@@ -92,7 +92,7 @@ export async function mount(main,ctx){
   });
  }
  $('#evImport').onchange=ev=>work('正在导入文献题录',async()=>{
-    const {fromText}=await import('./study-agent.mjs?v=e0e05098b7eaa4')
+    const {fromText}=await import('./study-agent.mjs?v=e268544052fa96')
     const files=Array.from(ev.target.files||[])
     if(!files.length)return
     const cand=[]
@@ -145,7 +145,7 @@ export async function mount(main,ctx){
  $('#evForm').onsubmit=ev=>{ev.preventDefault();search()};$('#evView').onchange=display;
  $('#evCSV').onclick=()=>download(new Blob([csv(papers)],{type:'text/csv;charset=utf-8'}),'evidence_records.csv');
  $('#evLog').onclick=()=>download(new Blob([JSON.stringify({queries:logs,records:papers},null,2)],{type:'application/json'}),'evidence_screening.json');
- $('#evProject').onclick=async()=>{const v=checked();if(!v.length||v.length>20)return warn('请先勾选 1 至 20 条候选证据，排除条目不参与关联。');const {sendTo}=await import('./handoffs.mjs?v=e0e05098b7eaa4');sendTo('workspace',{sources:v.map(q=>({...q}))})};
+ $('#evProject').onclick=async()=>{const v=checked();if(!v.length||v.length>20)return warn('请先勾选 1 至 20 条候选证据，排除条目不参与关联。');const {sendTo}=await import('./handoffs.mjs?v=e268544052fa96');sendTo('workspace',{sources:v.map(q=>({...q}))})};
  $('#evAttach').onclick=()=>{
    const rows=checked();if(!rows.length||rows.length>20)return warn('请先勾选 1 至 20 条候选证据，排除条目不参与关联。');
    if(rows.some(p=>p.status==='已核对'&&(!p.locator.trim()||!p.summary.trim()||/^PMID \d+$/.test(p.locator)||p.summary.startsWith('仅检索到题录'))))return warn('标注“已核对”的文献需要具体原文位置和证据备注。仅有 PMID 时请保持待核对。');

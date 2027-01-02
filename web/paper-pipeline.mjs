@@ -1,9 +1,9 @@
-import {t,h,sha,zip,utf8,csv,palette} from './labkit.mjs?v=e0e05098b7eaa4'
+import {t,h,sha,zip,utf8,csv,palette} from './labkit.mjs?v=e268544052fa96'
 import {strFromU8} from './vendor/research.mjs'
-import {structuredExcerpt,doiOf} from './manuscript-reader.mjs?v=e0e05098b7eaa4'
-import {readZip} from './poster-export.mjs?v=e0e05098b7eaa4'
-import {reconciliation,brief} from './reconcile.mjs?v=e0e05098b7eaa4'
-import {xy,interval,matrix,manuscript} from './atlas-chart.mjs?v=e0e05098b7eaa4'
+import {structuredExcerpt,doiOf} from './manuscript-reader.mjs?v=e268544052fa96'
+import {readZip} from './poster-export.mjs?v=e268544052fa96'
+import {reconciliation,brief} from './reconcile.mjs?v=e268544052fa96'
+import {xy,interval,matrix,manuscript} from './atlas-chart.mjs?v=e268544052fa96'
 
 export const refs={
  paper:['Paper2Agent · Nature','https://doi.org/10.1038/s41586-026-11044-y'],

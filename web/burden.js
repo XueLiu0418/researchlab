@@ -1,8 +1,8 @@
-import {researchPlots,mapNote} from './plot-reading.mjs?v=e0e05098b7eaa4'
+import {researchPlots,mapNote} from './plot-reading.mjs?v=e268544052fa96'
 // Country paths and Queen neighbours are packaged locally. No external tiles.
 let seed=null,world;
-import {prepareTableFile} from './sheet-in.mjs?v=e0e05098b7eaa4'
-import {receive} from './handoffs.mjs?v=e0e05098b7eaa4'
+import {prepareTableFile} from './sheet-in.mjs?v=e268544052fa96'
+import {receive} from './handoffs.mjs?v=e268544052fa96'
 export function fromGBD(filters){seed=filters}
 const fmt=v=>v==null?'—':Number(v).toLocaleString('en-US',{maximumSignificantDigits:5});
 const pct=v=>v==null?'—':(100*v).toFixed(1)+'%';

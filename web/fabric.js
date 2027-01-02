@@ -1,12 +1,12 @@
-import {nav} from './cohort-data.mjs?v=e0e05098b7eaa4'
-import {h,t,select,field,table,save,zip,styleSheet,listenWhileMounted,useButtons} from './labkit.mjs?v=e0e05098b7eaa4'
-import {control as b,flag,stats,hint,artSection,artPackage,artButtons,optionsChanged,sources} from './analysis-plate.mjs?v=e0e05098b7eaa4'
-import {weave,conversions,sourceTable,saveRecipe,loadRecipe,dataBundle} from './fabric-engine.mjs?v=e0e05098b7eaa4'
-import {fabricPlate,refs} from './fabric-figure.mjs?v=e0e05098b7eaa4'
-import {fabricDemo} from './fabric-demo.mjs?v=e0e05098b7eaa4'
-import {makeCohort,setCohort,roles} from './clinical-core.mjs?v=e0e05098b7eaa4'
-import {sendTo} from './handoffs.mjs?v=e0e05098b7eaa4'
-import {pct} from './figure-reading.mjs?v=e0e05098b7eaa4'
+import {nav} from './cohort-data.mjs?v=e268544052fa96'
+import {h,t,select,field,table,save,zip,styleSheet,listenWhileMounted,useButtons} from './labkit.mjs?v=e268544052fa96'
+import {control as b,flag,stats,hint,artSection,artPackage,artButtons,optionsChanged,sources} from './analysis-plate.mjs?v=e268544052fa96'
+import {weave,conversions,sourceTable,saveRecipe,loadRecipe,dataBundle} from './fabric-engine.mjs?v=e268544052fa96'
+import {fabricPlate,refs} from './fabric-figure.mjs?v=e268544052fa96'
+import {fabricDemo} from './fabric-demo.mjs?v=e268544052fa96'
+import {makeCohort,setCohort,roles} from './clinical-core.mjs?v=e268544052fa96'
+import {sendTo} from './handoffs.mjs?v=e268544052fa96'
+import {pct} from './figure-reading.mjs?v=e268544052fa96'
 const empty=t=>[['',t('未指定','Not specified')]]
 const kinds=()=>[['ehr','EHR'],['lis',t('检验','Laboratory')],['edc','EDC'],['omics',t('组学','Omics')],['imaging',t('影像','Imaging')],['path',t('病理','Pathology')],['follow',t('随访','Follow-up')],['other',t('其他','Other')]]
 const resolution=()=>[['unique',t('只接受唯一一行','Unique only')],['agree',t('重复值完全一致才合并','Require agreement')],['last',t('窗内最晚时间','Latest in window')],['first',t('窗内最早时间','Earliest in window')],['mean',t('窗内逐列取均值','Within-window means')]]
@@ -191,7 +191,7 @@ export async function mount(main,ctx){
    const items=mode?[]:tables.slice()
    if(files.length+items.length>5)throw Error(t('最多五张表。','Limit of five sources.'))
    for(const file of files){
-     const {tabFile}=await import('./cohort-data.mjs?v=e0e05098b7eaa4')
+     const {tabFile}=await import('./cohort-data.mjs?v=e268544052fa96')
      items.push(await tabFile(file,items.length))
    }
    invalidate();tables=items;index=items.length-files.length;mode='';collapse=false;notice=t('已按文件选择顺序加载。请确认 A 为主表，其他表的连接键和角色需逐一核对。','Loaded in selection order. Confirm A is the anchor and review keys and roles for every source.');render()

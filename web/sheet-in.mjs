@@ -1,6 +1,6 @@
-import {t,sha,english} from './labkit.mjs?v=e0e05098b7eaa4'
+import {t,sha,english} from './labkit.mjs?v=e268544052fa96'
 import {unzipSync,strFromU8,Papa} from './vendor/research.mjs'
-import {need} from './bio-parse.mjs?v=e0e05098b7eaa4'
+import {need} from './bio-parse.mjs?v=e268544052fa96'
 export function xml(s){
  need(typeof s==='string'&&!/<!(?:doctype|entity)/i.test(s),'不支持的 XML。','Unsupported XML.')
  const d=new DOMParser().parseFromString(s,'application/xml')
@@ -394,11 +394,11 @@ export async function openTable(file,sheet,policy){
    })
  }
  const ui=typeof document!=='undefined'&&!policy
- const sheetUI=ui?await import('./sheet-review.mjs?v=e0e05098b7eaa4'):null
+ const sheetUI=ui?await import('./sheet-review.mjs?v=e268544052fa96'):null
  const progress=ui&&(/\.xlsx$/i.test(file.name)||file.size>3e6)?sheetUI.progress(file,stop):null
  try{
    if(ui&&typeof Worker!=='undefined'&&typeof File!=='undefined'&&file instanceof File&&typeof window!=='undefined'&&window.Worker===Worker&&typeof window.Worker?.prototype?.addEventListener==='function'&&(file.size>400000||/\.xlsx$/i.test(file.name))){
-     try{worker=new Worker(new URL('./sheet-in.mjs?v=e0e05098b7eaa4',import.meta.url),{type:'module',name:'researchlab-sheet'})}catch{}
+     try{worker=new Worker(new URL('./sheet-in.mjs?v=e268544052fa96',import.meta.url),{type:'module',name:'researchlab-sheet'})}catch{}
    }
    let plan
    try{plan=await request('scan',{sheet,...policy})}

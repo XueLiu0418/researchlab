@@ -1,7 +1,7 @@
-import {labels,colors,plate,seq,seg,axes,axisRange,trace,area,box,mark,glyph,mid,end,muted,ink,white,light,wash,short,tick,thin,avg} from './clinical-art.mjs?v=e0e05098b7eaa4'
-import {readNote,dec,pct} from './figure-reading.mjs?v=e0e05098b7eaa4'
-import {attachNotes} from './analysis-plate.mjs?v=e0e05098b7eaa4'
-import {modelNames} from './series-engine.mjs?v=e0e05098b7eaa4'
+import {labels,colors,plate,seq,seg,axes,axisRange,trace,area,box,mark,glyph,mid,end,muted,ink,white,light,wash,short,tick,thin,avg} from './clinical-art.mjs?v=e268544052fa96'
+import {readNote,dec,pct} from './figure-reading.mjs?v=e268544052fa96'
+import {attachNotes} from './analysis-plate.mjs?v=e268544052fa96'
+import {modelNames} from './series-engine.mjs?v=e268544052fa96'
 export const seriesRefs=[['Rolling origins','https://otexts.com/fpp3/tscv.html'],['Classical decomposition','https://otexts.com/fpp3/classical-decomposition.html'],['Benchmarks','https://otexts.com/fpp3/simple-methods.html'],['Forecast errors','https://otexts.com/fpp3/accuracy.html']]
 const xTicks=(total,limit)=>thin(seq(total),limit)
 const dr=(a,d=2)=>dec(a,d)

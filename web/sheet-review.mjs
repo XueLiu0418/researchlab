@@ -1,5 +1,5 @@
 // A local review step. Only schema and counts are shown, never patient rows.
-import {t,h,csv,save} from './labkit.mjs?v=e0e05098b7eaa4'
+import {t,h,csv,save} from './labkit.mjs?v=e268544052fa96'
 const btn=(a,label,cls='')=>`<button data-review="${a}" class="${cls}" type="button">${label}</button>`
 const cancel=()=>Object.assign(Error(t('已取消导入，原始文件未修改。','Import cancelled. The file is unchanged.')),{name:'AbortError'})
 export function progress(file,stop){

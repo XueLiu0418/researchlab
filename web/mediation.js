@@ -1,10 +1,10 @@
-import {t,h,n,table,select,area,field,csv,save,zip,sha,styleSheet,listenWhileMounted,useButtons} from './labkit.mjs?v=e0e05098b7eaa4'
-import {readFile,activeCohort,example,check,setCohort} from './clinical-core.mjs?v=e0e05098b7eaa4'
-import {receive} from './handoffs.mjs?v=e0e05098b7eaa4'
-import {control as b,stats,hint,flag,artPackage,artSection,artButtons,optionsChanged,sources} from './analysis-plate.mjs?v=e0e05098b7eaa4'
-import {initial,prepareMediation,confirmPlan,variables,canAdjust,updateContrast} from './mediation-data.mjs?v=e0e05098b7eaa4'
-import {effectKeys,effectNames,identity,mediationPlot,refs} from './mediation-plot.mjs?v=e0e05098b7eaa4'
-import {interval,pct,dec} from './figure-reading.mjs?v=e0e05098b7eaa4'
+import {t,h,n,table,select,area,field,csv,save,zip,sha,styleSheet,listenWhileMounted,useButtons} from './labkit.mjs?v=e268544052fa96'
+import {readFile,activeCohort,example,check,setCohort} from './clinical-core.mjs?v=e268544052fa96'
+import {receive} from './handoffs.mjs?v=e268544052fa96'
+import {control as b,stats,hint,flag,artPackage,artSection,artButtons,optionsChanged,sources} from './analysis-plate.mjs?v=e268544052fa96'
+import {initial,prepareMediation,confirmPlan,variables,canAdjust,updateContrast} from './mediation-data.mjs?v=e268544052fa96'
+import {effectKeys,effectNames,identity,mediationPlot,refs} from './mediation-plot.mjs?v=e268544052fa96'
+import {interval,pct,dec} from './figure-reading.mjs?v=e268544052fa96'
 const decimal='type="number" step="any"'
 const names=()=>[[t('确定角色','Assign variables'),1],[t('核查假设','Review assumptions'),2],[t('效应分解','Decompose effects'),3]]
 const defaults=o=>({layout:'journal',estimand:o.primary,diagnostics:true})

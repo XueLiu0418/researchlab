@@ -1,5 +1,5 @@
-import {locale,dec as f,pct,extent,describe,finite,direction,interval,readNote as note,figureGuide as guide} from './figure-reading.mjs?v=e0e05098b7eaa4'
-import {after} from './prediction-reading.mjs?v=e0e05098b7eaa4'
+import {locale,dec as f,pct,extent,describe,finite,direction,interval,readNote as note,figureGuide as guide} from './figure-reading.mjs?v=e268544052fa96'
+import {after} from './prediction-reading.mjs?v=e268544052fa96'
 export {after}
 export function adjustment(o,a,label){
  const t=locale(),r=o.fits.find(u=>u.index===o.primary),same=o.fits.every(x=>x.complete_hash===r.complete_hash)

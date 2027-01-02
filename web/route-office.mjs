@@ -1,12 +1,12 @@
 // Native shape writers. Use a clean document for exports; preserve a user's own file only on request.
-import {h,t,sha,zip,utf8,asPNG} from './labkit.mjs?v=e0e05098b7eaa4'
+import {h,t,sha,zip,utf8,asPNG} from './labkit.mjs?v=e268544052fa96'
 import {strFromU8,unzipSync} from './vendor/research.mjs'
 import {pptxgen} from './vendor/publisher.mjs'
-import {readZip} from './poster-export.mjs?v=e0e05098b7eaa4'
-import {pdfSurface} from './pdf-press.mjs?v=e0e05098b7eaa4'
-import {validateStudy} from './roadmap-plan.mjs?v=e0e05098b7eaa4'
-import {baseStyle,bounds,num,pathSteps,plateSvg} from './route-plates.mjs?v=e0e05098b7eaa4'
-import {loadPanel} from './figure-files.mjs?v=e0e05098b7eaa4'
+import {readZip} from './poster-export.mjs?v=e268544052fa96'
+import {pdfSurface} from './pdf-press.mjs?v=e268544052fa96'
+import {validateStudy} from './roadmap-plan.mjs?v=e268544052fa96'
+import {baseStyle,bounds,num,pathSteps,plateSvg} from './route-plates.mjs?v=e268544052fa96'
+import {loadPanel} from './figure-files.mjs?v=e268544052fa96'
 const textXML=s=>h(String(s)).replaceAll('\n','&#10;')
 const color=s=>s.slice(1).toUpperCase()
 const fileBase=()=>t('技术路线图','Study roadmap')

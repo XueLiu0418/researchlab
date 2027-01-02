@@ -1,10 +1,10 @@
-import {h,field,select,styleSheet,save,zip,csv,table,items,useButtons} from './labkit.mjs?v=e0e05098b7eaa4'
-import {seq,plate,ink,muted,white,wash,light,axis,rule,g,seg,mark,trace,area,box,glyph,end,mid,fmt,mix,tip,ci,colors,axisRange,axes,tick} from './clinical-art.mjs?v=e0e05098b7eaa4'
-import {labels} from './clinical-art.mjs?v=e0e05098b7eaa4'
-import {readNote,figureGuide,dec,pct} from './figure-reading.mjs?v=e0e05098b7eaa4'
-import {attachNotes,artPackage} from './analysis-plate.mjs?v=e0e05098b7eaa4'
-import {chartActions} from './clinical-art-controls.mjs?v=e0e05098b7eaa4'
-import {plateGuide} from './reading-visual.mjs?v=e0e05098b7eaa4'
+import {h,field,select,styleSheet,save,zip,csv,table,items,useButtons} from './labkit.mjs?v=e268544052fa96'
+import {seq,plate,ink,muted,white,wash,light,axis,rule,g,seg,mark,trace,area,box,glyph,end,mid,fmt,mix,tip,ci,colors,axisRange,axes,tick} from './clinical-art.mjs?v=e268544052fa96'
+import {labels} from './clinical-art.mjs?v=e268544052fa96'
+import {readNote,figureGuide,dec,pct} from './figure-reading.mjs?v=e268544052fa96'
+import {attachNotes,artPackage} from './analysis-plate.mjs?v=e268544052fa96'
+import {chartActions} from './clinical-art-controls.mjs?v=e268544052fa96'
+import {plateGuide} from './reading-visual.mjs?v=e268544052fa96'
 const refs=[['Jacobs et al. · Adaptive mixtures of local experts','https://www.cs.toronto.edu/~hinton/absps/jjnh91.pdf'],['Clinical phenotyping with a mixture of experts','https://pubmed.ncbi.nlm.nih.gov/37908872/'],['TRIPOD+AI','https://www.bmj.com/content/385/bmj-2023-078378']]
 const ramp=(v,i)=>{
  const pal=colors(v)

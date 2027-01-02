@@ -1,8 +1,8 @@
-import {h,t,n,table,zip,asPNG,sha,csv,save,utf8} from './labkit.mjs?v=e0e05098b7eaa4'
-import {dictionary,cohorts} from './clinical-core.mjs?v=e0e05098b7eaa4'
-import {mean,sum} from './causal-data.mjs?v=e0e05098b7eaa4'
-import {figures,estimate,targets,effectTerm} from './causal-figures.mjs?v=e0e05098b7eaa4'
-import {protocolRows,references,methodInfo} from './causal-protocol.mjs?v=e0e05098b7eaa4'
+import {h,t,n,table,zip,asPNG,sha,csv,save,utf8} from './labkit.mjs?v=e268544052fa96'
+import {dictionary,cohorts} from './clinical-core.mjs?v=e268544052fa96'
+import {mean,sum} from './causal-data.mjs?v=e268544052fa96'
+import {figures,estimate,targets,effectTerm} from './causal-figures.mjs?v=e268544052fa96'
+import {protocolRows,references,methodInfo} from './causal-protocol.mjs?v=e268544052fa96'
 export const stats=rows=>`<div class="lx-grid lx-counts" style="--n:${rows.length}">${rows.map(([k,v])=>`<div class="lx-stat"><small>${h(k)}</small><b>${h(v)}</b></div>`).join('')}</div>`
 const vr=(h1,h2,rows)=>`<details><summary>${h1}</summary>${table(h2,rows)}</details>`
 const desc=(cn,en)=>`<p class="lx-note">${t(cn,en)}</p>`

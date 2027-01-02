@@ -1,12 +1,13 @@
-import {t,h,n,field,area,select,items,save,styleSheet,listenWhileMounted,useButtons} from './labkit.mjs?v=e0e05098b7eaa4'
-import {receive} from './handoffs.mjs?v=e0e05098b7eaa4'
-import {activeCohort,setCohort,example,cohorts,readFile,roleKey,dictionaryPanel,dictChange,downloadDict,raiseTransfer} from './clinical-core.mjs?v=e0e05098b7eaa4'
+import {t,h,n,field,area,select,items,save,styleSheet,listenWhileMounted,useButtons} from './labkit.mjs?v=e268544052fa96'
+import {receive} from './handoffs.mjs?v=e268544052fa96'
+import {activeCohort,setCohort,example,cohorts,readFile,roleKey,dictionaryPanel,dictChange,downloadDict,raiseTransfer} from './clinical-core.mjs?v=e268544052fa96'
 
 const paths=()=>[
   {k:'prediction',tag:'01   /   PREDICTION',title:t('预测风险','Predict risk'),lead:t('哪些人更可能发生结局？','Who is likely to experience the outcome?'),desc:t('明确预测时点 → 训练与调参 → 校准、区分度及临床净获益。','Set a prediction time, train and tune, then assess calibration, discrimination and net benefit.'),tools:[
    ['benchmark',t('多模型比较','Compare models'),t('统一划分 · ROC、PR、校准与 DCA','Shared splits · ROC, PR, calibration and DCA')],
    ['open/clinical',t('单模型训练与保存','Train and save'),t('保留训练流程与预测器','Save a fitted pipeline and prediction model')],
    ['stack',t('堆叠模型','Stacking'),t('折外预测与二层融合','Out-of-fold predictions and meta-learner')],
+   ['tabpfn',t('TabPFN 表格基础模型','TabPFN classifier'),t('同组比较与整中心留出','Paired and site holdout')+' · Built with PriorLabs-TabPFN'],
    ['moe',t('MoE 混合专家','Mixture of experts'),t('门控特征、专家分工与独立留出表现','Gating variables, expert use and holdout performance')],
    ['deep',t('表格深度学习','Deep learning'),t('网络结构、早停与学习曲线','Network, early stopping and learning curves')],
    ['tuning',t('自动调参','Hyperparameter tuning'),t('训练折内搜索与独立留出','Search within development folds')],
@@ -57,7 +58,7 @@ export async function mount(main,ctx){
  let c=activeCohort(),show=!!(seed?.file||seed?.fabric),notice='',loading=false
  function render(){
  const routes=paths(),samples=cohorts()
- const shared=key=>c&&['causal','causalml','forest','mediation','trial','clpm','growth','trajectory','kmeans','benchmark','adjust','open/clinical','stack','deep','tuning','moe','open/advanced','open/stats','open/survival'].includes(key)
+ const shared=key=>c&&['tabpfn','causal','causalml','forest','mediation','trial','clpm','growth','trajectory','kmeans','benchmark','adjust','open/clinical','stack','deep','tuning','moe','open/advanced','open/stats','open/survival'].includes(key)
  root.innerHTML=`<div class="lx-head"><div><div class="lx-kicker">RESEARCHLAB　/　CLINICAL STUDIES</div><h1>${t('临床研究','Clinical studies')}</h1><p>${t('从研究问题出发，同一队列可用于不同分析。','Choose a question. Reuse the cohort and review roles for each analysis.')}</p></div><div class="lx-controls"><a href="#harmonize" class="lx-button">${t('多中心预处理','Preprocessing')} →</a><a href="#baseline" class="lx-button">${t('基线特征表','Table 1')} →</a><a href="#fabric" class="lx-button">${t('多源数据编织','Link data sources')} →</a><a href="#models/validate" class="lx-button">${t('独立验证','Validate models')}</a><a href="#registry" class="lx-button">${t('模型库','Model library')}</a><a href="#trained" class="lx-button">${t('训练记录','Training history')}</a><a href="#history" class="lx-button">${t('分析记录','History')}</a></div></div>
  <section class="cl-cohort"><div class="cl-dataset"><div class="cl-data-icon"><svg viewBox="0 0 32 32" width="28" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="4" y="5" width="24" height="22" rx="3"/><path d="M4 12h24M4 19h24M12 12v15M21 12v15"/></svg></div><div><b>${c?h(samples[c.source]?.label||c.name):t('共享研究队列','Shared study cohort')}</b><small>${c?`${c.rows.length} ${t('行','rows')} · ${c.fields.length} ${t('列','fields')}　${c.hash.slice(0,8)}`:t('可直接选择下方工具试用，也可先导入数据。','Start with an example in any tool, or import a table.')}</small></div></div>
  <div class="lx-controls"><button data-act="show" aria-expanded="${show}">${c?t('检查变量','Review fields'):t('选择示例','Choose example')} ${show?'−':'＋'}</button><button class="lx-primary" data-act="import">${t('导入队列','Import cohort')} ↑</button><input type="file" accept=".csv,.txt,.tsv,.xlsx" hidden id="cl-open"/>${c?`<button data-act="clear">${t('清除队列','Clear cohort')}</button>`:''}</div></section>
@@ -72,7 +73,7 @@ export async function mount(main,ctx){
  ${c&&!show?`<div class="cl-brief"><b>Y</b> ${h(roleKey(c,'y')||'—')}　 <b>W</b> ${h(roleKey(c,'w')||'—')}　 <b>X</b> ${c.fields.filter(f=>f.role==='x').length}　 ${t('基线候选 · 选择分析时再次确认。','baseline candidates · recheck for each method.')}</div>`:''}
  <div class="cl-shortcuts">${routes.map((p,i)=>`<button data-act="jump" data-to="${i}">${h(p.title)}</button>`).join('')}</div><div class="cl-routes">${routes.map((path,i)=>`<article><div class="cl-cover"><div class="lx-kicker">${path.tag}</div>${curve(i)}<h2>${path.title}</h2><strong>${path.lead}</strong><p>${path.desc}</p></div>
  <div class="cl-methods">${path.tools.map(([key,title,sub],j)=>{
- const a=shared(key)?'button':'a',att=shared(key)?`data-act="transfer" data-key="${key}"`:`href="#${key}"`
+ const a=shared(key)?'button':'a',att=shared(key)?`data-act="transfer" data-key="${key}"`:`href="#${key==='tabpfn'?'clinic/tabpfn':key}"`
  return `<${a} ${att} class="cl-route ${j===0?'cl-first':''}"><span><b>${title}</b><small>${sub}</small></span><i aria-hidden="true">${['nomogram','stack','deep','tuning','moe'].includes(key)?'↗':'→'}</i></${a}>`
  }).join('')}</div></article>`).join('')}</div>
  <p class="cl-foot">${t('研究用途。预测模型的特征重要性不能说明干预效果。更换分析方法后须重新确认样本、时点及调整依据。','For research use. Prediction importance does not establish treatment benefit. Reconfirm population, timing and adjustment for each method.')}</p>${references()}`

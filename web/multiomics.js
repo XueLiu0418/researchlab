@@ -1,4 +1,4 @@
-import {researchPlots} from './plot-reading.mjs?v=e0e05098b7eaa4'
+import {researchPlots} from './plot-reading.mjs?v=e268544052fa96'
 // Paired omics. Read-only inputs, in-memory results and local CSV downloads.
 const format=x=>x===0?'0':Math.abs(x)<.001?x.toExponential(2):x.toFixed(4);
 const pc=v=>(v*100).toFixed(1)+'%';

@@ -1,11 +1,11 @@
-import {researchPlots,benchmarkNotes} from './plot-reading.mjs?v=e0e05098b7eaa4'
+import {researchPlots,benchmarkNotes} from './plot-reading.mjs?v=e268544052fa96'
 // Interactive paired comparisons. Results live only in this page until exported.
 const names={"logistic":"Logistic 回归","l1":"L1 Logistic 回归","elastic":"弹性网 Logistic 回归","mle":"无惩罚 Logistic 回归","probit":"Probit 回归","cloglog":"互补双对数回归","lda":"收缩线性判别分析","qda":"正则二次判别分析","gaussian":"高斯朴素贝叶斯","cart":"CART 决策树","forest":"随机森林","extra":"极端随机树","boost":"梯度提升树","ada":"AdaBoost","mlp":"多层感知机","xgb":"XGBoost","lgbm":"LightGBM","cat":"CatBoost"};
 const settings={"logistic":"L2 正则化，C=1","l1":"L1 正则化，C=0.5，liblinear","elastic":"弹性网，L1 占比 0.5，C=0.5","mle":"极大似然估计，无正则化","probit":"正态分布累积链接，L2 系数 1","cloglog":"互补双对数链接，L2 系数 1","lda":"自动收缩协方差，最小二乘解","qda":"类内协方差向单位阵收缩 0.20","gaussian":"条件独立高斯似然，方差平滑 10⁻⁹","cart":"最大深度 5，叶节点最少 5 条记录","forest":"150 棵树，最大深度 8，叶节点最少 3 条记录","extra":"180 棵极端随机树，深度 9，叶节点最少 3 条记录","boost":"80 轮，学习率 0.05，最大深度 2","ada":"80 轮 AdaBoost，学习率 0.5","mlp":"单隐层 12 单元，tanh，L2 系数 1，L-BFGS","xgb":"100 棵树，深度 3，学习率 0.05","lgbm":"100 轮，7 个叶节点，学习率 0.05","cat":"100 棵对称树，深度 4，学习率 0.05"};
 const colors={"logistic":"#3d56bd","l1":"#307288","elastic":"#9b515d","mle":"#585ea0","probit":"#126d63","cloglog":"#974422","lda":"#664990","qda":"#526a70","gaussian":"#93813a","cart":"#0e7593","forest":"#c8582d","extra":"#884e9a","boost":"#067e70","ada":"#967322","mlp":"#425c94","xgb":"#96504a","lgbm":"#006b86","cat":"#725fa1"};
 const pct=x=>(x*100).toFixed(1)+'%';
 const fmt=x=>Number.isFinite(x)?x.toFixed(3):'—';
-import {receive} from './handoffs.mjs?v=e0e05098b7eaa4'
+import {receive} from './handoffs.mjs?v=e268544052fa96'
 export async function mount(main,ctx){
  const {api,e,ic,plot,work,warn,download}=ctx;
  const root=document.createElement('div');root.className='benchLab';main.replaceChildren(root);
@@ -17,7 +17,7 @@ export async function mount(main,ctx){
  root.innerHTML=`<div class="bar"><a href="#clinic">${ic('left')} 返回临床研究</a><div class="bmRow"><a href="#stack">堆叠模型</a><a href="#deep">深度学习</a><a href="/researchlab/web/clinical/">列线图与网页计算器</a><a href="#open/clinical">单模型训练与保存 ${ic('right')}</a></div></div>
  <div class="pagehead"><h1>临床多模型比较</h1><p>为所有算法固定相同的开发集、交叉验证折和内部留出集。先确定研究问题、预测时点与候选变量。</p></div>
  <section class="box"><div class="bmRow"><div>${heading('01','病例数据')}<small id="bmSource">UCI Cleveland · 303 条记录 · 同期疾病分类</small></div>
- <div class="bmRow"><a href="/api/benchmark/guide" download>方法说明</a><a id="bmSample" href="/api/sample/clinical.csv" download>示例表</a>
+ <div class="bmRow"><a href="#clinic/tabpfn">TabPFN v2 →</a><a href="/api/benchmark/guide" download>方法说明</a><a id="bmSample" href="/api/sample/clinical.csv" download>示例表</a>
  <button id="bmSwitch">${ic('upload')} 导入自己的数据</button></div></div>
  <div id="bmFiles" hidden><label>去标识化病例表<input id="bmFile" type="file" accept=".csv,.tsv,.txt,.xlsx"></label><button id="bmRead">读取字段 ${ic('right')}</button></div></section>
  <div id="bmPlan"></div><div id="bmOutput" aria-live="polite"></div>`;
@@ -48,7 +48,7 @@ export async function mount(main,ctx){
    if(!demo){
      const f=shared?.file||$('File').files?.[0]
      if(!f)throw Error('请先选择一张病例表。')
-     const {prepareTableFile}=await import('./sheet-in.mjs?v=e0e05098b7eaa4')
+     const {prepareTableFile}=await import('./sheet-in.mjs?v=e268544052fa96')
      const file=await prepareTableFile(f)
      if(current!==version||!root.isConnected)return
      shared={...(shared||{}),file}

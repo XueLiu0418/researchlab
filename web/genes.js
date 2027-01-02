@@ -1,10 +1,10 @@
-import {h,t,select,area,field,zip,save,sha,slug,csv,styleSheet,listenWhileMounted,table,useButtons} from './labkit.mjs?v=e0e05098b7eaa4'
-import {receive,sendTo} from './handoffs.mjs?v=e0e05098b7eaa4'
-import {pct,dec} from './figure-reading.mjs?v=e0e05098b7eaa4'
-import {control as b,flag,hint,stats,artButtons,artSection,optionsChanged,sources} from './analysis-plate.mjs?v=e0e05098b7eaa4'
-import {records} from './biomed-art.mjs?v=e0e05098b7eaa4'
-import {cellPlate,references,sources10x} from './cell-plates.mjs?v=e0e05098b7eaa4'
-import {initialFeatures,initialOptions,genesList,namesToText,parseSets,getExample,defaultPanel,loadMatrix,runMatrix,baseRequest,readRef,refCSV,toSpatial,observationCSV,groupKey,refWarning,exampleLayout,convertBulk,toBulk,replayFiles,resource} from './cell-service.mjs?v=e0e05098b7eaa4'
+import {h,t,select,area,field,zip,save,sha,slug,csv,styleSheet,listenWhileMounted,table,useButtons} from './labkit.mjs?v=e268544052fa96'
+import {receive,sendTo} from './handoffs.mjs?v=e268544052fa96'
+import {pct,dec} from './figure-reading.mjs?v=e268544052fa96'
+import {control as b,flag,hint,stats,artButtons,artSection,optionsChanged,sources} from './analysis-plate.mjs?v=e268544052fa96'
+import {records} from './biomed-art.mjs?v=e268544052fa96'
+import {cellPlate,references,sources10x} from './cell-plates.mjs?v=e268544052fa96'
+import {initialFeatures,initialOptions,genesList,namesToText,parseSets,getExample,defaultPanel,loadMatrix,runMatrix,baseRequest,readRef,refCSV,toSpatial,observationCSV,groupKey,refWarning,exampleLayout,convertBulk,toBulk,replayFiles,resource} from './cell-service.mjs?v=e268544052fa96'
 
 const controls=html=>`<div class="lx-controls">${html}</div>`
 const grid=(inner,n=3)=>`<div class="lx-grid" style="--n:${n}">${inner}</div>`
@@ -337,7 +337,7 @@ export async function mount(main,ctx,mode='single'){
     apply:()=>{setSheet('discover')},
     markers:()=>save(name()+'-markers.csv',csv(records(fresh().table.top)),'text/csv'),
     bioViolins:async()=>{
-      const r=fresh(),{asViolin}=await import('./bio-data.mjs?v=e0e05098b7eaa4')
+      const r=fresh(),{asViolin}=await import('./bio-data.mjs?v=e268544052fa96')
       const names=r.signal.features.map(x=>x.gene),groups=Array.from(r.graph.labels,x=>'C'+(x+1))
       if(!names.length)throw Error(t('请先选择要检查的基因。','Choose a gene to inspect first.'))
       if(new Set(groups).size>16)throw Error(t('当前分群超过 16，请先导出逐项结果，筛选所需分群后导入小提琴图。','More than 16 clusters. Export observations and select a subset to import.'))

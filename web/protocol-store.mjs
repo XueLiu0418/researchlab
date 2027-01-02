@@ -1,9 +1,9 @@
-import {moduleLabels as labels} from './module-labels.mjs?v=e0e05098b7eaa4'
-import {sha} from './labkit.mjs?v=e0e05098b7eaa4'
+import {moduleLabels as labels} from './module-labels.mjs?v=e268544052fa96'
+import {sha} from './labkit.mjs?v=e268544052fa96'
 export const label=(key,t)=>labels[key]?t(...labels[key]):key
 export let bookPromise=null
 export function protocols(){
- if(!bookPromise)bookPromise=fetch(new URL('./standards.json?v=e0e05098b7eaa4',import.meta.url)).then(v=>{if(!v.ok)throw Error('standards.json?v=e0e05098b7eaa4');return v.json()}).catch(e=>{bookPromise=null;throw e})
+ if(!bookPromise)bookPromise=fetch(new URL('./standards.json?v=e268544052fa96',import.meta.url)).then(v=>{if(!v.ok)throw Error('standards.json?v=e268544052fa96');return v.json()}).catch(e=>{bookPromise=null;throw e})
  return bookPromise
 }
 export function current(){
@@ -12,6 +12,7 @@ export function current(){
     return p.has('tune')?'tuning':['stack','deep'].includes(p.get('new'))?p.get('new'):'nomogram'
  }
  const [r,k]=location.hash.slice(1).split('/')
+ if((r==='clinic'||r==='models')&&k==='tabpfn')return 'tabpfn'
  if(r==='population')return k==='map'?'burden':k==='trends'?'gbdpub':'gbd'
  if(['plan','result'].includes(r))return task||''
  if(r==='open'&&Object.hasOwn(labels,k))return k

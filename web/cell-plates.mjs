@@ -1,7 +1,7 @@
-import {labels,colors,ink,muted,rule,light,white,wash,axis,seq,avg,fmt,mix,dotsColor,box,seg,glyph,mid,end,turns,g,tip,trace,mark,axisRange,axes,plate,short,thin,arrow} from './clinical-art.mjs?v=e0e05098b7eaa4'
-import {attachNotes} from './analysis-plate.mjs?v=e0e05098b7eaa4'
-import {dec,pct,readNote,describe} from './figure-reading.mjs?v=e0e05098b7eaa4'
-import {fitFrame,imageTag,stripKey,histogram,records,noValues} from './biomed-art.mjs?v=e0e05098b7eaa4'
+import {labels,colors,ink,muted,rule,light,white,wash,axis,seq,avg,fmt,mix,dotsColor,box,seg,glyph,mid,end,turns,g,tip,trace,mark,axisRange,axes,plate,short,thin,arrow} from './clinical-art.mjs?v=e268544052fa96'
+import {attachNotes} from './analysis-plate.mjs?v=e268544052fa96'
+import {dec,pct,readNote,describe} from './figure-reading.mjs?v=e268544052fa96'
+import {fitFrame,imageTag,stripKey,histogram,records,noValues} from './biomed-art.mjs?v=e268544052fa96'
 
 export const references=[
  ['Single-cell best practices','https://www.sc-best-practices.org/preprocessing-visualization/dimensionality-reduction/'],

@@ -1,5 +1,5 @@
 import {GIFEncoder,quantize,applyPalette} from './vendor/gifenc.mjs'
-import {h} from './labkit.mjs?v=e0e05098b7eaa4'
+import {h} from './labkit.mjs?v=e268544052fa96'
 export function frameSequence(f,dynamic=true){
  const svg=f.svg,ids=Array.from(svg.matchAll(/<g data-series="(\d+)">/g),m=>+m[1])
  const unique=[...new Set(ids)].sort((a,b)=>a-b)

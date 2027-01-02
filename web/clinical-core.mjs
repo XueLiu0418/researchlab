@@ -1,6 +1,6 @@
-import {t,h,n,sha,parseCSV,items,save,csv} from './labkit.mjs?v=e0e05098b7eaa4'
+import {t,h,n,sha,parseCSV,items,save,csv} from './labkit.mjs?v=e268544052fa96'
 import {Papa} from './vendor/research.mjs'
-import {sendTo} from './handoffs.mjs?v=e0e05098b7eaa4'
+import {sendTo} from './handoffs.mjs?v=e268544052fa96'
 
 export function cohorts(){return {
  peri:{file:'perioperative-simulation.csv',label:t('围术期队列 · 模拟','Surgical cohort · simulation'),count:'840',hint:t('低血压与术后肾损伤。中介、选择变量、术后信息已单独标记。','Hypotension and kidney injury. Mediators, selection variables and post-operative information are flagged.'),w:'hypotension',y:'aki',x:['age','sex','bmi','hypertension','diabetes','preop_ef','procedure','urgent'],cats:['procedure'],extra:{postop_lactate:'mediator',icu_selected:'collider',stay_days:'post',followup_days:'post',event:'post'}},
@@ -44,7 +44,7 @@ export async function example(key){
  return makeCohort(await resp.text(),s.file,key)
 }
 export async function readFile(f){
- const {openTable}=await import('./sheet-in.mjs?v=e0e05098b7eaa4')
+ const {openTable}=await import('./sheet-in.mjs?v=e268544052fa96')
  const {text,label,audit}=await openTable(f)
  return {...await makeCohort(text,label+'.csv'),audit}
 }
@@ -97,6 +97,7 @@ export function predictInput(c,withID=true){
 export function raiseTransfer(c,key,ctx){
  if(!c){location.hash='#'+key;return}
  requireReviewed(c)
+ if(key==='tabpfn'){sendTo('tabpfn',{cohort:c},false);location.hash='#clinic/tabpfn';return}
  if(['causal','causalml','forest','mediation','trial','clpm','growth','trajectory','kmeans'].includes(key))return sendTo(key,{cohort:c})
  if(key==='benchmark')return sendTo('benchmark',predictInput(c))
  if(key==='adjust'){

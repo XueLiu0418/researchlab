@@ -1,5 +1,5 @@
-import {t,h,n,palette,svgFrame,svgText,sha,zip,utf8,asPNG,slug} from './labkit.mjs?v=e0e05098b7eaa4'
-import {loadPanel,rekey} from './figure-files.mjs?v=e0e05098b7eaa4'
+import {t,h,n,palette,svgFrame,svgText,sha,zip,utf8,asPNG,slug} from './labkit.mjs?v=e268544052fa96'
+import {loadPanel,rekey} from './figure-files.mjs?v=e268544052fa96'
 import {strFromU8} from './vendor/research.mjs'
 const PT=72/25.4,UNIT=2*PT
 const num=n=>+n.toFixed(4)
@@ -188,7 +188,7 @@ export function compose(p){
  const svg=svgFrame(boxes.map(b=>art(p,b)).join(''),num(W),num(H),p.title||p.claim||'Figure',p.width)
  return {...layout,rows,svg,issues,audit,physical,caption:caption.filter(x=>x?.trim()).join('\n\n')}
 }
-import {safeReading,publishText} from './publishing-reading.mjs?v=e0e05098b7eaa4'
+import {safeReading,publishText} from './publishing-reading.mjs?v=e268544052fa96'
 export async function editPack(p,plate=compose(p),sources=true){
  const {panels,...settings}=p,files={},manifest={format:'ResearchLab.figure',version:1,settings,items:[]}
  for(const [i,a] of panels.entries()){
@@ -213,7 +213,7 @@ export async function editPack(p,plate=compose(p),sources=true){
  return zip(files)
 }
 export async function readFigure(bytes){
- const {readZip}=await import('./poster-export.mjs?v=e0e05098b7eaa4')
+ const {readZip}=await import('./poster-export.mjs?v=e268544052fa96')
  const files=readZip(bytes,{limit:175*SIZE,max:25,allow:s=>s==='figure.json'||/^(assets\/\d{1,2}\.(?:svg|png|jpeg)|data\/\d{1,2}\.(?:csv|json|txt))$/.test(s)})
  const valid=x=>check(x,'工程结构、文件或校验值无效。','Invalid project, asset or checksum.')
  valid(files['figure.json']?.length<2*SIZE)

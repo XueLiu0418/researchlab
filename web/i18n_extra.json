@@ -225,5 +225,9 @@
   "表格过大，请将数据精简到 50 万行、1,000 万个单元格以内。": "Reduce the table to 500,000 rows and 10 million cells.",
   "上传过大，请将两个文件合计控制在 100 MB 内。": "Use up to 100 MB in total.",
   "列名为空、重复或过长。请返回导入预览，选择表头行并核对自动生成的列名。": "There are missing, duplicate or long names. Select a header row in the import preview and review the suggested names.",
-  "CSV、TSV、制表符 TXT、XLSX（可选工作表及表头行），文本文件建议 UTF-8 编码。空白、NA、N/A、NaN、NULL、? 等视为缺失。首页导入合计限 100 MB，单表限 50 万行、1,000 列、1,000 万格。各分析按算法及内存另有限制。不要上传未脱敏表格。": "Use UTF-8 CSV, TSV, tab-delimited TXT or XLSX with worksheet and header selection. Blanks, NA, N/A, NaN, NULL and ? indicate missing data. The main importer accepts up to 100 MB in total, 500,000 rows, 1,000 columns and 10 million cells per file. Algorithms and available memory may set lower limits. Use de-identified tables only."
+  "CSV、TSV、制表符 TXT、XLSX（可选工作表及表头行），文本文件建议 UTF-8 编码。空白、NA、N/A、NaN、NULL、? 等视为缺失。首页导入合计限 100 MB，单表限 50 万行、1,000 列、1,000 万格。各分析按算法及内存另有限制。不要上传未脱敏表格。": "Use UTF-8 CSV, TSV, tab-delimited TXT or XLSX with worksheet and header selection. Blanks, NA, N/A, NaN, NULL and ? indicate missing data. The main importer accepts up to 100 MB in total, 500,000 rows, 1,000 columns and 10 million cells per file. Algorithms and available memory may set lower limits. Use de-identified tables only.",
+  "TabPFN 表格基础模型": "TabPFN classifier",
+  "二分类推理、整中心留出与 Logistic 配对比较": "Compare frozen weights with logistic regression on a shared holdout",
+  "网络药理学与毒理学": "Network pharmacology and toxicology",
+  "成分与靶点、通路交叠、药物警戒与参照敏感性分析": "Compound–target links, gene sets, safety signals and comparator sensitivity"
 }

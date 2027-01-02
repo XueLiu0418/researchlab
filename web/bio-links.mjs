@@ -1,6 +1,6 @@
-import {seq,ink,white,muted,light,axis,box,glyph,end,mid,seg,mark,tip,g,trace,area,turns,mix,axisRange,axes,placeLabels,scale,fmt,dotsColor,tick,colors,dash,proof,label,width,shorten,twoLines,cw,count,prob,frac,ramp,lin,shortnum,strip,dashed} from './bio-draw.mjs?v=e0e05098b7eaa4'
-import {shapes} from './bio-sets.mjs?v=e0e05098b7eaa4'
-import {extent,total} from './bio-parse.mjs?v=e0e05098b7eaa4'
+import {seq,ink,white,muted,light,axis,box,glyph,end,mid,seg,mark,tip,g,trace,area,turns,mix,axisRange,axes,placeLabels,scale,fmt,dotsColor,tick,colors,dash,proof,label,width,shorten,twoLines,cw,count,prob,frac,ramp,lin,shortnum,strip,dashed} from './bio-draw.mjs?v=e268544052fa96'
+import {shapes} from './bio-sets.mjs?v=e268544052fa96'
+import {extent,total} from './bio-parse.mjs?v=e268544052fa96'
 const TAU=2*Math.PI
 const tag=i=>String.fromCharCode(65+i)
 const numberFor=(b,r)=>r.percent?frac(b.count,r.count):count(b.count)

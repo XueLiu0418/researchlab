@@ -1,9 +1,9 @@
-import {snapshot} from './publishing-reading.mjs?v=e0e05098b7eaa4'
-import {sendTo,packageFigure,receive} from './handoffs.mjs?v=e0e05098b7eaa4'
-import {t,h,select,field,area,items,table,parseCSV,csv,zip,save,asPNG,styleSheet,listenWhileMounted,useButtons,palette} from './labkit.mjs?v=e0e05098b7eaa4'
-import {guide,links,origin,sourceLinks,sources} from './gbd-guide.mjs?v=e0e05098b7eaa4'
-import {fmt,word,resultTable,checklist,columns} from './gbd-tables.mjs?v=e0e05098b7eaa4'
-import {graphic,figureOptions} from './gbd-figures.mjs?v=e0e05098b7eaa4'
+import {snapshot} from './publishing-reading.mjs?v=e268544052fa96'
+import {sendTo,packageFigure,receive} from './handoffs.mjs?v=e268544052fa96'
+import {t,h,select,field,area,items,table,parseCSV,csv,zip,save,asPNG,styleSheet,listenWhileMounted,useButtons,palette} from './labkit.mjs?v=e268544052fa96'
+import {guide,links,origin,sourceLinks,sources} from './gbd-guide.mjs?v=e268544052fa96'
+import {fmt,word,resultTable,checklist,columns} from './gbd-tables.mjs?v=e268544052fa96'
+import {graphic,figureOptions} from './gbd-figures.mjs?v=e268544052fa96'
 let active='trend',carried=null
 const sessions=new Map()
 export function fromGBD(d){carried=d;active='trend'}
@@ -126,8 +126,8 @@ function packNote(d,m){
     g[4],Object.entries(d.stats).map(([k,v])=>word(k)+' '+fmt(v)).join(' · '),g[5],
     ...checklist(d,m).slice(2).map(([l,v])=>l+' — '+(v||t('待作者补充','Author input needed')))].filter(Boolean).join('\n\n')
 }
-import {withFigures} from './reading-visual.mjs?v=e0e05098b7eaa4'
-import {populationGuide} from './population-reading.mjs?v=e0e05098b7eaa4'
+import {withFigures} from './reading-visual.mjs?v=e268544052fa96'
+import {populationGuide} from './population-reading.mjs?v=e268544052fa96'
 function figureView(s){
  const d=s.result,itemsList=figureOptions(d)
  const chart=graphic(d,s.focus,s.meta.unit),focus=s.focus||itemsList[0]||''
@@ -208,7 +208,7 @@ export async function mount(main,ctx){
    const k=active,session=blank();session.form=form
    await ctx.work(t('核对来源与分析口径','Checking data and scope'),async()=>{
      try{
-       const {prepareTableFile}=await import('./sheet-in.mjs?v=e0e05098b7eaa4')
+       const {prepareTableFile}=await import('./sheet-in.mjs?v=e268544052fa96')
        for(const field of Object.keys(form))if(form[field]?.size)form[field]=await prepareTableFile(form[field])
        session.data=await ctx.api('burden/profile',formFor(session,false));init(session,k,preset)
        sessions.set(k,session);render()

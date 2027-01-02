@@ -1,8 +1,8 @@
 // Repeated stochastic chained equations. No data are sent to a server.
 // Numeric predictors standardized on the fitting split only. Models and donor pools are never fit on held-out sites.
-import {avg,var1,unique,sorted,number,absent,seedRandom,ok,toCSV} from './cohort-data.mjs?v=e0e05098b7eaa4'
-import {t} from './labkit.mjs?v=e0e05098b7eaa4'
-import {cleanCSV} from './fabric-engine.mjs?v=e0e05098b7eaa4'
+import {avg,var1,unique,sorted,number,absent,seedRandom,ok,toCSV} from './cohort-data.mjs?v=e268544052fa96'
+import {t} from './labkit.mjs?v=e268544052fa96'
+import {cleanCSV} from './fabric-engine.mjs?v=e268544052fa96'
 import {jStat} from './vendor/research.mjs'
 const valid=Number.isFinite, sum=a=>a.reduce((x,y)=>x+y,0),seq=n=>Array.from({length:n},(_,i)=>i)
 const sd=a=>Math.sqrt(var1(a)||0),dot=(x,y)=>{let s=0;for(let j=0;j<x.length;j++)s+=x[j]*y[j];return s}

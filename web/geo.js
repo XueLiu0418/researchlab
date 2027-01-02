@@ -1,8 +1,8 @@
-import {h,t,field,select,table,csv,save,zip,styleSheet,useButtons,listenWhileMounted,sha} from './labkit.mjs?v=e0e05098b7eaa4'
-import {control as b,flag,stats,hint,sources,artSection,artPackage,artButtons,optionsChanged} from './analysis-plate.mjs?v=e0e05098b7eaa4'
-import {geoKey,seriesURL,regions,regionName,chooseSamples,firstDesign,customSeries,example,geneTrace,quantiles,formTransfer,transfer,fetchR,catalog} from './geo-data.mjs?v=e0e05098b7eaa4'
-import {geoPlate,geoLinks} from './geo-figure.mjs?v=e0e05098b7eaa4'
-import {records} from './biomed-art.mjs?v=e0e05098b7eaa4'
+import {h,t,field,select,table,csv,save,zip,styleSheet,useButtons,listenWhileMounted,sha} from './labkit.mjs?v=e268544052fa96'
+import {control as b,flag,stats,hint,sources,artSection,artPackage,artButtons,optionsChanged} from './analysis-plate.mjs?v=e268544052fa96'
+import {geoKey,seriesURL,regions,regionName,chooseSamples,firstDesign,customSeries,example,geneTrace,quantiles,formTransfer,transfer,fetchR,catalog} from './geo-data.mjs?v=e268544052fa96'
+import {geoPlate,geoLinks} from './geo-figure.mjs?v=e268544052fa96'
+import {records} from './biomed-art.mjs?v=e268544052fa96'
 const libs=()=>[
  ['GSE79768',t('房颤与左右心房','Atrial fibrillation'),t('13 位患者，左右房配对','13 patients, paired atria'),'GPL570','PITX2'],
  ['GSE66360',t('急性心梗','Acute myocardial infarction'),t('发现 43 · 验证 56','43 discovery · 56 validation'),'GPL570','IL1R2'],
@@ -18,7 +18,7 @@ const openLabel=(url,title)=>`<a href="${h(url)}" target="_blank" rel="noopener 
 const values=(d,k)=>[...new Set(d.samples.map(s=>s[k]).filter(Boolean))].map(v=>[v,v])
 export async function mount(main,ctx){
  const [,part]=location.hash.slice(1).split('/')
- if(part==='reproduce')return (await import('./geo-compare.mjs?v=e0e05098b7eaa4')).mount(main,ctx)
+ if(part==='reproduce')return (await import('./geo-compare.mjs?v=e268544052fa96')).mount(main,ctx)
  styleSheet();styleSheet('clinical-art')
  main.innerHTML='<div class="lx geo-work" translate="no"></div>'
  const el=main.firstChild,$=k=>el.querySelector(k)
